@@ -424,6 +424,19 @@ textarea.in{min-height:92px;resize:vertical}
 <p id="pfTxt">Aún no has calculado tu objetivo.</p>
 <div class="btns"><button class="btn" id="pfBtn" type="button">Calcular mi objetivo</button></div>
 </div></details>
+<details class="cd" id="metBox"><summary>Cómo calculo tus kcal</summary>
+<div class="stack">
+<p><b>1. Lo que gastas al día.</b> Uso las ecuaciones de 2023 de las Academias Nacionales de Ciencias de EE. UU. (NASEM). Salen de miles de mediciones con agua doblemente marcada, el método de referencia para medir el gasto real de una persona en su vida normal. Tienen en cuenta tu sexo, edad, altura, peso y nivel de actividad. Su error típico es de unas ±250 kcal en mujeres y ±340 en hombres (≈ 9 %).</p>
+<p><b>2. Tu nivel de actividad (PAL).</b> Parto de tu día a día (casi todo sentado 1,40 · bastante de pie 1,55 · trabajo físico 1,75) y le sumo tus entrenos según los días, la duración y lo intenso que suele ser cada tipo (en MET). Con ese número me muevo entre los cuatro niveles de la ecuación (inactivo, poco activo, activo y muy activo) sin saltos bruscos.</p>
+<p><b>3. Edad.</b> Ya va dentro de la ecuación: el gasto baja unas 11 kcal por año en hombres y 7 en mujeres. Hasta los 18 años uso las ecuaciones para chicos y chicas, que incluyen el crecimiento, y solo propongo mantener.</p>
+<p><b>4. % de grasa (opcional).</b> Dos personas con el mismo peso no gastan igual si una tiene más músculo. Si me das tu % de grasa, calculo tu masa magra y la comparo con la típica de alguien de tu sexo, edad e IMC (fórmula de Deurenberg). Con las dos saco el metabolismo en reposo (Katch-McArdle) y ajusto tu gasto con la diferencia, como mucho un ±10 %, porque las básculas de casa fallan bastante. Con menos de 18 años o en el embarazo no lo aplico.</p>
+<p><b>5. Embarazo y lactancia.</b> En el 2.º y 3.er trimestre uso la ecuación de embarazo (cuenta las semanas de gestación) y sumo lo que cuesta formar los tejidos según tu IMC: +300 kcal con bajo peso, +200 con peso normal, +150 con sobrepeso y −50 con obesidad. Dando el pecho: +540 kcal por la leche menos 140 que salen de tus reservas (0–6 meses) o +380 (7–12 meses). En estos casos no propongo déficit.</p>
+<p><b>6. Tu objetivo.</b> Para perder grasa: entre el 0,5 y el 1 % de tu peso a la semana (más despacio cuanto más delgado estés, para conservar músculo), con el déficit limitado al 30 % de tu gasto y sin bajar de 1.200 kcal (mujeres), 1.500 (hombres) ni de tu metabolismo en reposo. Para ganar músculo: entre el 0,25 y el 0,5 % a la semana; más rápido suele ser grasa.</p>
+<p><b>7. Macros.</b> Proteína: 1,0 g/kg si no entrenas, 1,4 con cardio y 1,6 con fuerza (por encima no se gana más músculo de media); en déficit sube a 1,8–2,2 para no perder músculo; desde los 65 años, mínimo 1,1–1,2. Con obesidad la calculo sobre un peso de referencia. Grasas: ≈ 28 % de las kcal (entre 20 y 35 %). Hidratos: el resto, con un mínimo de 130 g si cabe.</p>
+<p><b>8. El ejercicio que apuntas.</b> En el modo «se suma al objetivo» solo añado una parte (75 % por defecto): las kcal de los relojes y las fórmulas suelen pasarse, y en los días de entreno el cuerpo compensa moviéndose menos el resto del día.</p>
+<p><b>9. Lo que de verdad manda: tu peso.</b> Cualquier fórmula es una estimación. Si en 2–3 semanas tu media de peso no va como esperabas, la app te propone subir o bajar 100–200 kcal.</p>
+<p class="tip">Fuentes: NASEM, <a href="https://doi.org/10.17226/26818" target="_blank" rel="noopener">Dietary Reference Intakes for Energy (2023)</a> · Frankenfield et al., J Am Diet Assoc 2005 (Mifflin-St Jeor) · O'Neill et al., Sports Med 2023 (ecuaciones en deportistas) · Deurenberg et al., Br J Nutr 1991 (grasa típica según IMC, edad y sexo) · Pontzer et al., Science 2021 (gasto y edad) · Helms et al., JISSN 2014 (ritmo y proteína en déficit) · Iraki et al., Sports 2019 (superávit) · Morton et al., BJSM 2018 (proteína) · Bauer et al., JAMDA 2013 (PROT-AGE) · IOM 2005 (reparto de macros) · Jensen et al., Circulation 2014 (guía de obesidad) · Matthews et al., Am J Prev Med 2019 (compensación en días de ejercicio).</p>
+</div></details>
 <details class="cd" id="aiBox"><summary><span>IA para fotos de platos<span class="badge" id="aiBadge">apagada</span></span></summary>
 <div class="stack">
 <p>Opcional. Usa Google Gemini con <b>tu propia clave gratuita</b> (no pide tarjeta). La clave se queda guardada solo en este móvil.</p>
@@ -490,6 +503,11 @@ textarea.in{min-height:92px;resize:vertical}
 .obx{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
 .obnav{display:flex;gap:8px;margin-top:16px}.obnav .btn{flex:1}
 .obskip{display:block;margin:14px auto 0;background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;cursor:pointer;font-size:15px}
+.obs small{font-weight:400;color:var(--mut)}
+.obr2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;color:var(--mut);margin:-4px 0 0}
+.obmia{display:grid;gap:10px;border-top:1px solid var(--ink);padding-top:14px}
+.obmia h4{margin:0;font:900 18px/1.2 Archivo,system-ui,sans-serif}
+.obca li.w{color:var(--con);font-weight:700}
 </style>
 <div class="obw">
 <p class="obk" id="obStep">Paso 1 de 4</p>
@@ -500,11 +518,16 @@ textarea.in{min-height:92px;resize:vertical}
 <p class="tip">Con esto estimo lo que gastas al día. Se guarda solo en este móvil.</p>
 <fieldset class="ml"><legend>Sexo</legend><label><input type="radio" name="obSexo" value="hombre"><span>Hombre</span></label><label><input type="radio" name="obSexo" value="mujer"><span>Mujer</span></label></fieldset>
 <div class="g3"><label class="fld">Edad<input class="in" id="obEdad" inputmode="numeric" placeholder="30"></label><label class="fld">Peso (kg)<input class="in" id="obPeso" inputmode="decimal" placeholder="75"></label><label class="fld">Altura (cm)<input class="in" id="obAlt" inputmode="numeric" placeholder="175"></label></div>
+<label class="fld hid" id="obSitW">¿Estás embarazada o dando el pecho?<select class="in" id="obSit"><option value="no">No</option><option value="emb1">Embarazada · 1.er trimestre (hasta la semana 13)</option><option value="emb2">Embarazada · 2.º trimestre (semanas 14–27)</option><option value="emb3">Embarazada · 3.er trimestre (semana 28 en adelante)</option><option value="lac1">Dando el pecho · bebé de 0 a 6 meses</option><option value="lac2">Dando el pecho · bebé de 7 a 12 meses</option></select></label>
+<label class="fld">% de grasa corporal <small>opcional · si lo sabes por una báscula de bioimpedancia o un análisis</small><input class="in" id="obGrasa" inputmode="decimal" placeholder="Ej.: 18"></label>
+<label class="fld">Tus kcal, si ya tienes una cifra <small>opcional · de tu nutricionista, de otra app…</small><input class="in" id="obMia" inputmode="numeric" placeholder="Ej.: 2200"></label>
+<p class="tip">Si pones tus kcal, haré igualmente mi cálculo y te diré qué me parece tu cifra antes de que elijas.</p>
 </section>
 <section class="obs hid" data-s="1">
 <h3>Tu ejercicio</h3>
 <fieldset class="ml"><legend>¿Cuántos días entrenas a la semana?</legend><label><input type="radio" name="obDias" value="0"><span>Ninguno</span></label><label><input type="radio" name="obDias" value="1-2"><span>1–2</span></label><label><input type="radio" name="obDias" value="3-4"><span>3–4</span></label><label><input type="radio" name="obDias" value="5-6"><span>5–6</span></label><label><input type="radio" name="obDias" value="7"><span>Todos</span></label></fieldset>
 <fieldset class="ml"><legend>¿Qué tipo de ejercicio haces sobre todo?</legend><label><input type="radio" name="obTipo" value="fuerza"><span>Fuerza / pesas</span></label><label><input type="radio" name="obTipo" value="cardio"><span>Cardio (correr, bici, nadar…)</span></label><label><input type="radio" name="obTipo" value="mixto"><span>Mixto</span></label><label><input type="radio" name="obTipo" value="ninguno"><span>Ninguno</span></label></fieldset>
+<fieldset class="ml" id="obDurF"><legend>¿Cuánto dura cada sesión, más o menos?</legend><label><input type="radio" name="obDur" value="corta"><span>Menos de 45 min</span></label><label><input type="radio" name="obDur" value="media"><span>45–75 min</span></label><label><input type="radio" name="obDur" value="larga"><span>Más de 75 min</span></label></fieldset>
 <fieldset class="ml"><legend>Y en tu día a día…</legend><label><input type="radio" name="obDia" value="sentado"><span>Casi todo sentado</span></label><label><input type="radio" name="obDia" value="depie"><span>Bastante de pie o andando</span></label><label><input type="radio" name="obDia" value="fisico"><span>Trabajo físico</span></label></fieldset>
 </section>
 <section class="obs hid" data-s="2">
@@ -515,12 +538,23 @@ textarea.in{min-height:92px;resize:vertical}
 <label><input type="radio" name="obObj" value="superavit"><b>Ganar músculo (superávit)</b><span>Comer algo más de lo que gastas, junto con entreno de fuerza.</span></label>
 </div>
 <p class="tip" id="obMinor"></p>
+<div class="hid" id="obRitF"><h3 style="font-size:18px;margin:4px 0 8px">¿A qué ritmo?</h3><div class="gc" id="obRit"></div></div>
 </section>
 <section class="obs hid" data-s="3">
 <h3 id="obRT">Tu objetivo diario</h3>
 <div class="obr"><b id="obK" class="num">0</b><span>kcal al día</span></div>
+<p class="obr2"><span id="obKC"></span><span id="obKR"></span></p>
 <div class="rm" style="border-top:0"><div>Proteínas<b id="obP" class="num"></b></div><div>Hidratos<b id="obC" class="num"></b></div><div>Grasas<b id="obG" class="num"></b></div></div>
 <ul class="obx" id="obX"></ul>
+<div class="obmia">
+<h4>¿Con qué cifra te quedas?</h4>
+<div class="gc">
+<label><input type="radio" name="obUsa" value="rec"><b>La recomendada · <em id="obUR" style="font-style:normal"></em> kcal</b><span>La que sale de tus datos y de los estudios.</span></label>
+<label><input type="radio" name="obUsa" value="mia"><b>Mi propia cifra</b><span>La pones tú y yo te digo qué me parece.</span></label>
+</div>
+<label class="fld hid" id="obMiaW">Tus kcal al día<input class="in" id="obMiaR" inputmode="numeric" placeholder="Ej.: 2200"></label>
+<ul class="obx obca" id="obCA"></ul>
+</div>
 </section>
 <p class="st" id="stOb" style="margin-top:10px"></p>
 <div class="obnav"><button class="btn sec hid" id="obBack" type="button">Atrás</button><button class="btn" id="obNext" type="button">Siguiente</button></div>
@@ -749,8 +783,8 @@ const scaleMi=(mi,x)=>{if(!mi)return undefined;const o={};for(const k of MKEYS)i
 const roundMi=mi=>{if(!mi)return undefined;const o={};for(const k in mi)o[k]=Math.round(mi[k]*100)/100;return o};
 function itemsMi(items){const mi={},mc={};for(const i of items){if(!i.mi)continue;for(const k of MKEYS)if(i.mi[k]!=null){mi[k]=(mi[k]||0)+(+i.mi[k]||0);mc[k]=(mc[k]||0)+1}}return{mi,mc,mn:items.length}}
 const fu=(v,u)=>u==='mg'?fmt(v):f1(v);
-function refs(){const p=S.perfil||{},h=p.sexo==='hombre',m=p.sexo==='mujer';
-  return{fib:25,az:90,sat:S.obj.kcal*.1/9,sal:5,ca:p.edad&&p.edad<25?1000:950,fe:h?11:m?16:14,k:3500,mg:h?350:m?300:325,vc:h?110:m?95:100,vd:15,b12:4}}
+function refs(){const p=S.perfil||{},h=p.sexo==='hombre',m=p.sexo==='mujer',sit=m?p.sit||'':'',emb=sit.startsWith('emb'),lac=sit.startsWith('lac');
+  return{fib:25,az:90,sat:S.obj.kcal*.1/9,sal:5,ca:p.edad&&p.edad<18?1150:p.edad&&p.edad<25?1000:950,fe:h?11:m?16:14,k:lac?4000:3500,mg:h?350:m?300:325,vc:lac?155:emb?105:h?110:m?95:100,vd:15,b12:lac?5:emb?4.5:4}}
 function miRows(tot,inc,keys){const R=refs();return MK.filter(m=>!keys||keys.includes(m[0])).map(([k,l,u,t])=>{const v=tot[k]||0,r=R[k],lim=t==='max',pc=r>0?Math.min(100,v/r*100):0,over=lim&&v>r;
   return `<div class="mr"><span>${l}${lim?' <small>máx.</small>':''}</span><div class="bar${lim?' lim':''}${over?' over':''}"><i style="width:${pc}%"></i></div><span class="num">${fu(v,u)}${inc&&inc[k]?'*':''} / ${fu(r,u)} ${u}</span></div>`}).join('')}
 function findFood(q0){
@@ -844,7 +878,7 @@ $('#goalF').onsubmit=async e=>{e.preventDefault();const k=Math.round(num($('#gK'
   if(!(k>=800&&k<=6000)){toast('Pon un objetivo entre 800 y 6000 kcal.');return}
   if(![p,c,g].every(x=>x>=0&&x<=1000)){toast('Revisa los gramos de proteínas, hidratos y grasas.');return}
   const dl=dinamico()?deltaEntreno():0;await setObj({kcal:k+dl,p,c:c+Math.round(dl/4/5)*5,g});goalUI(false)};
-async function setObj(o){S.obj=o;renderDay();renderPerfil();renderFalta();try{await store.set('obj',o)}catch{toast('No se pudo guardar el objetivo.')}}
+async function setObj(o){S.obj=o;renderDay();renderPerfil();renderFalta();fillGastoCfg();try{await store.set('obj',o)}catch{toast('No se pudo guardar el objetivo.')}}
 
 /* ---------- Pestañas ---------- */
 function tab(t){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));$$('.pan').forEach(p=>p.classList.toggle('hid',p.id!=='p-'+t))}
@@ -1311,7 +1345,7 @@ function renderPeso(){const ps=S.pesos,last=ps.at(-1),tr=pesoTrend(),goal=S.perf
     if(goal==='deficit'){if(w>-.1){pesoSugD=-150;why='Casi no estás bajando.'}else if(pct>1){pesoSugD=150;why='Estás bajando muy rápido (más del 1 % de tu peso por semana).'}}
     if(goal==='superavit'){if(w<.1){pesoSugD=150;why='Casi no estás subiendo.'}else if(w>.5){pesoSugD=-150;why='Estás subiendo demasiado rápido: puede ser sobre todo grasa.'}}
     if(goal==='mantener'){if(w>.25){pesoSugD=-150;why='Estás subiendo de peso.'}else if(w<-.25){pesoSugD=150;why='Estás bajando de peso.'}}}
-  if(pesoSugD<0){const p=S.perfil,fl=p?Math.max(calcObj(p).bmr,p.sexo==='hombre'?1500:1200):1200;if(objDia(today()).base+pesoSugD<fl){pesoSugD=0;$('#pesoTxt').textContent+=' Ya estás cerca del mínimo recomendado de kcal: en vez de comer menos, prueba a moverte más (más pasos).'}}
+  if(pesoSugD<0){const p=S.perfil;let fl=1200;try{if(p)fl=calcObj(p).floor}catch{}if(objDia(today()).base+pesoSugD<fl){pesoSugD=0;$('#pesoTxt').textContent+=' Ya estás cerca del mínimo recomendado de kcal: en vez de comer menos, prueba a moverte más (más pasos).'}}
   $('#pesoSug').classList.toggle('hid',!pesoSugD);
   if(pesoSugD){$('#pesoSugT').textContent=`${why} Te propongo ${pesoSugD>0?'subir':'bajar'} tu objetivo${dinamico()?' base':''} de ${fmt(objDia(today()).base)} a ${fmt(objDia(today()).base+pesoSugD)} kcal (el cambio va a los hidratos).`;$('#pesoAp').textContent=`Aplicar (${pesoSugD>0?'+':'−'}${Math.abs(pesoSugD)} kcal)`}
   drawPeso()}
@@ -1377,7 +1411,7 @@ const pasosBase=()=>S.gastoCfg.pasosBase>0?S.gastoCfg.pasosBase:({sentado:4000,d
 const kcalPasos=n=>Math.max(0,+n||0)*0.0004*pesoKg();
 const actDe=d=>S.act[d]||{pasos:0,ent:[]};
 function gastoDia(d){const a=actDe(d),ent=(a.ent||[]).reduce((s,e)=>s+(+e.kcal||0),0),ps=+a.pasos||0;return{ent,pasos:ps,pk:kcalPasos(ps),extraP:kcalPasos(Math.max(0,ps-pasosBase())),total:ent+kcalPasos(ps)}}
-function deltaEntreno(){const p=S.perfil;if(!p||!p.dias||p.dias==='0'||!p.peso)return 0;try{return Math.max(0,calcObj(p).kcal-calcObj({...p,dias:'0'}).kcal)}catch{return 0}}
+function deltaEntreno(){const p=S.perfil;if(!p||!p.dias||p.dias==='0'||!p.peso)return 0;try{return Math.round(Math.max(0,calcObj(p).eer-calcObj({...p,dias:'0'}).eer)/10)*10}catch{return 0}}
 const dinamico=()=>S.gastoCfg.modo==='dinamico';
 function objDia(d){const O=S.obj;if(!dinamico())return{...O,extra:0,base:O.kcal,baseC:O.c};
   const dl=deltaEntreno(),base=Math.max(1000,O.kcal-dl),baseC=Math.max(0,O.c-Math.round(dl/4/5)*5),g=gastoDia(d),extra=Math.round((g.ent+g.extraP)*S.gastoCfg.pct/100/10)*10;
@@ -1449,59 +1483,158 @@ $('#csvBtn').onclick=async()=>{try{const all=(await store.all()).sort((a,b)=>a.f
 /* ---------- Bienvenida: perfil y objetivo ---------- */
 const splitKcal=k=>({kcal:k,p:Math.round(k*.25/4/5)*5,c:Math.round(k*.45/4/5)*5,g:Math.round(k*.30/9/5)*5});
 const OBN={deficit:'Perder grasa',mantener:'Mantenerme',superavit:'Ganar músculo'},TIPN={fuerza:'fuerza',cardio:'cardio',mixto:'mixto',ninguno:'sin ejercicio'},DIAN={sentado:'casi todo sentado',depie:'bastante de pie',fisico:'trabajo físico'};
+const SITN={emb1:'embarazo (1.er trimestre)',emb2:'embarazo (2.º trimestre)',emb3:'embarazo (3.er trimestre)',lac1:'lactancia (0–6 meses)',lac2:'lactancia (7–12 meses)'},DURN={corta:'<45 min',media:'45–75 min',larga:'>75 min'};
 const rv=n=>$(`#ob input[name="${n}"]:checked`)?.value;
 const setRv=(n,v)=>$$(`#ob input[name="${n}"]`).forEach(i=>i.checked=i.value===v);
+const dec=(n,k=2)=>(+n).toFixed(k).replace('.',','),pcf=n=>(Math.round(n*100)/100).toLocaleString('es-ES');
 let obStep=0,obCalc=null;
-function calcObj(d){
-  const hm=d.alt/100,bmi=d.peso/(hm*hm),ref=bmi>30?25*hm*hm:d.peso;
-  const bmr=10*d.peso+6.25*d.alt-5*d.edad+(d.sexo==='hombre'?5:-161);
-  const per={fuerza:.045,mixto:.05,cardio:.055,ninguno:.04}[d.tipo]||.04,base={sentado:1.2,depie:1.35,fisico:1.5}[d.dia]||1.2,dias={'0':0,'1-2':1.5,'3-4':3.5,'5-6':5.5,'7':7}[d.dias]||0;
-  const fac=Math.min(2.1,base+dias*per),tdee=bmr*fac,minor=d.edad<18,goal=minor?'mantener':d.obj;
-  const floor=Math.max(bmr,d.sexo==='hombre'?1500:1200);
-  let kcal=goal==='deficit'?Math.max(tdee*.8,tdee-750):goal==='superavit'?Math.min(tdee*1.1,tdee+400):tdee,floored=false;
-  if(goal==='deficit'&&kcal<floor){kcal=Math.min(floor,tdee);floored=true}
+/* Gasto diario: ecuaciones NASEM 2023 (Dietary Reference Intakes for Energy), sacadas de agua doblemente marcada.
+   [constante, edad (años), altura (cm), peso (kg)] para los niveles inactivo, poco activo, activo y muy activo. */
+const EQ={
+  hombre:[[753.07,-10.83,6.50,14.10],[581.47,-10.83,8.30,14.94],[1004.82,-10.83,6.52,15.91],[-517.88,-10.83,15.61,19.11]],
+  mujer:[[584.90,-7.01,5.72,11.71],[575.77,-7.01,6.60,12.14],[710.25,-7.01,6.54,12.34],[511.83,-7.01,9.07,12.56]],
+  chico:[[-447.51,3.68,13.01,13.15],[19.12,3.68,8.62,20.28],[-388.19,3.68,12.66,20.46],[-671.75,3.68,15.38,23.25]],
+  chica:[[55.59,-22.25,8.43,17.07],[-297.54,-22.25,12.77,14.73],[-189.55,-22.25,11.74,18.34],[-709.59,-22.25,18.22,14.25]],
+  emb:[[1131.20,-2.04,0.34,12.15],[693.35,-2.04,5.73,10.20],[-223.84,-2.04,13.23,8.15],[-779.72,-2.04,18.45,8.73]]};
+const EQE={hombre:339,mujer:246,chico:259,chica:237,emb:282}; // error típico (RMSE, kcal/día)
+const PALA=[1.4,1.6,1.75,2.05],CATN=['inactivo','poco activo','activo','muy activo'];
+const PALD={sentado:1.4,depie:1.55,fisico:1.75},METT={fuerza:5,mixto:6,cardio:7.5,ninguno:3.5},DURM={corta:35,media:60,larga:90},DIASN={'0':0,'1-2':1.5,'3-4':3.5,'5-6':5.5,'7':7};
+const RIT={deficit:{suave:.5,medio:.75,rapido:1},superavit:{suave:.25,medio:.5}},RITN={suave:'suave',medio:'medio',rapido:'rápido'};
+function palDe(d){const dias=DIASN[d.dias]||0,met=METT[d.tipo]||3.5,min=DURM[d.dur]||60,base=PALD[d.dia]||1.4;
+  const dp=dias/7*(met-1)*(1.15/.9)*min/1440;return{base,dp,pal:Math.min(2.4,base+dp)}}
+function teeEq(set,pal,d,extra=0){const v=EQ[set].map(c=>c[0]+c[1]*d.edad+c[2]*d.alt+c[3]*d.peso+extra);
+  if(pal<=PALA[0])return v[0];
+  for(let i=1;i<4;i++)if(pal<=PALA[i])return v[i-1]+(pal-PALA[i-1])/(PALA[i]-PALA[i-1])*(v[i]-v[i-1]);
+  return v[3]+(pal-PALA[3])*(v[3]-v[2])/(PALA[3]-PALA[2])}
+const catDe=pal=>pal<1.53?0:pal<1.69?1:pal<1.85?2:3;
+function macrosPara(kcal,Pg,ref){let P=Pg,F=Math.min(Math.max(kcal*.28/9,.6*ref,kcal*.2/9),kcal*.35/9),C=(kcal-P*4-F*9)/4;
+  if(C<130){F=Math.max(kcal*.2/9,Math.min(F,.5*ref));C=(kcal-P*4-F*9)/4}
+  if(C<0){C=0;P=Math.max(0,(kcal-F*9)/4)}
+  const r5=x=>Math.max(0,Math.round(x/5)*5);return{p:r5(P),c:r5(C),g:r5(F)}}
+function calcObj(d0){
+  const d={...d0,edad:+d0.edad,peso:+d0.peso,alt:+d0.alt},h=d.sexo==='hombre',hm=d.alt/100,bmi=d.peso/(hm*hm);
+  const sit=!h&&d.sit&&d.sit!=='no'?d.sit:'',emb=sit.startsWith('emb'),lac=sit.startsWith('lac'),joven=d.edad<19,minor=d.edad<18;
+  const P=palDe(d),set=h?(joven?'chico':'hombre'):(joven?'chica':'mujer');
+  let tee,gest=0,eset=set;
+  if(emb&&sit!=='emb1'){gest=sit==='emb2'?20:33;tee=teeEq('emb',P.pal,d,9.16*gest);eset='emb'}else tee=teeEq(set,P.pal,d);
+  /* Composición corporal (opcional): metabolismo en reposo por masa magra (Katch-McArdle) frente a Mifflin-St Jeor */
+  const bmrM=10*d.peso+6.25*d.alt-5*d.edad+(h?5:-161),bf=+d.grasa>=3&&+d.grasa<=60?+d.grasa:0,ffm=bf?d.peso*(1-bf/100):0,bmrF=bf?370+21.6*ffm:0;
+  const bfT=Math.min(60,Math.max(5,1.2*bmi+.23*d.edad-(h?10.8:0)-5.4)),ffmT=d.peso*(1-bfT/100),adjRaw=bf?bmrF/(370+21.6*ffmT):1,adj=bf&&!emb&&!minor?Math.min(1.1,Math.max(.9,adjRaw)):1;tee*=adj;
+  let dep=0;if(gest)dep+=bmi<18.5?300:bmi<25?200:bmi<30?150:-50;if(joven&&!emb)dep+=20;if(lac)dep+=sit==='lac1'?540-140:380;
+  const eer=tee+dep,bmr=bf?bmrF:bmrM,err=Math.round(EQE[eset]*adj/10)*10;
+  const goal=minor||emb||lac?'mantener':(d.obj||'mantener');
+  let ritRec=goal==='deficit'?(bf?(h?(bf<15?'suave':bf>=25?'rapido':'medio'):(bf<24?'suave':bf>=35?'rapido':'medio')):(bmi<25?'suave':bmi<30?'medio':'rapido')):goal==='superavit'?'suave':'';
+  if(ritRec==='rapido'&&d.edad>=65)ritRec='medio';
+  const cap=Math.min(1000,eer*.3),dkDe=k=>RIT.deficit[k]/100*d.peso*7700/7;
+  if(goal==='deficit'){if(ritRec==='rapido'&&dkDe('medio')>=cap)ritRec='medio';if(ritRec==='medio'&&dkDe('suave')>=cap)ritRec='suave'}
+  const ritmo=goal==='mantener'?'':(RIT[goal][d.ritmo]!=null?d.ritmo:ritRec);
+  const floor=Math.round(Math.max(h?1500:1200,bmr)/10)*10;
+  let kcal=eer,floored=false,capped=false;
+  if(goal==='deficit'){let dk=dkDe(ritmo);if(dk>cap){dk=cap;capped=true}kcal=eer-dk;if(kcal<floor){kcal=Math.min(floor,eer);floored=true}}
+  if(goal==='superavit')kcal=eer+RIT.superavit[ritmo]/100*d.peso*7700/7;
   kcal=Math.round(kcal/10)*10;
-  const pk=Math.min(2.2,({fuerza:1.8,mixto:1.6,cardio:1.4,ninguno:1.2}[d.tipo]||1.2)+(goal==='deficit'?.4:0));
-  let P=pk*ref,F=Math.min(Math.max(.9*ref,kcal*.2/9),kcal*.35/9),C=(kcal-P*4-F*9)/4;
-  if(C<kcal*.2/4){F=kcal*.2/9;C=(kcal-P*4-F*9)/4}
-  if(C<0){C=0;P=(kcal-F*9)/4}
-  const r5=x=>Math.max(0,Math.round(x/5)*5);
-  return{bmr,fac,tdee,kcal,p:r5(P),c:r5(C),g:r5(F),goal,minor,floored,floor,pk,ref,refAdj:ref!==d.peso,rate:(kcal-tdee)*7/7700}}
-function obData(){return{sexo:rv('obSexo'),edad:Math.round(num($('#obEdad').value)),peso:num($('#obPeso').value),alt:num($('#obAlt').value),dias:rv('obDias'),tipo:rv('obTipo'),dia:rv('obDia'),obj:rv('obObj')}}
+  /* Proteína (g por kg de peso de referencia) */
+  const ref=bf&&!emb&&!lac?Math.min(d.peso,ffm/(h?.85:.75)):bmi>30?25*hm*hm:d.peso,entrena=d.dias&&d.dias!=='0',fz=entrena&&(d.tipo==='fuerza'||d.tipo==='mixto');
+  let pk=!entrena?1.0:({fuerza:1.6,mixto:1.6,cardio:1.4,ninguno:1.2}[d.tipo]||1.2);
+  if(goal==='deficit')pk+=fz?.6:.4;
+  if(goal==='superavit'&&fz)pk=1.8;
+  if(d.edad>=65)pk=Math.max(pk,entrena?1.2:1.1);
+  if(gest)pk=Math.max(pk,1.1);if(lac)pk=Math.max(pk,1.3);
+  pk=Math.min(2.4,pk);
+  const m=macrosPara(kcal,pk*ref,ref),rate=(kcal-eer)*7/7700;
+  return{...m,kcal,peso:d.peso,bmi,bmr,bmrM,bmrF,bf,ffm,ffmT,bfT,adj,adjRaw,pal:P.pal,palBase:P.base,dpal:P.dp,cat:catDe(P.pal),tee,eer,tdee:eer,fac:eer/bmr,dep,gest,err,set:eset,emb,lac,sit,joven,
+    goal,minor,floored,capped,floor,pk,ref,refAdj:Math.abs(ref-d.peso)>.5,rate,ratePct:rate/d.peso*100,ritmo,ritRec}}
+function obData(){const sexo=rv('obSexo'),g=$('#obGrasa').value.trim(),mi=$('#obMia').value.trim();
+  return{sexo,edad:Math.round(num($('#obEdad').value)),peso:num($('#obPeso').value),alt:num($('#obAlt').value),sit:sexo==='mujer'?$('#obSit').value:'no',grasa:g?r1(num(g)):'',mia:mi?Math.round(num(mi)):'',
+    dias:rv('obDias'),tipo:rv('obTipo'),dur:rv('obDias')==='0'?'':rv('obDur'),dia:rv('obDia'),obj:rv('obObj'),ritmo:rv('obRit')}}
 function obCheck(i){const d=obData();
-  if(i===0){if(!d.sexo)return'Elige hombre o mujer.';if(!(d.edad>=14&&d.edad<=100))return'Pon tu edad (entre 14 y 100).';if(!(d.peso>=30&&d.peso<=300))return'Pon tu peso en kg (entre 30 y 300).';if(!(d.alt>=120&&d.alt<=230))return'Pon tu altura en cm (entre 120 y 230).'}
-  if(i===1){if(!d.dias)return'Elige cuántos días entrenas.';if(!d.tipo)return'Elige el tipo de ejercicio.';if(!d.dia)return'Elige cómo es tu día a día.'}
-  if(i===2&&!d.obj)return'Elige un objetivo.';return''}
+  if(i===0){if(!d.sexo)return'Elige hombre o mujer.';if(!(d.edad>=14&&d.edad<=100))return'Pon tu edad (entre 14 y 100).';if(!(d.peso>=30&&d.peso<=300))return'Pon tu peso en kg (entre 30 y 300).';if(!(d.alt>=120&&d.alt<=230))return'Pon tu altura en cm (entre 120 y 230).';
+    if(d.grasa!==''&&!(d.grasa>=3&&d.grasa<=60))return'El % de grasa tiene que estar entre 3 y 60 (o déjalo vacío).';if(d.mia!==''&&!(d.mia>=1000&&d.mia<=6000))return'Tus kcal tienen que estar entre 1.000 y 6.000 (o déjalo vacío).'}
+  if(i===1){if(!d.dias)return'Elige cuántos días entrenas.';if(!d.tipo)return'Elige el tipo de ejercicio.';if(d.dias!=='0'&&!d.dur)return'Elige cuánto dura cada sesión.';if(!d.dia)return'Elige cómo es tu día a día.'}
+  if(i===2&&!d.obj)return'Elige un objetivo.';
+  if(i===3&&rv('obUsa')==='mia'){const v=Math.round(num($('#obMiaR').value));if(!(v>=1000&&v<=6000))return'Pon tus kcal (entre 1.000 y 6.000) o elige la recomendada.'}
+  return''}
+function obToggle(){const d=obData();$('#obSitW').classList.toggle('hid',d.sexo!=='mujer');$('#obDurF').classList.toggle('hid',d.dias==='0')}
+function obRitRender(){const d=obData(),g=d.obj,box=$('#obRitF'),ok=(g==='deficit'||g==='superavit')&&!$(`#ob input[name="obObj"][value="${g}"]`)?.disabled;
+  box.classList.toggle('hid',!ok);if(!ok){$('#obRit').innerHTML='';return}
+  const r=calcObj({...d,ritmo:''}),cur=RIT[g][d.ritmo]!=null?d.ritmo:r.ritRec,kgR=k=>calcObj({...d,ritmo:k}).rate;
+  const T=g==='deficit'?{suave:'Conserva mejor el músculo. Ideal si ya estás bastante delgado.',medio:'Un buen equilibrio para la mayoría.',rapido:'Más hambre y más riesgo de perder músculo. Tiene más sentido con bastante grasa que perder.'}
+    :{suave:'Ganas músculo con poca grasa. Lo más sensato si ya llevas tiempo entrenando.',medio:'Algo más rápido; útil si empiezas a entrenar o estás delgado.'};
+  $('#obRit').innerHTML=Object.entries(RIT[g]).map(([k,pc])=>`<label><input type="radio" name="obRit" value="${k}"${k===cur?' checked':''}><b>${{suave:'Suave',medio:'Medio',rapido:'Rápido'}[k]} · ≈ ${g==='deficit'?'−':'+'}${f1(Math.abs(kgR(k)))} kg/sem${k===r.ritRec?' · recomendado':''}</b><span>${String(pc).replace('.',',')}\u00a0% de tu peso por semana${Math.abs(Math.abs(kgR(k))-pc/100*d.peso)>.05?' (con el tope de seguridad se queda en el '+pcf(Math.abs(kgR(k))/d.peso*100)+'\u00a0%)':''}. ${T[k]}</span></label>`).join('')}
 function obShow(i){obStep=i;$$('#ob .obs').forEach((s,j)=>s.classList.toggle('hid',j!==i));$('#obStep').textContent=`Paso ${i+1} de 4`;
-  $('#obBack').classList.toggle('hid',i===0);$('#obNext').textContent=i===3?'Usar este objetivo':i===2?'Calcular':'Siguiente';$('#obFin').classList.toggle('hid',i!==3);st('#stOb','');
-  if(i===2){const minor=Math.round(num($('#obEdad').value))<18;$$('#ob input[name="obObj"]').forEach(x=>{x.disabled=minor&&x.value!=='mantener'});if(minor)setRv('obObj','mantener');
-    $('#obMinor').textContent=minor?'Con menos de 18 años tus necesidades cambian con el crecimiento, así que solo te propongo mantener. Si quieres cambiar de peso, coméntalo con tu médico.':''}
-  if(i===3)obResult();$('#ob').scrollTop=0}
-function obResult(){const d=obData(),r=obCalc=calcObj(d),kp=r.p*4/r.kcal*100,kc=r.c*4/r.kcal*100,kg=r.g*9/r.kcal*100;
-  $('#obRT').textContent='Tu objetivo: '+OBN[r.goal].toLowerCase();
-  $('#obK').textContent=fmt(r.kcal);$('#obP').textContent=`${fmt(r.p)} g`;$('#obC').textContent=`${fmt(r.c)} g`;$('#obG').textContent=`${fmt(r.g)} g`;
-  const x=[`Gastas unas <b>${fmt(r.tdee)} kcal al día</b>: metabolismo en reposo ≈ ${fmt(r.bmr)} kcal × ${r.fac.toFixed(2).replace('.',',')} por tu actividad.`];
-  if(r.goal==='deficit')x.push(`Comiendo ${fmt(r.kcal)} kcal tomarías unas ${fmt(r.tdee-r.kcal)} menos de las que gastas: unos <b>${f1(-r.rate)} kg menos por semana</b>, un ritmo sostenible.`);
-  if(r.goal==='mantener')x.push(`Comiendo unas ${fmt(r.kcal)} kcal deberías mantener tu peso.`);
-  if(r.goal==='superavit')x.push(`Comiendo ${fmt(r.kcal)} kcal tomarías unas ${fmt(r.kcal-r.tdee)} más de las que gastas (≈ ${f1(r.rate)} kg por semana). Para que sea músculo y no solo grasa, acompáñalo de entreno de fuerza.`);
-  if(r.floored)x.push(`He puesto un mínimo de ${fmt(r.kcal)} kcal: bajar más de eso no es recomendable sin control profesional.`);
-  x.push(`Proteínas: ${f1(r.p/r.ref)} g por kg${r.refAdj?' de un peso de referencia para tu altura':''}, ${r.goal==='deficit'?'para no perder músculo mientras bajas':'para recuperarte bien del ejercicio'}. Grasas: ${Math.round(kg)}\u00a0% de las kcal. El resto, hidratos (${Math.round(kc)}\u00a0%).`);
+  $('#obBack').classList.toggle('hid',i===0);$('#obNext').textContent=i===3?'Usar este objetivo':i===2?'Calcular':'Siguiente';$('#obFin').classList.toggle('hid',i!==3);st('#stOb','');obToggle();
+  if(i===2){const d=obData(),minor=d.edad<18,ps=d.sit&&d.sit!=='no',lock=minor||ps;$$('#ob input[name="obObj"]').forEach(x=>{x.disabled=lock&&x.value!=='mantener'});if(lock)setRv('obObj','mantener');
+    $('#obMinor').textContent=minor?'Con menos de 18 años tus necesidades cambian con el crecimiento, así que solo te propongo mantener. Si quieres cambiar de peso, coméntalo con tu médico.':ps?'Durante el embarazo y la lactancia lo importante es cubrir lo que necesitáis, así que solo te propongo mantener. Cualquier cambio de peso, mejor con tu matrona o tu médico.':'';
+    obRitRender()}
+  if(i===3){const mi=obData().mia;if(mi&&Math.round(num($('#obMiaR').value))!==mi){$('#obMiaR').value=mi;setRv('obUsa','mia')}else if(!rv('obUsa'))setRv('obUsa','rec');obResult()}
+  $('#ob').scrollTop=0}
+function obResult(){const d=obData(),r=obCalc=calcObj(d);
+  $('#obRT').textContent=r.emb||r.lac?'Tu objetivo: cubrir lo que necesitas':'Tu objetivo: '+OBN[r.goal].toLowerCase();$('#obUR').textContent=fmt(r.kcal);
+  const lo=Math.round((r.tee-r.err)/10)*10,hi=Math.round((r.tee+r.err)/10)*10,cat=r.cat;
+  const x=[`Gastas unas <b>${fmt(r.tee)} kcal al día</b>; lo más probable, entre ${fmt(lo)} y ${fmt(hi)}. Lo calculo con las ecuaciones NASEM 2023 (sexo, edad, altura y peso) y tu nivel de actividad: <b>${dec(r.pal)}</b> (${dec(r.palBase)} de tu día a día${r.dpal>.005?` + ${dec(r.dpal)} de tus entrenos`:''}), nivel «${CATN[cat]}».`];
+  if(r.bf)x.push(`Con un ${f1(r.bf)}\u00a0% de grasa tienes unos ${f1(r.ffm)} kg de masa magra; lo típico para tu sexo, edad e IMC serían ${f1(r.ffmT)} kg (≈ ${Math.round(r.bfT)}\u00a0% de grasa). ${r.emb||r.minor?'Te lo dejo como dato: '+(r.emb?'en el embarazo':'a tu edad')+' no ajusto el gasto con esto.':Math.abs(r.adj-1)<.01?'Es casi lo típico, así que no cambio el gasto.':`Por eso tu metabolismo en reposo sale ${r.adj>1?'más alto':'más bajo'} y he ajustado tu gasto un ${r.adj>1?'+':'−'}${Math.round(Math.abs(r.adj-1)*100)}\u00a0%${Math.abs(r.adj-r.adjRaw)>.005?' (como mucho un 10\u00a0%, por si la báscula falla)':''}.`}`);
+  if(r.sit==='emb1')x.push('En el 1.er trimestre las necesidades casi no cambian: uso tu ecuación normal.');
+  if(r.gest)x.push(`Embarazo: uso la ecuación de embarazo (hacia la semana ${r.gest}) y sumo <b>${r.dep>=0?'+':'−'}${fmt(Math.abs(r.dep))} kcal</b> para formar los tejidos del bebé y los tuyos, según tu IMC (${f1(r.bmi)}; lo ideal sería el de antes del embarazo).`);
+  if(r.lac)x.push(r.sit==='lac1'?'Dando el pecho (0–6 meses): sumo 540 kcal por la leche y resto 140 que salen de tus reservas: <b>+400 kcal</b>.':'Dando el pecho (7–12 meses): sumo <b>380 kcal</b> por la leche.');
+  if(r.emb||r.lac)x.push('No te propongo déficit: ahora toca comer lo suficiente. Si te preocupa el peso, coméntalo con tu matrona o tu médico.');
+  if(r.joven&&!r.emb)x.push('Como aún estás creciendo, uso las ecuaciones para chicos y chicas y sumo unas 20 kcal para el crecimiento.');
+  if(r.goal==='deficit'){x.push(`Para perder grasa a ritmo <b>${RITN[r.ritmo]}</b> comerías ${fmt(r.eer-r.kcal)} kcal menos de las que gastas: unos <b>${f1(-r.rate)} kg menos por semana</b> (${pcf(-r.ratePct)}\u00a0% de tu peso). Los estudios recomiendan entre el 0,5 y el 1\u00a0%: más rápido se pierde más músculo.`);
+    if(r.ritmo!==r.ritRec)x.push(`Para ti recomendaría el ritmo «${RITN[r.ritRec]}» por ${r.bf?'tu % de grasa':'tu IMC'}, pero tú eliges.`);
+    if(r.capped&&!r.floored)x.push('He limitado el déficit al 30\u00a0% de lo que gastas: más es difícil de sostener.');
+    if(r.floored)x.push(`He puesto un mínimo de ${fmt(r.kcal)} kcal: bajar más no es recomendable sin control profesional, así que irás algo más despacio.`)}
+  if(r.goal==='mantener'&&!r.emb&&!r.lac)x.push(`Comiendo unas ${fmt(r.kcal)} kcal deberías mantener tu peso.`);
+  if(r.emb||r.lac)x.push(`Comiendo unas ${fmt(r.kcal)} kcal cubrirías lo que necesitas.`);
+  if(r.goal==='superavit'){x.push(`Para ganar músculo a ritmo <b>${RITN[r.ritmo]}</b> comerías ${fmt(r.kcal-r.eer)} kcal más de las que gastas: unos <b>${f1(r.rate)} kg más por semana</b> (${pcf(r.ratePct)}\u00a0% de tu peso). Más rápido no da más músculo: el extra suele ir a grasa.`);
+    if(!(r.dpal>0)||d.tipo==='cardio'||d.tipo==='ninguno')x.push('Ojo: sin entreno de fuerza, el superávit irá sobre todo a grasa.')}
+  x.push(`Proteínas: ${f1(r.pk)} g por kg${r.refAdj?` de un peso de referencia (${f1(r.ref)} kg)`:''}, ${r.goal==='deficit'?'para no perder músculo mientras bajas':r.goal==='superavit'?'para construir músculo':r.emb||r.lac?'lo recomendado en tu situación':d.edad>=65?'que a partir de los 65 años ayuda a conservar el músculo':d.dias==='0'?'algo por encima del mínimo (0,83), porque sacia y protege el músculo':'para recuperarte bien del ejercicio'}. Grasas ≈ ${Math.round(r.g*9/r.kcal*100)} % de las kcal y el resto, hidratos.`);
   if(r.minor)x.push('Como tienes menos de 18 años, el cálculo es solo orientativo: lo ideal es que lo revise un profesional.');
-  if(dinamico()&&d.dias!=='0'){const r0=calcObj({...d,dias:'0'});if(r.kcal>r0.kcal)x.push(`Como la app suma el ejercicio y los pasos que apuntes, tu objetivo de base (un día sin entreno) será de unas <b>${fmt(r0.kcal)} kcal</b>, y subirá los días que entrenes.`)}
-  x.push('Es una estimación: si en 2–3 semanas el peso no va como esperas, ajusta unas 100–200 kcal. Puedes cambiar todo a mano cuando quieras.');
-  $('#obX').innerHTML=x.map(t=>`<li>${t}</li>`).join('')}
-function obOpen(){const p=S.perfil||{};setRv('obSexo',p.sexo);$('#obEdad').value=p.edad||'';$('#obPeso').value=p.peso||'';$('#obAlt').value=p.alt||'';setRv('obDias',p.dias);setRv('obTipo',p.tipo);setRv('obDia',p.dia);setRv('obObj',p.obj);
+  if(dinamico()&&d.dias!=='0'){const r0=calcObj({...d,dias:'0'}),dl=Math.round((r.eer-r0.eer)/10)*10;if(dl>0)x.push(`Como la app suma el ejercicio y los pasos que apuntes, en los días sin entreno tu objetivo será unas <b>${fmt(dl)} kcal más bajo</b>, y subirá los días que entrenes.`)}
+  x.push(`Es una estimación (margen típico ±${fmt(r.err)} kcal). Lo que manda es tu peso: si en 2–3 semanas no va como esperas, la app te propondrá ajustar 100–200 kcal. En «ajustes» tienes cómo lo calculo y las fuentes.`);
+  $('#obX').innerHTML=x.map(t=>`<li>${t}</li>`).join('');obConsejo()}
+function consejoMia(v,r){const t=[],w=s=>t.push({w:1,s}),o=s=>t.push({s}),dif=v-r.kcal,rate=(v-r.eer)*7/7700,pc=rate/r.peso*100,kg=f1(Math.abs(rate)),pp=pcf(Math.abs(pc));
+  o(`Tu cifra: <b>${fmt(v)} kcal</b>; la mía: ${fmt(r.kcal)} (${dif===0?'igual':(dif>0?'+':'−')+fmt(Math.abs(dif))}).`);
+  if(Math.abs(dif)<=100)o('Prácticamente igual que la mía: buena cifra.');
+  else if(Math.abs(dif)<=r.err)o(`Cae dentro del margen de error de mi cálculo (±${fmt(r.err)} kcal): es razonable, sobre todo si sale de un profesional o de tu experiencia (lo que comes y cómo cambia tu peso).`);
+  else o(`Se aparta más que el margen de error de mi cálculo (±${fmt(r.err)} kcal). Si viene de un profesional que te ha medido, fíate de él; si no, yo empezaría por la mía.`);
+  if(pc<-1.05)w(`Perderías ≈ ${kg} kg por semana (${pp}\u00a0% de tu peso): más rápido que el 0,5–1\u00a0% que recomiendan los estudios. Más riesgo de perder músculo, pasar hambre y recuperar el peso después.`);
+  else if(pc<=-.4)o(`Perderías ≈ ${kg} kg por semana (${pp}\u00a0% de tu peso): dentro del ritmo recomendado.`);
+  else if(pc<-.15)o(`Perderías poco a poco (≈ ${kg} kg por semana): un ritmo muy suave, bueno para conservar músculo.`);
+  else if(pc<=.15)o('Con esa cifra, más o menos mantendrías tu peso.');
+  else if(pc<=.55)o(`Ganarías ≈ ${kg} kg por semana (${pp}\u00a0%): dentro del 0,25–0,5\u00a0% recomendado para ganar músculo con poca grasa.`);
+  else w(`Ganarías ≈ ${kg} kg por semana (${pp}\u00a0%): más rápido de lo útil; ese extra suele acabar en grasa.`);
+  if(r.goal==='deficit'&&pc>-.15)w('Ojo: elegiste perder grasa, pero con esa cifra no estarías en déficit.');
+  if(r.goal==='superavit'&&pc<.15)w('Ojo: elegiste ganar músculo, pero con esa cifra no estarías en superávit.');
+  if(r.goal==='mantener'&&!r.emb&&!r.lac&&Math.abs(pc)>.15)w('Ojo: elegiste mantenerte, pero con esa cifra tu peso cambiaría.');
+  if(v<r.floor)w(`Está por debajo de ${fmt(r.floor)} kcal, el mínimo que veo seguro para ti sin control profesional: cuesta llegar a la proteína, el hierro o el calcio y se pierde músculo.`);
+  if((r.emb||r.lac)&&dif<-150)w('En el embarazo y la lactancia no se recomienda comer por debajo de lo que necesitas sin control de tu matrona o tu médico.');
+  if(r.minor&&Math.abs(dif)>150)w('Con menos de 18 años, mejor no apartarse de lo recomendado sin hablarlo con tu médico: estás creciendo.');
+  if(t.some(x=>x.w))o('Puedes usarla igualmente: es tu decisión. Vigila tu peso las próximas semanas y ajusta.');
+  return t}
+function obConsejo(){const r=obCalc;if(!r)return;const usa=rv('obUsa')||'rec',v=Math.round(num($('#obMiaR').value)),ok=v>=1000&&v<=6000;
+  $('#obMiaW').classList.toggle('hid',usa!=='mia');
+  let k=r.kcal,m={p:r.p,c:r.c,g:r.g},t=[];
+  if(usa==='mia'){if(ok){k=v;m=macrosPara(v,r.pk*r.ref,r.ref);t=consejoMia(v,r)}else t=[{s:$('#obMiaR').value.trim()?'Pon una cifra entre 1.000 y 6.000 kcal.':'Escribe tus kcal y te digo qué me parecen.'}]}
+  $('#obK').textContent=fmt(k);$('#obP').textContent=`${fmt(m.p)} g`;$('#obC').textContent=`${fmt(m.c)} g`;$('#obG').textContent=`${fmt(m.g)} g`;
+  $('#obKC').textContent=usa==='mia'&&ok?'Tu cifra':'Recomendado para ti';$('#obKR').textContent=usa==='mia'&&ok?`La mía: ${fmt(r.kcal)} kcal`:`Gasto ≈ ${fmt(r.tee)} kcal`;
+  $('#obCA').innerHTML=t.map(x=>`<li${x.w?' class="w"':''}>${x.s}</li>`).join('')}
+function obOpen(){const p=S.perfil||{};setRv('obSexo',p.sexo);$('#obEdad').value=p.edad||'';$('#obPeso').value=p.peso||'';$('#obAlt').value=p.alt||'';$('#obSit').value=p.sit||'no';$('#obGrasa').value=p.grasa||'';$('#obMia').value=p.mia||'';$('#obMiaR').value=p.mia||'';
+  setRv('obDias',p.dias);setRv('obTipo',p.tipo);setRv('obDur',p.dur||(p.dias&&p.dias!=='0'?'media':''));setRv('obDia',p.dia);setRv('obObj',p.obj);setRv('obUsa',p.mia?'mia':'rec');$('#obRit').innerHTML=p.ritmo?`<input type="radio" name="obRit" value="${esc(p.ritmo)}" checked hidden>`:'';
   $('#obSkip').textContent=S.perfil?'Cancelar':`Ahora no, usar ${fmt(S.obj.kcal)} kcal`;$('#ob').classList.remove('hid');document.body.style.overflow='hidden';obShow(0)}
 function obClose(){$('#ob').classList.add('hid');document.body.style.overflow='';store.set('obVisto',true)}
-async function obApply(){const d=obData(),r=obCalc||calcObj(d);S.perfil={...d,obj:r.goal,fecha:today()};await store.set('perfil',S.perfil);await setObj({kcal:r.kcal,p:r.p,c:r.c,g:r.g});renderPerfil();obClose()}
+async function obApply(){const d=obData(),r=obCalc||calcObj(d),v=Math.round(num($('#obMiaR').value)),mia=rv('obUsa')==='mia'&&v>=1000&&v<=6000?v:0;
+  const m=mia?macrosPara(mia,r.pk*r.ref,r.ref):{p:r.p,c:r.c,g:r.g};
+  S.perfil={...d,obj:r.goal,ritmo:r.ritmo,mia:mia||'',rec:r.kcal,v:2,fecha:today()};await store.set('perfil',S.perfil);await setObj({kcal:mia||r.kcal,...m});renderPerfil();obClose()}
 $('#obNext').onclick=async()=>{const er=obCheck(obStep);if(er){st('#stOb',er,1);return}if(obStep<3)obShow(obStep+1);else{await obApply();toast(`Objetivo guardado: ${fmt(S.obj.kcal)} kcal al día`);$('.day').scrollIntoView({block:'start'})}};
 $('#obBack').onclick=()=>obShow(Math.max(0,obStep-1));
-$('#obMan').onclick=async()=>{await obApply();$('.day').scrollIntoView({block:'start'});goalOpen()};
+$('#obMan').onclick=async()=>{const er=obCheck(3);if(er){st('#stOb',er,1);return}await obApply();$('.day').scrollIntoView({block:'start'});goalOpen()};
 $('#obSkip').onclick=obClose;
 $('#ob').addEventListener('keydown',e=>{if(e.key==='Escape')obClose()});
+$('#ob').addEventListener('change',e=>{const n=e.target.name||e.target.id;if(n==='obSexo'||n==='obDias')obToggle();if(n==='obObj')obRitRender();if(n==='obUsa'){obConsejo();if(rv('obUsa')==='mia'&&!$('#obMiaR').value)$('#obMiaR').focus()}});
+$('#obMiaR').addEventListener('input',()=>{if(rv('obUsa')!=='mia')setRv('obUsa','mia');obConsejo()});
 $('#pfBtn').onclick=obOpen;
 function renderPerfil(){const p=S.perfil;
-  $('#pfTxt').textContent=p?`${p.sexo==='hombre'?'Hombre':'Mujer'} · ${p.edad} años · ${f1(p.peso)} kg · ${fmt(p.alt)} cm · entrenas ${p.dias==='0'?'0 días':p.dias==='7'?'todos los días':p.dias.replace('-','–')+' días'} (${TIPN[p.tipo]||p.tipo}) · ${DIAN[p.dia]||''} · objetivo: ${(OBN[p.obj]||'').toLowerCase()}. Objetivo actual: ${dinamico()?`${fmt(objDia(today()).base)} kcal de base + lo que gastes`:`${fmt(S.obj.kcal)} kcal`}, P ${fmt(S.obj.p)} · H ${fmt(dinamico()?objDia(today()).baseC:S.obj.c)} · G ${fmt(S.obj.g)} g.`:'Aún no has calculado tu objetivo. Te pregunto tus datos y te recomiendo kcal y macros.';
+  $('#pfTxt').innerHTML=p?esc(`${p.sexo==='hombre'?'Hombre':'Mujer'} · ${p.edad} años · ${f1(p.peso)} kg · ${fmt(p.alt)} cm${p.grasa?` · ${f1(p.grasa)} % de grasa`:''}${p.sit&&p.sit!=='no'?` · ${SITN[p.sit]||''}`:''} · entrenas ${p.dias==='0'?'0 días':p.dias==='7'?'todos los días':p.dias.replace('-','–')+' días'}${p.dias!=='0'?` (${TIPN[p.tipo]||p.tipo}${p.dur?', '+DURN[p.dur]:''})`:''} · ${DIAN[p.dia]||''} · objetivo: ${(OBN[p.obj]||'').toLowerCase()}${p.ritmo?` (ritmo ${RITN[p.ritmo]||p.ritmo})`:''}. Objetivo actual: ${dinamico()?`${fmt(objDia(today()).base)} kcal de base + lo que gastes`:`${fmt(S.obj.kcal)} kcal`}${p.mia?` (tu cifra; la recomendada era ${fmt(p.rec)})`:''}, P ${fmt(S.obj.p)} · H ${fmt(dinamico()?objDia(today()).baseC:S.obj.c)} · G ${fmt(S.obj.g)} g.`)
+    +(p.v?'':' <b>He mejorado el cálculo: pulsa «Recalcular» para ver tu nueva recomendación.</b>'):'Aún no has calculado tu objetivo. Te pregunto tus datos y te recomiendo kcal y macros (o pones tu propia cifra y te digo qué me parece).';
   $('#pfBtn').textContent=p?'Recalcular con datos nuevos':'Calcular mi objetivo'}
 
 /* ---------- Modo claro / oscuro ---------- */
@@ -1532,7 +1665,7 @@ addRow();addRow();addRow();setMeal(defMeal());renderAll();updAI();
   renderPerfil();
   $('#gKey').value=S.gkey;$('#gModel').value=S.gmodel;updAI();
   await load();
-  try{if(!S.perfil&&!(await store.get('obVisto')))obOpen()}catch{}
+  try{if(!S.perfil&&!(await store.get('obVisto')))obOpen();else if(S.perfil&&!S.perfil.v&&!(await store.get('avisoV2'))){await store.set('avisoV2',true);toast('He mejorado el cálculo de kcal. Recalcula tu objetivo en «Mi perfil».','Ver',()=>{$('#pfBox').open=true;obOpen()})}}catch{}
   try{navigator.storage?.persist?.()}catch{}
 })();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});

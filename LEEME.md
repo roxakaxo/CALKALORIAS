@@ -15,7 +15,8 @@ App web instalable (PWA). No depende de Claude ni de ninguna suscripción. Tu di
 - **IA opcional** (foto de un plato o descripción libre) con tu clave gratuita de Google Gemini.
 
 **Seguimiento**
-- **Bienvenida:** la primera vez pregunta sexo, edad, peso, altura, ejercicio semanal y objetivo (déficit, mantener o superávit) y recomienda kcal y macros.
+- **Bienvenida:** la primera vez pregunta sexo, edad, peso, altura, % de grasa (opcional), embarazo o lactancia, ejercicio semanal (días, tipo y duración), día a día, objetivo y ritmo. Recomienda kcal y macros y te deja **poner tu propia cifra**: te dice qué le parece (ritmo de cambio de peso, margen de error, mínimos seguros) antes de que elijas.
+- **Cálculo de kcal:** ecuaciones NASEM 2023 (agua doblemente marcada) con un nivel de actividad continuo, ajuste por masa magra si das tu % de grasa, ecuaciones de crecimiento hasta los 18 años, embarazo y lactancia. Déficit del 0,5–1 % del peso por semana y superávit del 0,25–0,5 %, con topes de seguridad. En Ajustes → «Cómo calculo tus kcal» está explicado con las fuentes.
 - **Objetivo editable:** kcal, proteínas, hidratos y grasas.
 - **Micronutrientes (desplegable):** fibra, azúcares, grasa saturada, sal, calcio, hierro, potasio, magnesio y vitaminas C, D y B12.
 - **Qué me falta hoy:** kcal que quedan, nutrientes que faltan con ideas concretas, y avisos de sal, azúcar o grasa saturada.
