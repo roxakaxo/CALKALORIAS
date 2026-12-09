@@ -4,6 +4,10 @@ App web instalable (PWA). No depende de Claude ni de ninguna suscripción. Tu di
 
 ## Qué hace
 
+- **Bienvenida:** la primera vez pregunta sexo, edad, peso, altura, ejercicio semanal y objetivo (déficit, mantener o superávit) y recomienda kcal y macros. Se puede recalcular en Ajustes.
+- **Objetivo editable:** kcal, proteínas, hidratos y grasas diarios.
+- **Micronutrientes (desplegable):** fibra, azúcares, grasa saturada, sal, calcio, hierro, potasio, magnesio y vitaminas C, D y B12.
+
 - **Producto envasado:** escaneas el código de barras (o lo escribes) y saca kcal, macros, Nutri-Score y grado de procesado de Open Food Facts, una base de datos abierta y gratuita. Necesita internet.
 - **Plato casero:** metes los ingredientes con sus pesos y las raciones; calcula con la tabla interna de ~110 alimentos. Funciona sin conexión.
 - **A mano:** un alimento de la tabla o los datos de una etiqueta.
@@ -27,7 +31,7 @@ App web instalable (PWA). No depende de Claude ni de ninguna suscripción. Tu di
 ## Notas
 
 - **Copia de seguridad:** el diario vive solo en ese móvil. Usa Ajustes → Copia de seguridad de vez en cuando.
-- **Actualizar la app:** sube los archivos nuevos al repositorio y cambia `VERSION` en `sw.js` (por ejemplo `calkalorias-v2`).
+- **Actualizar la app:** en el repositorio, Add file → Upload files, arrastra los archivos nuevos (sustituyen a los antiguos) y Commit changes. Sube la cifra de `VERSION` en `sw.js` en cada actualización.
 - **IA opcional:** con el plan gratuito de Gemini, Google puede usar lo que envíes para mejorar sus productos, y el cupo diario es limitado.
 - **Cifras orientativas:** no sustituyen a un profesional de la nutrición.
 

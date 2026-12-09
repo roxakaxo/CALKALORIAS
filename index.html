@@ -87,8 +87,21 @@ a{color:inherit;text-underline-offset:3px}
 .goal{border:0;background:none;color:var(--mut);cursor:pointer;padding:8px 0;min-height:44px;font-size:15px;text-align:left}
 .goal u{color:var(--ink);text-underline-offset:3px}
 .lg{display:inline-block;width:20px;border-top:2px dashed var(--mut);vertical-align:middle;margin:0 2px}
-.gf{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding:8px 0}
-.gf .fld{flex:1 1 11em}
+.goal{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;width:100%}
+.goal b{color:var(--ink)}.gm{font-size:14px}
+.gf{display:grid;gap:10px;padding:8px 0 12px}
+.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:520px){.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mic{border-top:1px solid var(--ink)}
+.mic summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;cursor:pointer;list-style:none;font-size:15px}
+.mic summary::-webkit-details-marker{display:none}
+.mic summary::after{content:"+";font-weight:900;font-size:20px;flex:none}
+.mic[open] summary::after{content:"−"}
+.mic summary small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.mic .mr{grid-template-columns:7.2em minmax(0,1fr) 8.6em;font-size:14px;border-top:1px solid var(--line)}
+.mic .mr small{font-size:12px;color:var(--mut);font-weight:400}
+.bar.lim i{background:var(--mut)}.bar.lim.over i{background:var(--con)}
+.mic .tip{margin:8px 0 12px}
 </style>
 <div class="dnav"><button id="prev" type="button" aria-label="Día anterior">‹</button><span id="dayLbl">Hoy</span><button id="next" type="button" aria-label="Día siguiente">›</button></div>
 <h2 id="dayT">Información nutricional</h2>
@@ -97,12 +110,18 @@ a{color:inherit;text-underline-offset:3px}
 <div class="bar kbar" id="kBar"><i></i></div>
 <div class="r4"></div>
 <div id="macros"></div>
+<details class="mic" id="micBox"><summary><span><b>Micronutrientes y más</b><small id="micSum"></small></span></summary><div id="micList"></div><p class="tip" id="micNote"></p></details>
 <div class="r4"></div>
 <div class="wkh"><b>Últimos 7 días</b><span id="wkAvg"></span></div>
 <div class="wk" id="wk"></div>
 <div class="gr">
-<button class="goal" id="goalBtn" type="button">Objetivo <i class="lg" aria-hidden="true"></i> <span id="goalV" class="num">2000</span> kcal/día · <u>cambiar</u></button>
-<form id="goalF" class="gf hid"><label class="fld">Objetivo diario (kcal)<input class="in" id="goalIn" type="number" inputmode="numeric" min="800" max="6000" step="50"></label><button class="btn">Guardar</button><button type="button" class="btn sec" id="goalX">Cancelar</button></form>
+<button class="goal" id="goalBtn" type="button"><span>Objetivo <i class="lg" aria-hidden="true"></i> <b id="goalV" class="num">2000</b> kcal/día</span><span class="gm num" id="goalM"></span><u>cambiar</u></button>
+<form id="goalF" class="gf hid" novalidate>
+<div class="g4"><label class="fld">kcal/día<input class="in" id="gK" inputmode="numeric"></label><label class="fld">Proteínas (g)<input class="in" id="gP" inputmode="numeric"></label><label class="fld">Hidratos (g)<input class="in" id="gC" inputmode="numeric"></label><label class="fld">Grasas (g)<input class="in" id="gG" inputmode="numeric"></label></div>
+<p class="tip" id="gSum"></p>
+<div class="btns"><button class="btn">Guardar</button><button type="button" class="btn sec" id="gEq">Igualar kcal a los macros</button></div>
+<div class="btns"><button type="button" class="btn sec" id="gRe">Recalcular con mis datos</button><button type="button" class="btn sec" id="goalX">Cancelar</button></div>
+</form>
 </div>
 </section>
 
@@ -186,6 +205,8 @@ textarea.in{min-height:92px;resize:vertical}
 <p class="tip" id="lH">Si está en la tabla de la app (unos 110 alimentos), basta con la cantidad. Si no, copia los datos de la etiqueta.</p>
 <div class="row2"><label class="fld">Cantidad (g o ml)<input class="in" id="lG" inputmode="decimal" placeholder="125"></label><label class="fld">kcal por 100 g<input class="in" id="lK" inputmode="decimal" placeholder="etiqueta"></label></div>
 <div class="g3"><label class="fld">Proteínas<input class="in" id="lP" inputmode="decimal" placeholder="g/100 g"></label><label class="fld">Hidratos<input class="in" id="lC" inputmode="decimal" placeholder="g/100 g"></label><label class="fld">Grasas<input class="in" id="lF" inputmode="decimal" placeholder="g/100 g"></label></div>
+<details class="mic"><summary><span><b>Más datos de la etiqueta</b><small>Opcional, por 100 g: para el contador de micros</small></span></summary>
+<div class="g4" style="padding-bottom:12px"><label class="fld">Azúcares<input class="in" id="lAz" inputmode="decimal" placeholder="g"></label><label class="fld">G. saturada<input class="in" id="lSat" inputmode="decimal" placeholder="g"></label><label class="fld">Fibra<input class="in" id="lFib" inputmode="decimal" placeholder="g"></label><label class="fld">Sal<input class="in" id="lSal" inputmode="decimal" placeholder="g"></label></div></details>
 <button class="btn">Calcular</button>
 <p class="st" id="stLab"></p>
 </form>
@@ -243,6 +264,7 @@ textarea.in{min-height:92px;resize:vertical}
 <div class="r4"></div>
 <p id="rSum" class="sum"></p>
 <p id="rAss" class="tip"></p>
+<details class="mic" id="rMic" style="margin-top:12px"><summary><span><b>Micronutrientes de esta comida</b><small id="rMicS"></small></span></summary><div id="rMicL"></div><p class="tip">Barra: parte de lo recomendado para todo el día. * Faltan datos de algún ingrediente.</p></details>
 <div id="rCas" class="call hid"><span>Parece un plato hecho en casa. Para que la cifra sea fiable, dime los ingredientes y sus pesos.</span><button class="btn sec" id="toRec" type="button">Ajustar ingredientes y pesos</button></div>
 <fieldset class="ml" id="ml"><legend>¿En qué comida?</legend></fieldset>
 <div class="btns"><button class="btn" id="saveBtn" type="button">Añadir al diario de hoy</button><button class="btn sec" id="dropBtn" type="button">Descartar</button></div>
@@ -289,6 +311,11 @@ textarea.in{min-height:92px;resize:vertical}
 </fieldset>
 <p class="tip">«Automático» sigue el modo del móvil. También puedes cambiarlo con el botón de la luna, arriba.</p>
 </div></details>
+<details class="cd" id="pfBox"><summary>Mi perfil y objetivos</summary>
+<div class="stack">
+<p id="pfTxt">Aún no has calculado tu objetivo.</p>
+<div class="btns"><button class="btn" id="pfBtn" type="button">Calcular mi objetivo</button></div>
+</div></details>
 <details class="cd" id="aiBox"><summary><span>IA para fotos de platos<span class="badge" id="aiBadge">apagada</span></span></summary>
 <div class="stack">
 <p>Opcional. Usa Google Gemini con <b>tu propia clave gratuita</b> (no pide tarjeta). La clave se queda guardada solo en este móvil.</p>
@@ -313,6 +340,66 @@ textarea.in{min-height:92px;resize:vertical}
 </div></details>
 </section>
 <p class="foot">Cifras aproximadas y orientativas: no sustituyen a un profesional de la nutrición.</p>
+</div>
+<div id="ob" class="ob hid" role="dialog" aria-modal="true" aria-labelledby="obT">
+<style>
+.ob{position:fixed;inset:0;z-index:20;background:var(--pkg);overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 12px 28px}
+.obw{max-width:560px;margin:0 auto}
+.obk{color:#ffffffcc;font-size:14px;margin:4px 4px 4px;font-weight:700}
+.obw>h2{color:#fff;font:900 clamp(30px,8.5vw,42px)/1.05 Archivo,system-ui,sans-serif;margin:0 4px 16px;letter-spacing:-.01em;text-wrap:balance}
+.obs{display:grid;gap:14px}
+.obs h3{font:900 22px/1.15 Archivo,system-ui,sans-serif;margin:0}
+.obs .ml{margin:0}
+.gc{display:grid;gap:8px}
+.gc label{position:relative;display:block;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.gc input{position:absolute;opacity:0}
+.gc label:has(input:checked){border-color:var(--ink);background:var(--tint);box-shadow:inset 0 0 0 1px var(--ink)}
+.gc label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.gc label:has(input:disabled){opacity:.45;cursor:default}
+.gc b{display:block;font-size:17px}.gc span{font-size:14px;color:var(--mut)}
+.obr{display:flex;align-items:baseline;gap:10px;padding:4px 0 8px;border-bottom:9px solid var(--ink)}
+.obr b{font:900 clamp(56px,17vw,76px)/.9 Archivo,system-ui,sans-serif;letter-spacing:-.02em}
+.obx{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
+.obnav{display:flex;gap:8px;margin-top:16px}.obnav .btn{flex:1}
+.obskip{display:block;margin:14px auto 0;background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;cursor:pointer;font-size:15px}
+</style>
+<div class="obw">
+<p class="obk" id="obStep">Paso 1 de 4</p>
+<h2 id="obT">Vamos a calcular tu objetivo diario</h2>
+<div class="lab">
+<section class="obs" data-s="0">
+<h3>Sobre ti</h3>
+<p class="tip">Con esto estimo lo que gastas al día. Se guarda solo en este móvil.</p>
+<fieldset class="ml"><legend>Sexo</legend><label><input type="radio" name="obSexo" value="hombre"><span>Hombre</span></label><label><input type="radio" name="obSexo" value="mujer"><span>Mujer</span></label></fieldset>
+<div class="g3"><label class="fld">Edad<input class="in" id="obEdad" inputmode="numeric" placeholder="30"></label><label class="fld">Peso (kg)<input class="in" id="obPeso" inputmode="decimal" placeholder="75"></label><label class="fld">Altura (cm)<input class="in" id="obAlt" inputmode="numeric" placeholder="175"></label></div>
+</section>
+<section class="obs hid" data-s="1">
+<h3>Tu ejercicio</h3>
+<fieldset class="ml"><legend>¿Cuántos días entrenas a la semana?</legend><label><input type="radio" name="obDias" value="0"><span>Ninguno</span></label><label><input type="radio" name="obDias" value="1-2"><span>1–2</span></label><label><input type="radio" name="obDias" value="3-4"><span>3–4</span></label><label><input type="radio" name="obDias" value="5-6"><span>5–6</span></label><label><input type="radio" name="obDias" value="7"><span>Todos</span></label></fieldset>
+<fieldset class="ml"><legend>¿Qué tipo de ejercicio haces sobre todo?</legend><label><input type="radio" name="obTipo" value="fuerza"><span>Fuerza / pesas</span></label><label><input type="radio" name="obTipo" value="cardio"><span>Cardio (correr, bici, nadar…)</span></label><label><input type="radio" name="obTipo" value="mixto"><span>Mixto</span></label><label><input type="radio" name="obTipo" value="ninguno"><span>Ninguno</span></label></fieldset>
+<fieldset class="ml"><legend>Y en tu día a día…</legend><label><input type="radio" name="obDia" value="sentado"><span>Casi todo sentado</span></label><label><input type="radio" name="obDia" value="depie"><span>Bastante de pie o andando</span></label><label><input type="radio" name="obDia" value="fisico"><span>Trabajo físico</span></label></fieldset>
+</section>
+<section class="obs hid" data-s="2">
+<h3>¿Qué quieres conseguir?</h3>
+<div class="gc">
+<label><input type="radio" name="obObj" value="deficit"><b>Perder grasa (déficit)</b><span>Comer algo menos de lo que gastas para bajar poco a poco.</span></label>
+<label><input type="radio" name="obObj" value="mantener"><b>Mantenerme</b><span>Comer lo que gastas: mismo peso, mejor alimentación.</span></label>
+<label><input type="radio" name="obObj" value="superavit"><b>Ganar músculo (superávit)</b><span>Comer algo más de lo que gastas, junto con entreno de fuerza.</span></label>
+</div>
+<p class="tip" id="obMinor"></p>
+</section>
+<section class="obs hid" data-s="3">
+<h3 id="obRT">Tu objetivo diario</h3>
+<div class="obr"><b id="obK" class="num">0</b><span>kcal al día</span></div>
+<div class="rm" style="border-top:0"><div>Proteínas<b id="obP" class="num"></b></div><div>Hidratos<b id="obC" class="num"></b></div><div>Grasas<b id="obG" class="num"></b></div></div>
+<ul class="obx" id="obX"></ul>
+</section>
+<p class="st" id="stOb" style="margin-top:10px"></p>
+<div class="obnav"><button class="btn sec hid" id="obBack" type="button">Atrás</button><button class="btn" id="obNext" type="button">Siguiente</button></div>
+<div class="obnav hid" id="obFin"><button class="btn sec" id="obMan" type="button">Ajustar a mano</button></div>
+</div>
+<button class="obskip" id="obSkip" type="button">Ahora no, usar 2000 kcal</button>
+</div>
 </div>
 <div id="toast" class="toast hid" role="status" aria-live="polite"></div>
 <datalist id="foods"></datalist>
@@ -450,6 +537,49 @@ const RAW=[
 ['tortitas de arroz|tortitas de maíz|tortitas de maiz',387,8,81,3,'Ligeras y prácticas','Sacian poco y suben rápido la glucosa']
 ];
 const FOODS=RAW.map(r=>{const n=r[0].split('|');return{name:n[0],nm:n,al:n.map(norm),kcal:r[1],p:r[2],c:r[3],g:r[4],pro:r[5],con:r[6]}});
+/* Micros por 100 g: fibra, azúcares, g. saturada, sal (g) · calcio, hierro, potasio, magnesio, vit. C (mg) · vit. D, B12 (µg). Orientativos. */
+const MIC={
+'aceite de oliva':[0,0,14,0,1,0.6,1,0,0,0,0],'mantequilla':[0,0.1,51,0.03,24,0,24,2,0,1.5,0.2],
+'arroz (crudo)':[1.3,0.1,0.2,0,9,0.8,115,25,0,0,0],'arroz cocido':[0.4,0.1,0.1,0,10,0.2,35,12,0,0,0],'arroz integral':[3.5,0.9,0.5,0,23,1.5,250,143,0,0,0],
+'pasta (cruda)':[3,2.7,0.3,0,21,1.3,223,53,0,0,0],'pasta cocida':[1.8,0.6,0.2,0,7,0.5,44,18,0,0,0],
+'pan blanco':[2.7,3,0.7,1.2,30,1.5,120,25,0,0,0],'pan integral':[6.5,4,0.6,1.1,50,2.5,250,75,0,0,0],'pan de molde':[3,5,0.8,1.1,100,1.5,120,25,0,0,0],
+'copos de avena':[10,1,1.2,0,54,4.3,430,140,0,0,0],'quinoa':[7,0,0.7,0,47,4.6,563,197,0,0,0],'cuscús':[5,0,0.1,0,24,1.1,166,44,0,0,0],'harina de trigo':[2.7,0.3,0.2,0,15,1.2,107,22,0,0,0],
+'patata':[1.8,0.8,0,0,10,0.3,380,22,13,0,0],'patatas fritas':[3.5,0.3,1.6,0.5,15,0.8,580,30,10,0,0],'patatas chips':[4.5,0.5,3.5,1.3,20,1.2,1200,60,10,0,0],'boniato':[3,4.2,0,0.1,30,0.6,337,25,2.4,0,0],
+'pechuga de pollo':[0,0,0.6,0.15,5,0.4,330,28,0,0.1,0.3],'muslo de pollo':[0,0,3,0.2,10,0.9,240,22,0,0.2,0.4],'pechuga de pavo':[0,0,0.4,0.15,10,0.7,300,30,0,0.2,0.6],'fiambre de pavo':[0,1.5,0.8,2,10,0.8,300,25,0,0,0.3],
+'ternera':[0,0,3,0.15,6,2.3,320,22,0,0.1,2],'carne picada':[0,0,7,0.17,15,2,290,18,0,0.1,2.2],'lomo de cerdo':[0,0,2,0.13,10,0.8,370,25,0,0.5,0.6],'panceta':[0,0,13,1,7,0.7,240,15,0,0.5,0.7],
+'chorizo':[0,1.5,14,4,15,2,350,20,0,0.6,1.3],'jamón serrano':[0,0.5,4.5,5,12,2,440,20,0,0.6,1],'jamón cocido':[0,1,1.2,2,10,0.8,280,20,0,0.5,0.5],'salchichas':[0,1,9,2,20,1.2,180,15,0,0.5,1],
+'salmón':[0,0,3,0.15,10,0.4,360,27,0,11,3.2],'atún en aceite':[0,0,1.5,0.9,10,1.3,250,30,0,4,2.2],'atún al natural':[0,0,0.3,0.8,10,1.3,240,30,0,1.5,2.5],'merluza':[0,0,0.4,0.25,20,0.4,300,25,0,1,1],
+'sardinas':[0,0,3,0.3,100,1.8,350,35,0,6,8],'gambas':[0,0,0.2,1,70,2,200,40,1,0,3],'huevo':[0,0.4,3.1,0.35,56,1.8,138,12,0,2,1.1],'clara de huevo':[0,0.7,0,0.4,7,0.1,163,11,0,0,0.1],
+'leche entera':[0,4.7,2.3,0.1,120,0,150,11,1,0.1,0.4],'leche semidesnatada':[0,4.8,1,0.1,120,0,155,11,1,0,0.4],'leche desnatada':[0,5,0.1,0.1,125,0,160,11,1,0,0.4],
+'bebida de avena':[0.8,4,0.2,0.1,120,0.1,40,6,0,0.75,0.4],'bebida de soja':[0.6,2.5,0.3,0.1,120,0.4,120,15,0,0.75,0.4],
+'yogur natural':[0,4.7,2.1,0.1,140,0.1,180,13,0.5,0.1,0.3],'yogur griego':[0,4.5,7,0.1,110,0.1,150,11,0,0.1,0.3],'yogur proteico':[0,4,0.1,0.1,120,0.1,150,12,0,0,0.5],
+'queso fresco':[0,3,7,0.8,350,0.3,100,15,0,0.2,1],'queso semicurado':[0,0.5,20,1.6,750,0.4,100,30,0,0.3,1.5],'queso curado':[0,0.5,22,1.8,850,0.5,100,40,0,0.5,1.5],'mozzarella':[0,1,13,0.9,500,0.4,75,20,0,0.4,1.5],
+'plátano':[2.6,15,0.1,0,5,0.3,360,27,9,0,0],'manzana':[2.4,10,0,0,6,0.1,107,5,4.6,0,0],'naranja':[2.2,9,0,0,40,0.1,180,10,53,0,0],'pera':[2.5,10,0,0,8,0.2,140,7,5,0,0],
+'fresas':[3,5,0,0,16,0.5,150,13,40,0,0],'uvas':[0.9,16,0.1,0,10,0.4,190,7,3,0,0],'sandía':[0.5,7,0,0,8,0.3,150,10,15,0,0],'kiwi':[3,9,0,0,34,0.3,312,17,93,0,0],'mango':[1.6,12,0,0,12,0.2,140,10,40,0,0],
+'aguacate':[6.7,0.7,2.1,0,12,0.6,485,29,10,0,0],'tomate':[1.2,2.6,0,0,10,0.3,237,11,14,0,0],'lechuga':[1.3,1,0,0,36,0.9,250,13,9,0,0],'cebolla':[1.7,4.2,0,0,23,0.2,146,10,7,0,0],
+'zanahoria':[2.8,4.7,0,0.1,33,0.3,320,12,6,0,0],'pimiento':[2,4,0,0,8,0.4,200,11,100,0,0],'calabacín':[1.2,2.5,0,0,16,0.3,260,16,8,0,0],'brócoli':[2.6,1.7,0,0.1,47,0.7,316,21,70,0,0],
+'espinacas':[2.2,0.4,0.1,0.2,99,2.7,558,79,28,0,0],'champiñones':[1,2,0,0,3,0.5,318,9,2,0.2,0],'judías verdes':[2.7,3.3,0,0,37,1,211,25,12,0,0],'guisantes':[5.1,5.7,0.1,0,25,1.5,244,33,40,0,0],'ajo':[2.1,1,0.1,0,181,1.7,401,25,31,0,0],
+'lentejas (secas)':[11,2,0.2,0,35,6.5,680,47,4.5,0,0],'lentejas cocidas':[7.9,1.8,0.1,0,19,3.3,369,36,1.5,0,0],'garbanzos (secos)':[12,11,0.6,0,105,6.2,875,115,4,0,0],'garbanzos cocidos':[6,0.3,0.3,0.6,45,1.5,170,29,0,0,0],
+'alubias (secas)':[15,2,0.2,0,150,6,1300,170,0,0,0],'alubias cocidas':[6.5,0.3,0.1,0.5,60,2,300,50,0,0,0],'hummus':[6,0.3,2,1,40,2,230,70,0,0,0],'tofu':[0.5,0.6,1,0,350,2.5,150,40,0,0,0],
+'frutos secos':[12,4.4,4,0,250,3.7,730,270,0,0,0],'nueces':[6.7,2.6,6,0,98,2.9,441,158,1.3,0,0],'cacahuetes':[8.5,4,7,0,92,4.6,705,168,0,0,0],'crema de cacahuete':[6,9,10,0.4,45,1.9,560,155,0,0,0],'aceitunas':[3.2,0,2,3,50,0.5,40,10,0,0,0],
+'chocolate negro':[11,24,24,0,73,12,715,228,0,0,0.3],'chocolate con leche':[3.4,52,18,0.2,190,2.3,370,60,0,0,0.7],'galletas':[2.5,22,4,0.7,50,1.8,120,20,0,0,0],'bollería':[2,15,12,0.8,40,1.5,120,20,0,0.2,0.2],
+'cereales de desayuno':[4,20,0.4,1,30,8,150,30,0,0,0.8],'azúcar':[0,100,0,0,1,0,2,0,0,0,0],'miel':[0.2,82,0,0,6,0.4,52,2,0.5,0,0],'mermelada':[1,55,0,0,20,0.5,80,5,8,0,0],'helado':[0.7,21,7,0.2,128,0.1,200,14,0.6,0.2,0.4],
+'refresco':[0,10.6,0,0,2,0,2,0,0,0,0],'refresco zero':[0,0,0,0,2,0,5,0,0,0,0],'zumo de naranja':[0.2,8.4,0,0,11,0.2,200,11,50,0,0],'cerveza':[0,0.2,0,0,4,0,27,6,0,0,0],'vino':[0,0.6,0,0,8,0.5,120,12,0,0,0],'café solo':[0,0,0,0,2,0,49,3,0,0,0],
+'mayonesa':[0,1,10,1.5,10,0.2,20,1,0,0,0.2],'ketchup':[0.3,22,0,1.8,15,0.4,280,13,4,0,0],'tomate frito':[1.4,7,0.5,1.2,20,0.6,350,15,7,0,0],'nata para cocinar':[0,3.5,12,0.1,80,0,100,8,0,0.2,0.2],
+'pizza':[2.3,3.6,4.5,1.3,180,1.6,170,23,1,0.2,0.4],'hamburguesa':[1.5,4,4,1.2,60,2,200,20,1,0,1],'tortilla de patatas':[1.2,0.8,2.2,0.6,30,1,260,15,5,1,0.5],'croquetas':[1,2,4,1.2,60,0.6,150,12,0,0,0.3],
+'gazpacho':[0.9,3,0.5,0.7,10,0.4,200,9,9,0,0],'proteína en polvo':[0,6,3,0.5,500,1,500,150,0,0,1],'tortitas de arroz':[4,1,0.6,0.1,10,1.3,290,130,0,0,0]
+};
+const MK=[['fib','Fibra','g','min'],['az','Azúcares','g','max'],['sat','Grasa saturada','g','max'],['sal','Sal','g','max'],['ca','Calcio','mg'],['fe','Hierro','mg'],['k','Potasio','mg'],['mg','Magnesio','mg'],['vc','Vitamina C','mg'],['vd','Vitamina D','µg'],['b12','Vitamina B12','µg']];
+const MKEYS=MK.map(m=>m[0]);
+for(const f of FOODS){const a=MIC[f.name];if(a){f.mi={};MKEYS.forEach((k,i)=>f.mi[k]=a[i])}}
+const scaleMi=(mi,x)=>{if(!mi)return undefined;const o={};for(const k of MKEYS)if(mi[k]!=null&&Number.isFinite(+mi[k]))o[k]=+mi[k]*x;return Object.keys(o).length?o:undefined};
+const roundMi=mi=>{if(!mi)return undefined;const o={};for(const k in mi)o[k]=Math.round(mi[k]*100)/100;return o};
+function itemsMi(items){const mi={},mc={};for(const i of items){if(!i.mi)continue;for(const k of MKEYS)if(i.mi[k]!=null){mi[k]=(mi[k]||0)+(+i.mi[k]||0);mc[k]=(mc[k]||0)+1}}return{mi,mc,mn:items.length}}
+const fu=(v,u)=>u==='mg'?fmt(v):f1(v);
+function refs(){const p=S.perfil||{},h=p.sexo==='hombre',m=p.sexo==='mujer';
+  return{fib:25,az:90,sat:S.obj.kcal*.1/9,sal:5,ca:p.edad&&p.edad<25?1000:950,fe:h?11:m?16:14,k:3500,mg:h?350:m?300:325,vc:h?110:m?95:100,vd:15,b12:4}}
+function miRows(tot,inc,keys){const R=refs();return MK.filter(m=>!keys||keys.includes(m[0])).map(([k,l,u,t])=>{const v=tot[k]||0,r=R[k],lim=t==='max',pc=r>0?Math.min(100,v/r*100):0,over=lim&&v>r;
+  return `<div class="mr"><span>${l}${lim?' <small>máx.</small>':''}</span><div class="bar${lim?' lim':''}${over?' over':''}"><i style="width:${pc}%"></i></div><span class="num">${fu(v,u)}${inc&&inc[k]?'*':''} / ${fu(r,u)} ${u}</span></div>`}).join('')}
 function findFood(q0){
   const run=q=>{if(q.length<2)return null;let best=null,bi=0,bs=0;const qq=' '+q+' ';
     for(const f of FOODS)f.al.forEach((a,i)=>{let s=0;if(q===a)s=1e3;else if(qq.includes(' '+a+' '))s=a.length*2;else if(q.length>=3&&a.startsWith(q))s=q.length;if(s>bs){bs=s;best=f;bi=i}});
@@ -460,7 +590,7 @@ function findFood(q0){
 {const seen=new Set(),o=[];for(const f of FOODS)for(const n of f.nm){const k=norm(n);if(!seen.has(k)){seen.add(k);o.push(`<option value="${esc(n)}"></option>`)}}$('#foods').innerHTML=o.join('')}
 
 /* ---------- Guardado en el móvil (IndexedDB, con respaldo en localStorage) ---------- */
-const S={goal:2000,entries:[],day:today(),loaded:false,gkey:'',gmodel:'',idb:null};
+const S={obj:{kcal:2000,p:125,c:225,g:65},perfil:null,entries:[],day:today(),loaded:false,gkey:'',gmodel:'',idb:null};
 const LK='calkalorias.v1';
 const lsGet=()=>{try{const o=JSON.parse(localStorage.getItem(LK)||'null');return o&&Array.isArray(o.entries)?o:{entries:[],kv:{}}}catch{return{entries:[],kv:{}}}};
 const lsSet=o=>{try{localStorage.setItem(LK,JSON.stringify(o));return true}catch{return false}};
@@ -486,16 +616,16 @@ const sum=a=>a.reduce((t,e)=>({kcal:t.kcal+(+e.kcal||0),p:t.p+(+e.p||0),c:t.c+(+
 const shortD=s=>pd(s).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
 function dayLabel(s){const t=today();if(s===t)return'Hoy, '+shortD(s);if(s===addD(t,-1))return'Ayer, '+shortD(s);return pd(s).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'short'})}
 function renderDay(){
-  const t=sum(dayList()),G=S.goal,rest=G-t.kcal;
+  const t=sum(dayList()),G=S.obj.kcal,rest=G-t.kcal;
   $('#dayLbl').textContent=dayLabel(S.day);
   $('#next').disabled=S.day>=today();
   $('#kTot').textContent=fmt(t.kcal);
   $('#kRest').innerHTML=`de ${fmt(G)} kcal<br>${rest>=0?'quedan '+fmt(rest):'te pasas '+fmt(-rest)}`;
   $('#kBar').classList.toggle('over',rest<0);$('#kBar i').style.width=Math.min(100,t.kcal/G*100)+'%';
-  const T={p:G*.25/4,c:G*.45/4,g:G*.30/9};
+  const T={p:S.obj.p,c:S.obj.c,g:S.obj.g};
   $('#macros').innerHTML=[['p','Proteínas'],['c','Hidratos'],['g','Grasas']].map(([k,l])=>
-    `<div class="mr"><b>${l}</b><div class="bar${t[k]>T[k]*1.1?' over':''}"><i style="width:${Math.min(100,t[k]/T[k]*100)}%"></i></div><span class="num">${fmt(t[k])} / ${fmt(T[k])} g</span></div>`).join('');
-  $('#goalV').textContent=fmt(G);
+    `<div class="mr"><b>${l}</b><div class="bar${t[k]>T[k]*1.1?' over':''}"><i style="width:${T[k]>0?Math.min(100,t[k]/T[k]*100):0}%"></i></div><span class="num">${fmt(t[k])} / ${fmt(T[k])} g</span></div>`).join('');
+  $('#goalV').textContent=fmt(G);$('#goalM').textContent=`P ${fmt(S.obj.p)} · H ${fmt(S.obj.c)} · G ${fmt(S.obj.g)} g`;renderMic();
   const days=[...Array(7)].map((_,i)=>addD(S.day,i-6));
   const kc=days.map(d=>sum(S.entries.filter(e=>e.fecha===d)).kcal);
   const mx=Math.max(G*1.15,...kc.map(k=>k*1.05)),gp=G/mx*100;
@@ -526,11 +656,19 @@ $('#prev').onclick=()=>{S.day=addD(S.day,-1);load()};
 $('#next').onclick=()=>{if(S.day<today()){S.day=addD(S.day,1);load()}};
 $('#wk').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b&&b.dataset.d!==S.day){S.day=b.dataset.d;load()}});
 const goalUI=o=>{$('#goalF').classList.toggle('hid',!o);$('#goalBtn').classList.toggle('hid',o)};
-$('#goalBtn').onclick=()=>{$('#goalIn').value=S.goal;goalUI(true);$('#goalIn').focus()};
+function gSum(){const p=num($('#gP').value),c=num($('#gC').value),g=num($('#gG').value),k=num($('#gK').value),s=p*4+c*4+g*9;
+  $('#gSum').textContent=isNaN(s)?'Rellena los tres macros.':`Los macros suman ${fmt(s)} kcal`+(k>0?(Math.abs(s-k)>k*.05?` y tu objetivo es ${fmt(k)}: no cuadran.`:' · cuadra con tu objetivo.'):'')}
+function goalOpen(){$('#gK').value=S.obj.kcal;$('#gP').value=S.obj.p;$('#gC').value=S.obj.c;$('#gG').value=S.obj.g;gSum();goalUI(true);$('#gK').focus()}
+$('#goalBtn').onclick=goalOpen;
 $('#goalX').onclick=()=>goalUI(false);
-$('#goalF').onsubmit=async e=>{e.preventDefault();const v=Math.round(num($('#goalIn').value));
-  if(!(v>=800&&v<=6000)){toast('Pon un objetivo entre 800 y 6000 kcal.');return}
-  S.goal=v;goalUI(false);renderDay();try{await store.set('meta',v)}catch{toast('No se pudo guardar el objetivo.')}};
+$('#goalF').addEventListener('input',gSum);
+$('#gEq').onclick=()=>{const s=num($('#gP').value)*4+num($('#gC').value)*4+num($('#gG').value)*9;if(s>0){$('#gK').value=Math.round(s/10)*10;gSum()}};
+$('#gRe').onclick=()=>{goalUI(false);obOpen()};
+$('#goalF').onsubmit=async e=>{e.preventDefault();const k=Math.round(num($('#gK').value)),p=Math.round(num($('#gP').value)),c=Math.round(num($('#gC').value)),g=Math.round(num($('#gG').value));
+  if(!(k>=800&&k<=6000)){toast('Pon un objetivo entre 800 y 6000 kcal.');return}
+  if(![p,c,g].every(x=>x>=0&&x<=1000)){toast('Revisa los gramos de proteínas, hidratos y grasas.');return}
+  await setObj({kcal:k,p,c,g});goalUI(false)};
+async function setObj(o){S.obj=o;renderDay();renderPerfil();try{await store.set('obj',o)}catch{toast('No se pudo guardar el objetivo.')}}
 
 /* ---------- Pestañas ---------- */
 function tab(t){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));$$('.pan').forEach(p=>p.classList.toggle('hid',p.id!=='p-'+t))}
@@ -614,17 +752,19 @@ function offItem(p){
   if(k>=450)con.push('Muy calórico por gramo');
   if(+p.additives_n>=5)con.push(`Lleva ${p.additives_n} aditivos`);
   if(!pro.length)pro.push('Sin ventajas claras con estos datos');if(!con.length)con.push('Sin contras claros con estos datos');
+  const mi100={};for(const[mk,on,fx]of[['fib','fiber',1],['az','sugars',1],['sat','saturated-fat',1],['sal','salt',1],['ca','calcium',1e3],['fe','iron',1e3],['k','potassium',1e3],['mg','magnesium',1e3],['vc','vitamin-c',1e3],['vd','vitamin-d',1e6],['b12','vitamin-b12',1e6]]){const x=v(on);if(!isNaN(x))mi100[mk]=x*fx}
+  if(mi100.sal==null&&!isNaN(v('sodium')))mi100.sal=v('sodium')*2.5;
   const sq=parseFloat(p.serving_quantity),gr=Number.isFinite(sq)&&sq>0&&sq<2000?sq:100,m=gr/100,nm=offName(p),z=x=>isNaN(x)?0:x;
   const meta=[ns.length===1&&'abcde'.includes(ns)?'Nutri-Score '+ns.toUpperCase():'',nova>=1&&nova<=4?'NOVA '+nova:'',`${fmt(k)} kcal/100 g`].filter(Boolean).join(' · ');
-  return{tipo:'producto',nombre:nm,conf:'',items:[{nombre:nm,gramos:gr,kcal:k*m,p:z(P)*m,c:z(C)*m,g:z(F)*m,pros:pro.slice(0,4),contras:con.slice(0,4)}],
+  return{tipo:'producto',nombre:nm,conf:'',items:[{nombre:nm,gramos:gr,kcal:k*m,p:z(P)*m,c:z(C)*m,g:z(F)*m,mi:scaleMi(mi100,m),pros:pro.slice(0,4),contras:con.slice(0,4)}],
     resumen:localSum([{p:z(P),c:z(C),g:z(F)}]),supuestos:(gr===100?'Cantidad: 100 g. ':`Cantidad: 1 ración según el envase (${String(p.serving_size||gr+' g').slice(0,40)}). `)+'Cámbiala arriba si has tomado otra.',porcion:meta,
     img:/^https:\/\//.test(p.image_front_small_url||'')?p.image_front_small_url:''}
 }
 
 /* ---------- IA opcional (Gemini, clave del usuario) ---------- */
 const SHAPE=`Responde SOLO con un objeto JSON con esta forma (números sin unidades):
-{"tipo":"producto|plato_casero|plato_preparado|etiqueta|varios|no_comida","nombre":"nombre corto en español","confianza":"alta|media|baja","items":[{"nombre":"...","gramos":0,"kcal":0,"proteinas":0,"hidratos":0,"grasas":0,"pros":["..."],"contras":["..."]}],"resumen":"1-2 frases valorando esta comida en conjunto","supuestos":"lo que has supuesto: tamaño de ración, aceite, etc."}
-Reglas: los valores de cada item son para los "gramos" de ese item, no por 100 g. De 1 a 3 pros y de 1 a 3 contras por item, frases de menos de 12 palabras, concretas y honestas (nutrientes, saciedad, azúcar, sal, grasa, procesado). Si no hay contras relevantes, pon "Sin contras relevantes en cantidades normales". Español de España.`;
+{"tipo":"producto|plato_casero|plato_preparado|etiqueta|varios|no_comida","nombre":"nombre corto en español","confianza":"alta|media|baja","items":[{"nombre":"...","gramos":0,"kcal":0,"proteinas":0,"hidratos":0,"grasas":0,"micros":{"fibra":0,"azucares":0,"grasa_saturada":0,"sal":0,"calcio_mg":0,"hierro_mg":0,"potasio_mg":0,"magnesio_mg":0,"vitamina_c_mg":0,"vitamina_d_ug":0,"vitamina_b12_ug":0},"pros":["..."],"contras":["..."]}],"resumen":"1-2 frases valorando esta comida en conjunto","supuestos":"lo que has supuesto: tamaño de ración, aceite, etc."}
+Reglas: los valores de cada item (también los micros: fibra, azúcares, grasa saturada y sal en g; minerales y vitamina C en mg; vitaminas D y B12 en µg) son para los "gramos" de ese item, no por 100 g. De 1 a 3 pros y de 1 a 3 contras por item, frases de menos de 12 palabras, concretas y honestas (nutrientes, saciedad, azúcar, sal, grasa, procesado). Si no hay contras relevantes, pon "Sin contras relevantes en cantidades normales". Español de España.`;
 const P_FOTO=h=>`Eres dietista-nutricionista. Te paso una foto de algo que alguien va a comer o se ha comido. Estima su energía y nutrientes.
 - Producto envasado con la tabla nutricional visible: léela y usa sus datos; tipo "etiqueta". Si se ve el peso del envase o de la ración, úsalo; si no, supón una ración típica.
 - Alimento o producto suelto (fruta, yogur, bollo, bebida...): tipo "producto".
@@ -664,11 +804,13 @@ async function gemini(prompt,img,signal){
   if(!txt)throw{code:j?.promptFeedback?.blockReason?'refused':'empty'};
   return parseJSON(txt);
 }
+const GMI={fibra:'fib',azucares:'az',grasa_saturada:'sat',sal:'sal',calcio_mg:'ca',hierro_mg:'fe',potasio_mg:'k',magnesio_mg:'mg',vitamina_c_mg:'vc',vitamina_d_ug:'vd',vitamina_b12_ug:'b12'};
+function cleanMi(o){if(!o||typeof o!=='object')return undefined;const r={};for(const[a,b]of Object.entries(GMI)){const x=+o[a];if(o[a]!=null&&Number.isFinite(x)&&x>=0)r[b]=x}return Object.keys(r).length?r:undefined}
 const arr=a=>(Array.isArray(a)?a:[]).map(x=>String(x).slice(0,160)).filter(Boolean).slice(0,4);
 function clean(r){
   if(!r||typeof r!=='object'||Array.isArray(r))throw{code:'invalid_json'};
   const n=v=>{const x=+v;return Number.isFinite(x)&&x>0?x:0};
-  const items=(Array.isArray(r.items)?r.items:[]).filter(i=>i&&typeof i==='object').map(i=>({nombre:String(i.nombre||'Alimento').slice(0,80),gramos:n(i.gramos),kcal:n(i.kcal),p:n(i.proteinas),c:n(i.hidratos),g:n(i.grasas),pros:arr(i.pros),contras:arr(i.contras)}));
+  const items=(Array.isArray(r.items)?r.items:[]).filter(i=>i&&typeof i==='object').map(i=>({nombre:String(i.nombre||'Alimento').slice(0,80),gramos:n(i.gramos),kcal:n(i.kcal),p:n(i.proteinas),c:n(i.hidratos),g:n(i.grasas),mi:cleanMi(i.micros),pros:arr(i.pros),contras:arr(i.contras)}));
   return{tipo:String(r.tipo||''),nombre:String(r.nombre||'Comida').slice(0,80),conf:String(r.confianza||'').slice(0,10),items,resumen:String(r.resumen||'').slice(0,400),supuestos:String(r.supuestos||'').slice(0,400)};
 }
 function errMsg(e){if(e?.name==='TypeError')return'Sin conexión: la IA necesita internet. Mientras, mételo a mano.';
@@ -725,7 +867,8 @@ $('#labF').onsubmit=e=>{e.preventDefault();
   const p=v('#lP',fd?.p),c=v('#lC',fd?.c),g=v('#lF',fd?.g),m=gr/100;
   const pc=fd&&isNaN(kIn)?{pro:[fd.pro],con:[fd.con]}:rules(k,p,c,g);
   st('#stLab','');
-  const item={nombre:name,gramos:gr,kcal:k*m,p:p*m,c:c*m,g:g*m,pros:pc.pro,contras:pc.con};
+  const m100=fd&&isNaN(kIn)&&fd.mi?{...fd.mi}:{};for(const[id,mk]of[['#lAz','az'],['#lSat','sat'],['#lFib','fib'],['#lSal','sal']]){const x=num($(id).value);if(!isNaN(x))m100[mk]=x}
+  const item={nombre:name,gramos:gr,kcal:k*m,p:p*m,c:c*m,g:g*m,mi:scaleMi(m100,m),pros:pc.pro,contras:pc.con};
   showRes({tipo:'etiqueta',nombre:name,conf:'',items:[item],resumen:localSum([item]),supuestos:fd&&isNaN(kIn)?`Valores de la tabla para «${fd.label}».`:(fd&&['#lP','#lC','#lF'].some(x=>isNaN(num($(x).value)))?`Macros que faltaban tomados de la tabla («${fd.label}»).`:'')},'etiqueta');
 };
 
@@ -750,13 +893,13 @@ function validRows(rows){
 function portion(){const tot=Math.max(1,num($('#rT').value)||1),eat=Math.max(.25,num($('#rE').value)||1);return{tot,eat,f:eat/tot}}
 $('#goRecLocal').onclick=()=>{const rows=readRows();if(!validRows(rows))return;const{tot,eat,f}=portion(),items=[],miss=[];
   for(const r of rows){const fd=findFood(r.n),k=!isNaN(r.k)?r.k:fd?.kcal;if(k==null||isNaN(k)){miss.push(r.n);continue}
-    const m=r.g/100*f;items.push({nombre:r.n,gramos:r.g*f,kcal:k*m,p:(fd?.p||0)*m,c:(fd?.c||0)*m,g:(fd?.g||0)*m,pros:fd?[fd.pro]:[],contras:fd?[fd.con]:[]})}
+    const m=r.g/100*f;items.push({nombre:r.n,gramos:r.g*f,kcal:k*m,p:(fd?.p||0)*m,c:(fd?.c||0)*m,g:(fd?.g||0)*m,mi:fd&&isNaN(r.k)?scaleMi(fd.mi,m):undefined,pros:fd?[fd.pro]:[],contras:fd?[fd.con]:[]})}
   if(miss.length){st('#stRec',`Me faltan las kcal por 100 g de: ${miss.join(', ')}.`,1);return}
   st('#stRec','');
   showRes({tipo:'plato_casero',nombre:$('#rN').value.trim()||'Plato casero',conf:'',items,resumen:localSum(items),supuestos:'Valores orientativos de la tabla, con los pesos en crudo.',porcion:`tu ración: ${f1(eat)} de ${f1(tot)}`},'receta')};
 $('#goRecAI').onclick=()=>{const rows=readRows();if(!validRows(rows))return;const{tot,eat,f}=portion(),name=$('#rN').value.trim()||'Plato casero';
   const lines=rows.map(r=>`- ${r.n}: ${r.g} g${!isNaN(r.k)?` (etiqueta: ${r.k} kcal/100 g)`:''}`).join('\n');
-  ask(P_REC(name,lines,tot),null,'#stRec','receta',r=>{r.items=r.items.map(i=>({...i,gramos:i.gramos*f,kcal:i.kcal*f,p:i.p*f,c:i.c*f,g:i.g*f}));r.nombre=name;r.porcion=`tu ración: ${f1(eat)} de ${f1(tot)}`})};
+  ask(P_REC(name,lines,tot),null,'#stRec','receta',r=>{r.items=r.items.map(i=>({...i,gramos:i.gramos*f,kcal:i.kcal*f,p:i.p*f,c:i.c*f,g:i.g*f,mi:scaleMi(i.mi,f)}));r.nombre=name;r.porcion=`tu ración: ${f1(eat)} de ${f1(tot)}`})};
 
 /* ---------- Resultado ---------- */
 let R=null;
@@ -773,21 +916,36 @@ function showRes(r,orig){
   $('#rMeta').textContent=[ORIG[orig],R.conf?'confianza '+R.conf:'',R.porcion].filter(Boolean).join(' · ');
   $('#rItems').innerHTML=R.items.map((i,k)=>`<div class="it"><div class="ih"><b>${esc(i.nombre)}</b><span class="num" id="ik${k}">${fmt(i.kcal)} kcal</span></div><div class="ig"><label>Cantidad <input class="in qi" data-k="${k}" inputmode="decimal" value="${Math.round(i.gramos)}" aria-label="Gramos de ${esc(i.nombre)}"> g</label><span class="num" id="im${k}">${mac(i)}</span></div>${pcl(i)}</div>`).join('');
   $('#rSum').textContent=R.resumen||'';
-  $('#rAss').textContent=R.supuestos?'Supuestos: '+R.supuestos:'';
+  $('#rAss').textContent=R.supuestos?'Supuestos: '+R.supuestos:'';renderResMic();
   $('#rCas').classList.toggle('hid',!(R.tipo==='plato_casero'&&orig!=='receta'));
   setMeal(defMeal());totRes();
   $('#res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
 $('#rItems').addEventListener('input',e=>{const q=e.target.closest('.qi');if(!q||!R)return;const k=+q.dataset.k,i=R.items[k],b=i.base,v=num(q.value);
-  if(!(v>=0)||!(b.gramos>0))return;const x=v/b.gramos;Object.assign(i,{gramos:v,kcal:b.kcal*x,p:b.p*x,c:b.c*x,g:b.g*x});
-  $('#ik'+k).textContent=fmt(i.kcal)+' kcal';$('#im'+k).textContent=mac(i);totRes()});
+  if(!(v>=0)||!(b.gramos>0))return;const x=v/b.gramos;Object.assign(i,{gramos:v,kcal:b.kcal*x,p:b.p*x,c:b.c*x,g:b.g*x,mi:scaleMi(b.mi,x)});
+  $('#ik'+k).textContent=fmt(i.kcal)+' kcal';$('#im'+k).textContent=mac(i);totRes();renderResMic()});
+function renderResMic(){const s=itemsMi(R.items),keys=MKEYS.filter(k=>s.mc[k]),box=$('#rMic');
+  box.classList.toggle('hid',!keys.length);if(!keys.length)return;
+  const inc={};keys.forEach(k=>inc[k]=s.mc[k]<s.mn);
+  $('#rMicL').innerHTML=miRows(s.mi,inc,keys);
+  const sh=['fib','sal','az'].filter(k=>keys.includes(k)).map(k=>{const m=MK.find(x=>x[0]===k);return `${m[1]} ${fu(s.mi[k],m[2])} ${m[2]}`});
+  $('#rMicS').textContent=sh.join(' · ')}
+function renderMic(){
+  const list=dayList(),tot={},inc={};for(const k of MKEYS){tot[k]=0;inc[k]=false}
+  let sin=0;for(const e of list){if(!e.mi||!Object.keys(e.mi).length){sin++;MKEYS.forEach(k=>inc[k]=true);continue}
+    for(const k of MKEYS){if(e.mi[k]!=null)tot[k]+=+e.mi[k]||0;if(e.mi[k]==null||(e.mc&&e.mn&&(e.mc[k]||0)<e.mn))inc[k]=true}}
+  if(!list.length)MKEYS.forEach(k=>inc[k]=false);
+  const R2=refs();$('#micList').innerHTML=miRows(tot,inc);
+  $('#micSum').textContent=`Fibra ${f1(tot.fib)}/${R2.fib} g · Sal ${f1(tot.sal)}/${R2.sal} g · Azúcares ${fmt(tot.az)}/${R2.az} g`;
+  $('#micNote').textContent=(MKEYS.some(k=>inc[k])?(sin?`* ${sin===1?'Una comida no tiene':sin+' comidas no tienen'} datos de micros (p. ej. con kcal metidas a mano), así que la cifra real puede ser mayor. `:'* A alguna comida le faltan datos de ese nutriente. '):'')+'Referencias orientativas para adultos: EFSA; sal, OMS; azúcares totales, referencia de etiquetado de la UE; grasa saturada, menos del 10\u00a0% de tus kcal.'}
 function closeRes(){R=null;$('#res').classList.add('hid')}
 $('#dropBtn').onclick=closeRes;
 $('#toRec').onclick=()=>{if(!R)return;$('#rows').innerHTML='';R.items.forEach(i=>addRow(i.nombre,Math.round(i.gramos)));$('#rN').value=R.nombre;$('#rT').value=1;$('#rE').value=1;
   tab('receta');$('.add').scrollIntoView({block:'start'});st('#stRec','Revisa ingredientes y pesos (lo que hay en la foto) y pulsa calcular.')};
 $('#saveBtn').onclick=async()=>{if(!R)return;const t=sum(R.items);
   const e={id:newId(),fecha:S.day,comida:meal(),nombre:R.nombre,kcal:r1(t.kcal),p:r1(t.p),c:r1(t.c),g:r1(t.g),origen:R.orig,resumen:R.resumen||'',
-    items:R.items.map(i=>({nombre:i.nombre,gramos:r1(i.gramos),kcal:r1(i.kcal),p:r1(i.p),c:r1(i.c),g:r1(i.g),pros:i.pros||[],contras:i.contras||[]})),creado:Date.now()};
+    items:R.items.map(i=>({nombre:i.nombre,gramos:r1(i.gramos),kcal:r1(i.kcal),p:r1(i.p),c:r1(i.c),g:r1(i.g),mi:roundMi(i.mi),pros:i.pros||[],contras:i.contras||[]})),creado:Date.now()};
+  {const s=itemsMi(R.items);if(Object.keys(s.mi).length){e.mi=roundMi(s.mi);e.mc=s.mc;e.mn=s.mn}}
   const b=$('#saveBtn');b.disabled=true;const ok=await addEntry(e);b.disabled=false;
   if(ok){toast(`Apuntado: ${e.nombre} · ${fmt(e.kcal)} kcal`);closeRes();
     if(e.origen==='foto'){photo=null;$('#pv').classList.add('hid');$('#hint').value='';$('#goFoto').disabled=true}
@@ -798,14 +956,16 @@ $('#dList').addEventListener('click',async e=>{const b=e.target.closest('[data-d
   b.disabled=true;const copy=JSON.parse(JSON.stringify(en));if(await delEntry(en.id))toast(`Borrado: ${en.nombre}`,'Deshacer',()=>addEntry(copy));else b.disabled=false});
 
 /* ---------- Copia de seguridad ---------- */
-$('#expBtn').onclick=async()=>{try{const data={app:'calkalorias',version:1,exportado:new Date().toISOString(),meta:S.goal,entries:await store.all()};
+$('#expBtn').onclick=async()=>{try{const data={app:'calkalorias',version:2,exportado:new Date().toISOString(),obj:S.obj,perfil:S.perfil,entries:await store.all()};
   const u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),a=document.createElement('a');
   a.href=u;a.download=`calkalorias-copia-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
   st('#stBak',`Copia descargada con ${data.entries.length} comidas.`)}catch{st('#stBak','No se pudo crear la copia.',1)}};
 $('#impIn').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(!['calkalorias','bocado'].includes(d?.app)||!Array.isArray(d.entries))throw 0;
     let n=0;for(const x of d.entries)if(x&&typeof x.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.fecha||'')){await store.put(x);n++}
-    if(+d.meta>=800&&+d.meta<=6000){S.goal=+d.meta;await store.set('meta',S.goal)}
+    if(d.obj&&+d.obj.kcal>=800&&+d.obj.kcal<=6000)await setObj({kcal:+d.obj.kcal,p:+d.obj.p||0,c:+d.obj.c||0,g:+d.obj.g||0});
+    else if(+d.meta>=800&&+d.meta<=6000)await setObj(splitKcal(+d.meta));
+    if(d.perfil&&typeof d.perfil==='object'){S.perfil=d.perfil;await store.set('perfil',S.perfil);renderPerfil()}
     await load();st('#stBak',`Restauradas ${n} comidas.`)}catch{st('#stBak','Ese archivo no es una copia de CALKALORIAS.',1)}};
 
 /* ---------- Aviso ---------- */
@@ -813,6 +973,63 @@ let tT=0;
 function toast(msg,act,fn){const t=$('#toast');t.textContent='';const s=document.createElement('span');s.textContent=msg;t.append(s);
   if(act){const b=document.createElement('button');b.type='button';b.textContent=act;b.onclick=()=>{t.classList.add('hid');fn()};t.append(b)}
   t.classList.remove('hid');clearTimeout(tT);tT=setTimeout(()=>t.classList.add('hid'),act?6000:3500)}
+
+/* ---------- Bienvenida: perfil y objetivo ---------- */
+const splitKcal=k=>({kcal:k,p:Math.round(k*.25/4/5)*5,c:Math.round(k*.45/4/5)*5,g:Math.round(k*.30/9/5)*5});
+const OBN={deficit:'Perder grasa',mantener:'Mantenerme',superavit:'Ganar músculo'},TIPN={fuerza:'fuerza',cardio:'cardio',mixto:'mixto',ninguno:'sin ejercicio'},DIAN={sentado:'casi todo sentado',depie:'bastante de pie',fisico:'trabajo físico'};
+const rv=n=>$(`#ob input[name="${n}"]:checked`)?.value;
+const setRv=(n,v)=>$$(`#ob input[name="${n}"]`).forEach(i=>i.checked=i.value===v);
+let obStep=0,obCalc=null;
+function calcObj(d){
+  const hm=d.alt/100,bmi=d.peso/(hm*hm),ref=bmi>30?25*hm*hm:d.peso;
+  const bmr=10*d.peso+6.25*d.alt-5*d.edad+(d.sexo==='hombre'?5:-161);
+  const per={fuerza:.045,mixto:.05,cardio:.055,ninguno:.04}[d.tipo]||.04,base={sentado:1.2,depie:1.35,fisico:1.5}[d.dia]||1.2,dias={'0':0,'1-2':1.5,'3-4':3.5,'5-6':5.5,'7':7}[d.dias]||0;
+  const fac=Math.min(2.1,base+dias*per),tdee=bmr*fac,minor=d.edad<18,goal=minor?'mantener':d.obj;
+  const floor=Math.max(bmr,d.sexo==='hombre'?1500:1200);
+  let kcal=goal==='deficit'?Math.max(tdee*.8,tdee-750):goal==='superavit'?Math.min(tdee*1.1,tdee+400):tdee,floored=false;
+  if(goal==='deficit'&&kcal<floor){kcal=Math.min(floor,tdee);floored=true}
+  kcal=Math.round(kcal/10)*10;
+  const pk=Math.min(2.2,({fuerza:1.8,mixto:1.6,cardio:1.4,ninguno:1.2}[d.tipo]||1.2)+(goal==='deficit'?.4:0));
+  let P=pk*ref,F=Math.min(Math.max(.9*ref,kcal*.2/9),kcal*.35/9),C=(kcal-P*4-F*9)/4;
+  if(C<kcal*.2/4){F=kcal*.2/9;C=(kcal-P*4-F*9)/4}
+  if(C<0){C=0;P=(kcal-F*9)/4}
+  const r5=x=>Math.max(0,Math.round(x/5)*5);
+  return{bmr,fac,tdee,kcal,p:r5(P),c:r5(C),g:r5(F),goal,minor,floored,floor,pk,ref,refAdj:ref!==d.peso,rate:(kcal-tdee)*7/7700}}
+function obData(){return{sexo:rv('obSexo'),edad:Math.round(num($('#obEdad').value)),peso:num($('#obPeso').value),alt:num($('#obAlt').value),dias:rv('obDias'),tipo:rv('obTipo'),dia:rv('obDia'),obj:rv('obObj')}}
+function obCheck(i){const d=obData();
+  if(i===0){if(!d.sexo)return'Elige hombre o mujer.';if(!(d.edad>=14&&d.edad<=100))return'Pon tu edad (entre 14 y 100).';if(!(d.peso>=30&&d.peso<=300))return'Pon tu peso en kg (entre 30 y 300).';if(!(d.alt>=120&&d.alt<=230))return'Pon tu altura en cm (entre 120 y 230).'}
+  if(i===1){if(!d.dias)return'Elige cuántos días entrenas.';if(!d.tipo)return'Elige el tipo de ejercicio.';if(!d.dia)return'Elige cómo es tu día a día.'}
+  if(i===2&&!d.obj)return'Elige un objetivo.';return''}
+function obShow(i){obStep=i;$$('#ob .obs').forEach((s,j)=>s.classList.toggle('hid',j!==i));$('#obStep').textContent=`Paso ${i+1} de 4`;
+  $('#obBack').classList.toggle('hid',i===0);$('#obNext').textContent=i===3?'Usar este objetivo':i===2?'Calcular':'Siguiente';$('#obFin').classList.toggle('hid',i!==3);st('#stOb','');
+  if(i===2){const minor=Math.round(num($('#obEdad').value))<18;$$('#ob input[name="obObj"]').forEach(x=>{x.disabled=minor&&x.value!=='mantener'});if(minor)setRv('obObj','mantener');
+    $('#obMinor').textContent=minor?'Con menos de 18 años tus necesidades cambian con el crecimiento, así que solo te propongo mantener. Si quieres cambiar de peso, coméntalo con tu médico.':''}
+  if(i===3)obResult();$('#ob').scrollTop=0}
+function obResult(){const d=obData(),r=obCalc=calcObj(d),kp=r.p*4/r.kcal*100,kc=r.c*4/r.kcal*100,kg=r.g*9/r.kcal*100;
+  $('#obRT').textContent='Tu objetivo: '+OBN[r.goal].toLowerCase();
+  $('#obK').textContent=fmt(r.kcal);$('#obP').textContent=`${fmt(r.p)} g`;$('#obC').textContent=`${fmt(r.c)} g`;$('#obG').textContent=`${fmt(r.g)} g`;
+  const x=[`Gastas unas <b>${fmt(r.tdee)} kcal al día</b>: metabolismo en reposo ≈ ${fmt(r.bmr)} kcal × ${r.fac.toFixed(2).replace('.',',')} por tu actividad.`];
+  if(r.goal==='deficit')x.push(`Comiendo ${fmt(r.kcal)} kcal tomarías unas ${fmt(r.tdee-r.kcal)} menos de las que gastas: unos <b>${f1(-r.rate)} kg menos por semana</b>, un ritmo sostenible.`);
+  if(r.goal==='mantener')x.push(`Comiendo unas ${fmt(r.kcal)} kcal deberías mantener tu peso.`);
+  if(r.goal==='superavit')x.push(`Comiendo ${fmt(r.kcal)} kcal tomarías unas ${fmt(r.kcal-r.tdee)} más de las que gastas (≈ ${f1(r.rate)} kg por semana). Para que sea músculo y no solo grasa, acompáñalo de entreno de fuerza.`);
+  if(r.floored)x.push(`He puesto un mínimo de ${fmt(r.kcal)} kcal: bajar más de eso no es recomendable sin control profesional.`);
+  x.push(`Proteínas: ${f1(r.p/r.ref)} g por kg${r.refAdj?' de un peso de referencia para tu altura':''}, ${r.goal==='deficit'?'para no perder músculo mientras bajas':'para recuperarte bien del ejercicio'}. Grasas: ${Math.round(kg)}\u00a0% de las kcal. El resto, hidratos (${Math.round(kc)}\u00a0%).`);
+  if(r.minor)x.push('Como tienes menos de 18 años, el cálculo es solo orientativo: lo ideal es que lo revise un profesional.');
+  x.push('Es una estimación: si en 2–3 semanas el peso no va como esperas, ajusta unas 100–200 kcal. Puedes cambiar todo a mano cuando quieras.');
+  $('#obX').innerHTML=x.map(t=>`<li>${t}</li>`).join('')}
+function obOpen(){const p=S.perfil||{};setRv('obSexo',p.sexo);$('#obEdad').value=p.edad||'';$('#obPeso').value=p.peso||'';$('#obAlt').value=p.alt||'';setRv('obDias',p.dias);setRv('obTipo',p.tipo);setRv('obDia',p.dia);setRv('obObj',p.obj);
+  $('#obSkip').textContent=S.perfil?'Cancelar':`Ahora no, usar ${fmt(S.obj.kcal)} kcal`;$('#ob').classList.remove('hid');document.body.style.overflow='hidden';obShow(0)}
+function obClose(){$('#ob').classList.add('hid');document.body.style.overflow='';store.set('obVisto',true)}
+async function obApply(){const d=obData(),r=obCalc||calcObj(d);S.perfil={...d,obj:r.goal,fecha:today()};await store.set('perfil',S.perfil);await setObj({kcal:r.kcal,p:r.p,c:r.c,g:r.g});renderPerfil();obClose()}
+$('#obNext').onclick=async()=>{const er=obCheck(obStep);if(er){st('#stOb',er,1);return}if(obStep<3)obShow(obStep+1);else{await obApply();toast(`Objetivo guardado: ${fmt(S.obj.kcal)} kcal al día`);$('.day').scrollIntoView({block:'start'})}};
+$('#obBack').onclick=()=>obShow(Math.max(0,obStep-1));
+$('#obMan').onclick=async()=>{await obApply();$('.day').scrollIntoView({block:'start'});goalOpen()};
+$('#obSkip').onclick=obClose;
+$('#ob').addEventListener('keydown',e=>{if(e.key==='Escape')obClose()});
+$('#pfBtn').onclick=obOpen;
+function renderPerfil(){const p=S.perfil;
+  $('#pfTxt').textContent=p?`${p.sexo==='hombre'?'Hombre':'Mujer'} · ${p.edad} años · ${f1(p.peso)} kg · ${fmt(p.alt)} cm · entrenas ${p.dias==='0'?'0 días':p.dias==='7'?'todos los días':p.dias.replace('-','–')+' días'} (${TIPN[p.tipo]||p.tipo}) · ${DIAN[p.dia]||''} · objetivo: ${(OBN[p.obj]||'').toLowerCase()}. Objetivo actual: ${fmt(S.obj.kcal)} kcal, P ${fmt(S.obj.p)} · H ${fmt(S.obj.c)} · G ${fmt(S.obj.g)} g.`:'Aún no has calculado tu objetivo. Te pregunto tus datos y te recomiendo kcal y macros.';
+  $('#pfBtn').textContent=p?'Recalcular con datos nuevos':'Calcular mi objetivo'}
 
 /* ---------- Modo claro / oscuro ---------- */
 const TK='calkalorias.tema',mqDark=matchMedia('(prefers-color-scheme: dark)');
@@ -832,9 +1049,12 @@ applyTheme();
 addRow();addRow();addRow();setMeal(defMeal());renderAll();updAI();
 (async()=>{
   try{S.idb=await idbOpen()}catch{S.idb=null}
-  try{const m=+(await store.get('meta'));if(m>0)S.goal=m;S.gkey=(await store.get('gkey'))||'';S.gmodel=(await store.get('gmodel'))||''}catch{}
+  try{const o=await store.get('obj'),m=+(await store.get('meta'));if(o&&+o.kcal>0)S.obj=o;else if(m>0)S.obj=splitKcal(m);
+    S.perfil=(await store.get('perfil'))||null;S.gkey=(await store.get('gkey'))||'';S.gmodel=(await store.get('gmodel'))||''}catch{}
+  renderPerfil();
   $('#gKey').value=S.gkey;$('#gModel').value=S.gmodel;updAI();
   await load();
+  try{if(!S.perfil&&!(await store.get('obVisto')))obOpen()}catch{}
   try{navigator.storage?.persist?.()}catch{}
 })();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
