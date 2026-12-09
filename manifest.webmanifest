@@ -1,0 +1,17 @@
+{
+  "name": "CALKALORIAS · calculadora de kcal",
+  "short_name": "CALKALORIAS",
+  "description": "Calorías y qué te aporta cada cosa que comes: código de barras, platos caseros y diario.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f5a3c",
+  "theme_color": "#1f5a3c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
