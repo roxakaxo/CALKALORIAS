@@ -4,16 +4,26 @@ App web instalable (PWA). No depende de Claude ni de ninguna suscripción. Tu di
 
 ## Qué hace
 
-- **Bienvenida:** la primera vez pregunta sexo, edad, peso, altura, ejercicio semanal y objetivo (déficit, mantener o superávit) y recomienda kcal y macros. Se puede recalcular en Ajustes.
-- **Objetivo editable:** kcal, proteínas, hidratos y grasas diarios.
-- **Micronutrientes (desplegable):** fibra, azúcares, grasa saturada, sal, calcio, hierro, potasio, magnesio y vitaminas C, D y B12.
+**Apuntar comidas**
+- **Código de barras:** escanéalo, haz foto del código o escribe los números. Datos de Open Food Facts (gratis, necesita internet).
+- **Buscar por nombre** en Open Food Facts cuando no tienes el código a mano.
+- **Foto de la tabla nutricional:** la lee el propio móvil (sin IA) y rellena los datos para que los revises.
+- **Plato casero:** ingredientes y pesos, con raciones. **Mis recetas** guarda tus platos para reutilizarlos.
+- **Tabla interna** de unos 150 alimentos y platos españoles (paella, cocido, lentejas, bocadillos…), más **Mis alimentos**, que creas tú.
+- **Lo de siempre:** favoritos (★) y comidas recientes, con un toque.
+- **Editar, repetir, copiar a hoy** cualquier comida, o **copiar todo el día anterior**.
+- **IA opcional** (foto de un plato o descripción libre) con tu clave gratuita de Google Gemini.
 
-- **Producto envasado:** escaneas el código de barras (o lo escribes) y saca kcal, macros, Nutri-Score y grado de procesado de Open Food Facts, una base de datos abierta y gratuita. Necesita internet.
-- **Plato casero:** metes los ingredientes con sus pesos y las raciones; calcula con la tabla interna de ~110 alimentos. Funciona sin conexión.
-- **A mano:** un alimento de la tabla o los datos de una etiqueta.
-- **Modo claro, oscuro o automático** (botón de la luna arriba o en Ajustes).
-- **Pros y contras** de cada cosa, diario por comidas, objetivo diario y gráfico de 7 días.
-- **Opcional:** foto de un plato o descripción libre con Google Gemini, usando tu propia clave gratuita (en Ajustes, apagado por defecto).
+**Seguimiento**
+- **Bienvenida:** la primera vez pregunta sexo, edad, peso, altura, ejercicio semanal y objetivo (déficit, mantener o superávit) y recomienda kcal y macros.
+- **Objetivo editable:** kcal, proteínas, hidratos y grasas.
+- **Micronutrientes (desplegable):** fibra, azúcares, grasa saturada, sal, calcio, hierro, potasio, magnesio y vitaminas C, D y B12.
+- **Qué me falta hoy:** kcal que quedan, nutrientes que faltan con ideas concretas, y avisos de sal, azúcar o grasa saturada.
+- **Resumen de la semana:** totales, días en objetivo, medias y los contras que más se repiten.
+- **Peso:** gráfico, tendencia y propuesta de ajuste del objetivo si no vas al ritmo esperado.
+- **Agua:** vasos, objetivo según tu peso y **recordatorio** (dentro de la app, notificación y avisos diarios en tu calendario).
+- **Racha** de días seguidos apuntando.
+- **Pros y contras** de cada cosa, **modo claro/oscuro**, **exportar a Excel (CSV)** y copia de seguridad.
 
 ## Publicarla gratis en GitHub Pages (una sola vez, ~10 minutos)
 

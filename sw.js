@@ -1,5 +1,5 @@
 /* CALKALORIAS: funciona sin conexión. Cambia VERSION cuando actualices los archivos. */
-const VERSION = 'calkalorias-v2';
+const VERSION = 'calkalorias-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -36,4 +36,13 @@ self.addEventListener('fetch', e => {
     );
   }
   // Open Food Facts y Google Gemini van siempre a la red (no se guardan).
+});
+
+// Al tocar una notificación (recordatorio de agua), abre o enfoca la app.
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    for (const c of cs) if ('focus' in c) return c.focus();
+    return self.clients.openWindow('./');
+  }));
 });
