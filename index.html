@@ -111,6 +111,7 @@ a{color:inherit;text-underline-offset:3px}
 <div class="r8"></div>
 <div class="kc"><div><span class="l">Calorías</span><b id="kTot" class="num">0</b></div><small id="kRest">de 2000 kcal<br>quedan 2000</small></div>
 <div class="bar kbar" id="kBar"><i></i></div>
+<p class="tip kex" id="kExtra"></p>
 <div class="r4"></div>
 <div id="macros"></div>
 <details class="mic" id="micBox"><summary><span><b>Micronutrientes y más</b><small id="micSum"></small></span></summary><div id="micList"></div><p class="tip" id="micNote"></p></details>
@@ -119,7 +120,7 @@ a{color:inherit;text-underline-offset:3px}
 <div class="wk" id="wk"></div>
 <details class="mic" id="semBox" style="margin-top:12px"><summary><span><b>Resumen de la semana</b><small id="semSum"></small></span></summary><div id="semBody"></div></details>
 <div class="gr">
-<button class="goal" id="goalBtn" type="button"><span>Objetivo <i class="lg" aria-hidden="true"></i> <b id="goalV" class="num">2000</b> kcal/día</span><span class="gm num" id="goalM"></span><u>cambiar</u></button>
+<button class="goal" id="goalBtn" type="button"><span><span id="goalL">Objetivo</span> <i class="lg" aria-hidden="true"></i> <b id="goalV" class="num">2000</b> kcal/día</span><span class="gm num" id="goalM"></span><u>cambiar</u></button>
 <form id="goalF" class="gf hid" novalidate>
 <div class="g4"><label class="fld">kcal/día<input class="in" id="gK" inputmode="numeric"></label><label class="fld">Proteínas (g)<input class="in" id="gP" inputmode="numeric"></label><label class="fld">Hidratos (g)<input class="in" id="gC" inputmode="numeric"></label><label class="fld">Grasas (g)<input class="in" id="gG" inputmode="numeric"></label></div>
 <p class="tip" id="gSum"></p>
@@ -155,6 +156,39 @@ a{color:inherit;text-underline-offset:3px}
 <div class="vasos" id="vasos"></div>
 <div class="arow"><button class="btn sec" id="aguaMenos" type="button">− Vaso</button><button class="btn" id="aguaMas" type="button">+ Vaso</button></div>
 <p class="tip" id="aguaRec" style="margin-top:10px"></p>
+</section>
+
+<section class="lab gasto" aria-labelledby="gastoT">
+<style>
+.gasto{margin-top:16px}
+.gk{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+.gk b{font:900 44px/1 Archivo,system-ui,sans-serif;color:var(--acc)}
+.est{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--mut);vertical-align:middle}
+.entl .mr{grid-template-columns:minmax(0,1fr) auto auto;font-size:15px;border-top:1px solid var(--line)}
+.entl .mr:first-child{border-top:1px solid var(--line)}
+.entl small{color:var(--mut);font-size:13px}
+.entl .btn{min-height:40px;padding:6px 12px;font-size:14px}
+.kex{margin:-4px 0 10px}.kex:empty{display:none}
+</style>
+<div class="ah"><h2 id="gastoT">Ejercicio y pasos</h2><button type="button" data-go="gasto">ajustes</button></div>
+<div class="gk"><b id="gastoV" class="num">≈ 0</b><span class="tip">kcal gastadas</span><span class="est">estimación</span></div>
+<p class="tip" id="gastoInfo"></p>
+<div class="entl" id="entL" style="margin-top:8px"></div>
+<p class="fld" style="margin:14px 0 6px">Pasos del día</p>
+<div class="cf"><input class="in" id="pasosIn" inputmode="numeric" autocomplete="off" placeholder="p. ej. 8500" aria-label="Pasos del día"><button class="btn sec" id="pasosOk" type="button">Guardar</button></div>
+<p class="tip" id="pasosInfo" style="margin-top:6px"></p>
+<div class="row2 r2s" style="margin-top:12px"><label class="btn sec"><input class="vh" type="file" accept="image/*" id="fHevy">Captura de Hevy</label><button class="btn sec" id="entMan" type="button">Entreno a mano</button></div>
+<p class="st" id="stGasto" style="margin-top:8px"></p>
+<form id="entF" class="stack hid" novalidate style="margin-top:6px;padding-top:12px;border-top:4px solid var(--ink)">
+<p class="fld" style="margin:0;font-size:17px" id="entFT">Nuevo entreno</p>
+<p class="tip" id="eHevy"></p>
+<label class="fld">Actividad<select class="in" id="eTipo"></select></label>
+<div class="row2"><label class="fld">Minutos<input class="in" id="eMin" inputmode="numeric" placeholder="60"></label><label class="fld">kcal del reloj (opcional)<input class="in" id="eKcal" inputmode="numeric" placeholder="si las tienes"></label></div>
+<fieldset class="ml" id="eInt" style="margin:0"><legend>Intensidad</legend></fieldset>
+<p id="ePrev" style="margin:0"></p>
+<div class="btns"><button class="btn">Guardar entreno</button><button class="btn sec" type="button" id="eX">Cancelar</button></div>
+</form>
+<p class="tip" style="margin-top:12px">Las kcal de ejercicio y pasos son <b>estimaciones</b> a partir de tu peso, el tiempo y la intensidad: pueden desviarse un 20–30 % arriba o abajo.</p>
 </section>
 
 <section class="lab falta" aria-labelledby="faltaT">
@@ -409,6 +443,13 @@ textarea.in{min-height:92px;resize:vertical}
 <div class="btns"><button class="btn sec" id="agNotif" type="button">Permitir notificaciones</button><button class="btn sec" id="agIcs" type="button">Añadir avisos al calendario</button></div>
 <p class="st" id="stAg"></p>
 <p class="tip">Con la app abierta o recién usada te aviso yo (y con notificación si la permites). Con el móvil bloqueado y la app cerrada, el navegador no deja que una web avise a una hora fija: para eso pulsa «Añadir avisos al calendario», que crea alarmas diarias en el calendario de tu móvil.</p>
+</div></details>
+<details class="cd" id="gastoBox"><summary>Gasto y ejercicio</summary>
+<div class="stack">
+<fieldset class="ml" id="gModo" style="margin:0"><legend>¿Qué hago con lo que gastas?</legend><label><input type="radio" name="gModo" value="dinamico"><span>Sumarlo a mi objetivo</span></label><label><input type="radio" name="gModo" value="fijo"><span>Solo mostrarlo</span></label></fieldset>
+<label class="fld">Cuánto sumar del gasto estimado<select class="in" id="gPct"><option value="50">50 % (más prudente)</option><option value="75">75 % (recomendado)</option><option value="100">100 %</option></select></label>
+<label class="fld">Pasos que ya cuenta tu objetivo<input class="in" id="gPB" inputmode="numeric" placeholder="automático"></label>
+<p class="tip" id="gInfo"></p>
 </div></details>
 <details class="cd" id="maBox"><summary>Mis alimentos</summary>
 <div class="stack"><p class="tip">Los guardas desde «Escribir» marcando «Guardar en Mis alimentos». Luego aparecen al escribir su nombre en cualquier sitio.</p><div id="maL"></div></div></details>
@@ -749,21 +790,22 @@ const sum=a=>a.reduce((t,e)=>({kcal:t.kcal+(+e.kcal||0),p:t.p+(+e.p||0),c:t.c+(+
 const shortD=s=>pd(s).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
 function dayLabel(s){const t=today();if(s===t)return'Hoy, '+shortD(s);if(s===addD(t,-1))return'Ayer, '+shortD(s);return pd(s).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'short'})}
 function renderDay(){
-  const t=sum(dayList()),G=S.obj.kcal,rest=G-t.kcal;
+  const OD=objDia(S.day),t=sum(dayList()),G=OD.kcal,rest=G-t.kcal;
   $('#dayLbl').textContent=dayLabel(S.day);
   $('#next').disabled=S.day>=today();
   $('#kTot').textContent=fmt(t.kcal);
   $('#kRest').innerHTML=`de ${fmt(G)} kcal<br>${rest>=0?'quedan '+fmt(rest):'te pasas '+fmt(-rest)}`;
   $('#kBar').classList.toggle('over',rest<0);$('#kBar i').style.width=Math.min(100,t.kcal/G*100)+'%';
-  const T={p:S.obj.p,c:S.obj.c,g:S.obj.g};
+  const T={p:OD.p,c:OD.c,g:OD.g};
+  $('#kExtra').textContent=OD.extra?`Tu objetivo de hoy incluye +${fmt(OD.extra)} kcal por ejercicio y pasos (estimación).`:'';
   $('#macros').innerHTML=[['p','Proteínas'],['c','Hidratos'],['g','Grasas']].map(([k,l])=>
     `<div class="mr"><b>${l}</b><div class="bar${t[k]>T[k]*1.1?' over':''}"><i style="width:${T[k]>0?Math.min(100,t[k]/T[k]*100):0}%"></i></div><span class="num">${fmt(t[k])} / ${fmt(T[k])} g</span></div>`).join('');
-  $('#goalV').textContent=fmt(G);$('#goalM').textContent=`P ${fmt(S.obj.p)} · H ${fmt(S.obj.c)} · G ${fmt(S.obj.g)} g`;renderMic();
+  $('#goalL').textContent=dinamico()?'Objetivo base':'Objetivo';$('#goalV').textContent=fmt(OD.base);$('#goalM').textContent=`P ${fmt(S.obj.p)} · H ${fmt(OD.baseC)} · G ${fmt(S.obj.g)} g`;renderMic();
   const days=[...Array(7)].map((_,i)=>addD(S.day,i-6));
   const kc=days.map(d=>sum(S.entries.filter(e=>e.fecha===d)).kcal);
-  const mx=Math.max(G*1.15,...kc.map(k=>k*1.05)),gp=G/mx*100;
+  const mx=Math.max(G*1.15,...kc.map(k=>k*1.05)),gp=OD.base/mx*100;
   $('#wk').innerHTML=days.map((d,i)=>{const dt=pd(d);const lt='LMXJVSD'[(dt.getDay()+6)%7];
-    return `<button type="button" data-d="${d}" class="${d===S.day?'sel':''}${kc[i]>G?' over':''}" aria-label="${dt.toLocaleDateString('es-ES',{weekday:'long',day:'numeric'})}: ${fmt(kc[i])} kcal"><span class="bw"><i class="gl" style="bottom:${gp}%"></i>${kc[i]>0?`<span class="b" style="height:${Math.max(2,kc[i]/mx*100)}%"></span>`:''}</span><span class="dl">${lt} ${dt.getDate()}</span></button>`}).join('');
+    return `<button type="button" data-d="${d}" class="${d===S.day?'sel':''}${kc[i]>objDia(d).kcal?' over':''}" aria-label="${dt.toLocaleDateString('es-ES',{weekday:'long',day:'numeric'})}: ${fmt(kc[i])} kcal"><span class="bw"><i class="gl" style="bottom:${gp}%"></i>${kc[i]>0?`<span class="b" style="height:${Math.max(2,kc[i]/mx*100)}%"></span>`:''}</span><span class="dl">${lt} ${dt.getDate()}</span></button>`}).join('');
   const w=kc.filter(k=>k>0);
   $('#wkAvg').textContent=w.length?`media ${fmt(w.reduce((a,b)=>a+b,0)/w.length)} kcal/día`:'sin datos aún';
   $('#saveBtn').textContent=S.day===today()?'Añadir al diario de hoy':'Añadir al día '+shortD(S.day);
@@ -783,7 +825,7 @@ function renderDiary(){
       return `<details class="en"><summary><span>${fav?'★ ':''}${esc(e.nombre)}</span><span class="num">${fmt(e.kcal)} kcal</span></summary><div class="eb"><p class="tip num">${mac(e)}</p>${(Array.isArray(e.items)?e.items:[]).map(i=>`<div><b>${esc(i.nombre)}</b> <span class="tip num">${fmt(i.gramos)} g · ${fmt(i.kcal)} kcal</span>${pcl(i)}</div>`).join('')}${e.resumen?`<p>${esc(e.resumen)}</p>`:''}<div class="ebt"><button type="button" class="btn sec" data-ed="${esc(e.id)}">Editar</button><button type="button" class="btn sec" data-cp="${esc(e.id)}">${hoy?'Repetir':'Copiar a hoy'}</button><button type="button" class="btn sec" data-fv="${esc(e.id)}">${fav?'★ Quitar de favoritos':'☆ Favorito'}</button><button type="button" class="btn sec" data-del="${esc(e.id)}">Borrar</button></div></div></details>`}).join('')}</div>`;
   }).join('')+cp;
 }
-function renderAll(){renderDay();renderDiary();renderQuick();renderSemana();renderAgua();renderFalta();renderRacha()}
+function renderAll(){renderDay();renderDiary();renderQuick();renderSemana();renderAgua();renderGasto();renderFalta();renderRacha();fillGastoCfg()}
 
 /* ---------- Días y objetivo ---------- */
 $('#prev').onclick=()=>{S.day=addD(S.day,-1);load()};
@@ -792,7 +834,7 @@ $('#wk').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b&
 const goalUI=o=>{$('#goalF').classList.toggle('hid',!o);$('#goalBtn').classList.toggle('hid',o)};
 function gSum(){const p=num($('#gP').value),c=num($('#gC').value),g=num($('#gG').value),k=num($('#gK').value),s=p*4+c*4+g*9;
   $('#gSum').textContent=isNaN(s)?'Rellena los tres macros.':`Los macros suman ${fmt(s)} kcal`+(k>0?(Math.abs(s-k)>k*.05?` y tu objetivo es ${fmt(k)}: no cuadran.`:' · cuadra con tu objetivo.'):'')}
-function goalOpen(){$('#gK').value=S.obj.kcal;$('#gP').value=S.obj.p;$('#gC').value=S.obj.c;$('#gG').value=S.obj.g;gSum();goalUI(true);$('#gK').focus()}
+function goalOpen(){const OD=objDia(S.day);$('#gK').value=OD.base;$('#gP').value=S.obj.p;$('#gC').value=OD.baseC;$('#gG').value=S.obj.g;gSum();goalUI(true);$('#gK').focus()}
 $('#goalBtn').onclick=goalOpen;
 $('#goalX').onclick=()=>goalUI(false);
 $('#goalF').addEventListener('input',gSum);
@@ -801,7 +843,7 @@ $('#gRe').onclick=()=>{goalUI(false);obOpen()};
 $('#goalF').onsubmit=async e=>{e.preventDefault();const k=Math.round(num($('#gK').value)),p=Math.round(num($('#gP').value)),c=Math.round(num($('#gC').value)),g=Math.round(num($('#gG').value));
   if(!(k>=800&&k<=6000)){toast('Pon un objetivo entre 800 y 6000 kcal.');return}
   if(![p,c,g].every(x=>x>=0&&x<=1000)){toast('Revisa los gramos de proteínas, hidratos y grasas.');return}
-  await setObj({kcal:k,p,c,g});goalUI(false)};
+  const dl=dinamico()?deltaEntreno():0;await setObj({kcal:k+dl,p,c:c+Math.round(dl/4/5)*5,g});goalUI(false)};
 async function setObj(o){S.obj=o;renderDay();renderPerfil();renderFalta();try{await store.set('obj',o)}catch{toast('No se pudo guardar el objetivo.')}}
 
 /* ---------- Pestañas ---------- */
@@ -1104,7 +1146,7 @@ $('#dList').addEventListener('click',async e=>{
   b.disabled=true;const copy=JSON.parse(JSON.stringify(en));if(await delEntry(en.id))toast(`Borrado: ${en.nombre}`,'Deshacer',()=>addEntry(copy));else b.disabled=false});
 
 /* ---------- Copia de seguridad ---------- */
-$('#expBtn').onclick=async()=>{try{const data={app:'calkalorias',version:3,exportado:new Date().toISOString(),obj:S.obj,perfil:S.perfil,favs:S.favs,recetas:S.recetas,misAl:S.misAl,pesos:S.pesos,agua:S.agua,aguaCfg:S.aguaCfg,entries:await store.all()};
+$('#expBtn').onclick=async()=>{try{const data={app:'calkalorias',version:3,exportado:new Date().toISOString(),obj:S.obj,perfil:S.perfil,act:S.act,gastoCfg:S.gastoCfg,favs:S.favs,recetas:S.recetas,misAl:S.misAl,pesos:S.pesos,agua:S.agua,aguaCfg:S.aguaCfg,entries:await store.all()};
   const u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),a=document.createElement('a');
   a.href=u;a.download=`calkalorias-copia-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
   st('#stBak',`Copia descargada con ${data.entries.length} comidas.`)}catch{st('#stBak','No se pudo crear la copia.',1)}};
@@ -1115,6 +1157,7 @@ $('#impIn').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(
     else if(+d.meta>=800&&+d.meta<=6000)await setObj(splitKcal(+d.meta));
     if(d.perfil&&typeof d.perfil==='object'){S.perfil=d.perfil;await store.set('perfil',S.perfil);renderPerfil()}
     for(const k of['favs','recetas','misAl','pesos'])if(Array.isArray(d[k])){S[k]=d[k];await store.set(k,d[k])}
+    if(d.act&&typeof d.act==='object'){S.act=d.act;await store.set('act',d.act)}if(d.gastoCfg&&typeof d.gastoCfg==='object'){S.gastoCfg={...S.gastoCfg,...d.gastoCfg};await store.set('gastoCfg',S.gastoCfg)}
     if(d.agua&&typeof d.agua==='object'){S.agua=d.agua;await store.set('agua',d.agua)}
     if(d.aguaCfg&&typeof d.aguaCfg==='object'){S.aguaCfg={...S.aguaCfg,...d.aguaCfg};await store.set('aguaCfg',S.aguaCfg)}
     mergeMiAl();renderRecetas();renderMiAl();renderPeso();fillAguaCfg();
@@ -1177,14 +1220,14 @@ function renderSemana(){
   const days=[...Array(7)].map((_,i)=>addD(S.day,i-6)),G=S.obj.kcal;
   const con=days.map(d=>{const l=S.entries.filter(e=>e.fecha===d);return{d,l,t:sum(l)}}).filter(x=>x.l.length),n=con.length;
   if(!n){$('#semSum').textContent='Sin datos estos 7 días';$('#semBody').innerHTML='<p class="tip" style="margin:0 0 12px">Cuando apuntes comidas verás aquí el resumen.</p>';return}
-  const tot=con.reduce((a,x)=>a+x.t.kcal,0),ok=con.filter(x=>Math.abs(x.t.kcal-G)<=G*.1).length,over=con.filter(x=>x.t.kcal>G*1.1).length,under=n-ok-over;
+  const tot=con.reduce((a,x)=>a+x.t.kcal,0),ok=(con.forEach(x=>x.G=objDia(x.d).kcal),con.filter(x=>Math.abs(x.t.kcal-x.G)<=x.G*.1).length),over=con.filter(x=>x.t.kcal>x.G*1.1).length,under=n-ok-over;
   const av=k=>con.reduce((a,x)=>a+x.t[k],0)/n,mi=k=>con.reduce((a,x)=>a+x.l.reduce((b,e)=>b+(+e.mi?.[k]||0),0),0)/n;
   const cont={};for(const x of con)for(const e of x.l)for(const i of(e.items||[]))for(const c of(i.contras||[])){if(/^sin contras/i.test(c))continue;const k=String(c).split(':')[0].trim();cont[k]=(cont[k]||0)+1}
-  const top=Object.entries(cont).sort((a,b)=>b[1]-a[1]).slice(0,3),best=[...con].sort((a,b)=>Math.abs(a.t.kcal-G)-Math.abs(b.t.kcal-G))[0];
+  const top=Object.entries(cont).sort((a,b)=>b[1]-a[1]).slice(0,3),best=[...con].sort((a,b)=>Math.abs(a.t.kcal-a.G)-Math.abs(b.t.kcal-b.G))[0];
   const dn=d=>pd(d).toLocaleDateString('es-ES',{weekday:'long',day:'numeric'});
   const val=ok/n>=.7?'Semana muy constante: sigue así.':over>=under&&over>ok?'Varios días por encima del objetivo: revisa cenas y picoteo.':under>ok?'Varios días por debajo: si no buscas bajar rápido, come algo más.':'Semana irregular: intenta repartir mejor las kcal entre días.';
   $('#semSum').textContent=`${ok} de ${n} días en objetivo · media ${fmt(tot/n)} kcal`;
-  $('#semBody').innerHTML=`<ul class="obx" style="margin:0 0 14px"><li><b>${fmt(tot)} kcal</b> en ${n} ${n===1?'día apuntado':'días apuntados'}: media de ${fmt(tot/n)} al día (objetivo ${fmt(G)}).</li><li>En objetivo (±10&nbsp;%): <b>${ok}</b> · por encima: ${over} · por debajo: ${under}.</li><li>Media de macros: P ${fmt(av('p'))}/${fmt(S.obj.p)} g · H ${fmt(av('c'))}/${fmt(S.obj.c)} g · G ${fmt(av('g'))}/${fmt(S.obj.g)} g.</li><li>Media diaria: fibra ${f1(mi('fib'))} g · sal ${f1(mi('sal'))} g · azúcares ${fmt(mi('az'))} g.</li>${top.length?`<li>Lo que más se repite en tus contras: ${top.map(([k,v])=>`${esc(k)} (${v})`).join(' · ')}.</li>`:''}<li>Día más ajustado al objetivo: ${dn(best.d)} (${fmt(best.t.kcal)} kcal).</li><li><b>${val}</b></li></ul>`}
+  $('#semBody').innerHTML=`<ul class="obx" style="margin:0 0 14px"><li><b>${fmt(tot)} kcal</b> en ${n} ${n===1?'día apuntado':'días apuntados'}: media de ${fmt(tot/n)} al día (objetivo medio ${fmt(con.reduce((a,x)=>a+x.G,0)/n)}).</li>${(()=>{const gs=days.reduce((a,d)=>a+gastoDia(d).total,0);return gs?`<li>Gasto en ejercicio y pasos: ≈ ${fmt(gs)} kcal en la semana <span class="est">estimación</span></li>`:''})()}<li>En objetivo (±10&nbsp;%): <b>${ok}</b> · por encima: ${over} · por debajo: ${under}.</li><li>Media de macros: P ${fmt(av('p'))}/${fmt(S.obj.p)} g · H ${fmt(av('c'))}/${fmt(S.obj.c)} g · G ${fmt(av('g'))}/${fmt(S.obj.g)} g.</li><li>Media diaria: fibra ${f1(mi('fib'))} g · sal ${f1(mi('sal'))} g · azúcares ${fmt(mi('az'))} g.</li>${top.length?`<li>Lo que más se repite en tus contras: ${top.map(([k,v])=>`${esc(k)} (${v})`).join(' · ')}.</li>`:''}<li>Día más ajustado al objetivo: ${dn(best.d)} (${fmt(best.t.kcal)} kcal).</li><li><b>${val}</b></li></ul>`}
 
 /* ---------- Agua y recordatorio ---------- */
 const litros=ml=>(ml/1000).toLocaleString('es-ES',{maximumFractionDigits:2})+'\u00a0L';
@@ -1235,7 +1278,7 @@ const POR={'pechuga de pollo':[150,'1 filete de pollo'],'pechuga de pavo':[150,'
 function ideas(key,rest){const L=Object.keys(POR).map(n=>{const f=FOODS.find(x=>x.name===n);if(!f)return null;const[gr,lab]=POR[n],m=gr/100,v=key==='p'?f.p*m:(f.mi?.[key]||0)*m;return{lab,v,k:f.kcal*m}}).filter(x=>x&&x.v>0);
   const tight=rest<300;L.sort((a,b)=>tight?b.v/Math.max(b.k,20)-a.v/Math.max(a.k,20):b.v-a.v);return L.slice(0,3)}
 function renderFalta(){
-  const list=dayList(),t=sum(list),O=S.obj,Rf=refs(),hoy=S.day===today(),rest=O.kcal-t.kcal,tot={},out=[];
+  const list=dayList(),t=sum(list),O=objDia(S.day),Rf=refs(),hoy=S.day===today(),rest=O.kcal-t.kcal,tot={},out=[];
   $('#faltaT').textContent=hoy?'Qué me falta hoy':`Qué faltó el ${shortD(S.day)}`;
   for(const k of MKEYS)tot[k]=list.reduce((a,e)=>a+(+e.mi?.[k]||0),0);
   if(!list.length)out.push(`<li>Aún no hay nada apuntado${hoy?' hoy':''}. Tu objetivo: <b>${fmt(O.kcal)} kcal</b> · P ${fmt(O.p)} · H ${fmt(O.c)} · G ${fmt(O.g)} g.</li>`);
@@ -1268,10 +1311,11 @@ function renderPeso(){const ps=S.pesos,last=ps.at(-1),tr=pesoTrend(),goal=S.perf
     if(goal==='deficit'){if(w>-.1){pesoSugD=-150;why='Casi no estás bajando.'}else if(pct>1){pesoSugD=150;why='Estás bajando muy rápido (más del 1 % de tu peso por semana).'}}
     if(goal==='superavit'){if(w<.1){pesoSugD=150;why='Casi no estás subiendo.'}else if(w>.5){pesoSugD=-150;why='Estás subiendo demasiado rápido: puede ser sobre todo grasa.'}}
     if(goal==='mantener'){if(w>.25){pesoSugD=-150;why='Estás subiendo de peso.'}else if(w<-.25){pesoSugD=150;why='Estás bajando de peso.'}}}
+  if(pesoSugD<0){const p=S.perfil,fl=p?Math.max(calcObj(p).bmr,p.sexo==='hombre'?1500:1200):1200;if(objDia(today()).base+pesoSugD<fl){pesoSugD=0;$('#pesoTxt').textContent+=' Ya estás cerca del mínimo recomendado de kcal: en vez de comer menos, prueba a moverte más (más pasos).'}}
   $('#pesoSug').classList.toggle('hid',!pesoSugD);
-  if(pesoSugD){$('#pesoSugT').textContent=`${why} Te propongo ${pesoSugD>0?'subir':'bajar'} tu objetivo de ${fmt(S.obj.kcal)} a ${fmt(S.obj.kcal+pesoSugD)} kcal (el cambio va a los hidratos).`;$('#pesoAp').textContent=`Aplicar (${pesoSugD>0?'+':'−'}${Math.abs(pesoSugD)} kcal)`}
+  if(pesoSugD){$('#pesoSugT').textContent=`${why} Te propongo ${pesoSugD>0?'subir':'bajar'} tu objetivo${dinamico()?' base':''} de ${fmt(objDia(today()).base)} a ${fmt(objDia(today()).base+pesoSugD)} kcal (el cambio va a los hidratos).`;$('#pesoAp').textContent=`Aplicar (${pesoSugD>0?'+':'−'}${Math.abs(pesoSugD)} kcal)`}
   drawPeso()}
-$('#pesoAp').onclick=async()=>{if(!pesoSugD)return;const o=S.obj,dc=Math.round(pesoSugD/4/5)*5;await setObj({...o,kcal:o.kcal+pesoSugD,c:Math.max(0,o.c+dc)});S.pesoAj=today();try{await store.set('pesoAj',S.pesoAj)}catch{}renderPeso();toast(`Objetivo ajustado: ${fmt(S.obj.kcal)} kcal`)};
+$('#pesoAp').onclick=async()=>{if(!pesoSugD)return;const o=S.obj,dc=Math.round(pesoSugD/4/5)*5;await setObj({...o,kcal:o.kcal+pesoSugD,c:Math.max(0,o.c+dc)});S.pesoAj=today();try{await store.set('pesoAj',S.pesoAj)}catch{}renderPeso();toast(`Objetivo${dinamico()?' base':''} ajustado: ${fmt(objDia(today()).base)} kcal`)};
 function drawPeso(){const s=$('#pesoSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const ps=S.pesos.slice(-60);
   if(ps.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">${ps.length?'Apunta otro día para ver la línea':'Aún no has apuntado tu peso'}</text>`;return}
   const t0=pd(ps[0].fecha).getTime(),t1=pd(ps.at(-1).fecha).getTime(),ks=ps.map(p=>p.kg);let lo=Math.min(...ks),hi=Math.max(...ks);if(hi-lo<1){const m=(hi+lo)/2;lo=m-.5;hi=m+.5}
@@ -1322,12 +1366,84 @@ $('#srF').onsubmit=async e=>{e.preventDefault();const q=$('#srIn').value.trim();
   }catch{st('#stSr','Sin conexión o Open Food Facts no responde. Inténtalo en un rato.',1)}};
 $('#srL').addEventListener('click',e=>{const b=e.target.closest('[data-s]'),p=b&&srRes[+b.dataset.s];if(p)showRes(offItem(p),'busqueda')});
 
+/* ---------- Gasto: ejercicio y pasos (todo son estimaciones) ---------- */
+Object.assign(S,{act:{},gastoCfg:{modo:'dinamico',pct:75,pasosBase:0}});
+/* MET (suave, moderada, intensa) aproximados del Compendio de Actividad Física. Se usan MET netos (MET − 1) para no contar dos veces el gasto en reposo. */
+const ACT=[['fuerza','Pesas / fuerza',[3.5,5,6]],['correr','Correr',[8.3,9.8,11.8]],['bici','Bici / spinning',[5,7,10]],['andar','Andar (paseo aparte)',[3,4.3,5]],['nadar','Nadar',[5.8,8.3,10]],['futbol','Fútbol',[5,7,10]],['padel','Pádel / tenis',[4.5,6,7.5]],['basket','Baloncesto',[6,6.5,8]],['hiit','HIIT / crossfit / circuito',[6,8,10]],['eliptica','Elíptica',[5,6,7.5]],['remo','Remo',[4.8,7,8.5]],['boxeo','Boxeo / artes marciales',[5.5,7.8,10.3]],['senderismo','Senderismo / montaña',[5.3,6,7.8]],['baile','Baile',[4.5,5.5,7]],['yoga','Yoga / pilates',[2.5,3,4]],['otro','Otro deporte',[3.5,5,7]]];
+const INT=['Suave','Moderada','Intensa'],ACTN=t=>(ACT.find(a=>a[0]===t)||ACT.at(-1))[1];
+const pesoKg=()=>S.perfil?.peso||S.pesos.at(-1)?.kg||70;
+const kcalAct=(t,min,i)=>{const a=ACT.find(x=>x[0]===t)||ACT.at(-1),met=a[2][i]??a[2][1];return Math.max(0,(met-1)*pesoKg()*min/60)};
+const pasosBase=()=>S.gastoCfg.pasosBase>0?S.gastoCfg.pasosBase:({sentado:4000,depie:7500,fisico:11000}[S.perfil?.dia]||5000);
+const kcalPasos=n=>Math.max(0,+n||0)*0.0004*pesoKg();
+const actDe=d=>S.act[d]||{pasos:0,ent:[]};
+function gastoDia(d){const a=actDe(d),ent=(a.ent||[]).reduce((s,e)=>s+(+e.kcal||0),0),ps=+a.pasos||0;return{ent,pasos:ps,pk:kcalPasos(ps),extraP:kcalPasos(Math.max(0,ps-pasosBase())),total:ent+kcalPasos(ps)}}
+function deltaEntreno(){const p=S.perfil;if(!p||!p.dias||p.dias==='0'||!p.peso)return 0;try{return Math.max(0,calcObj(p).kcal-calcObj({...p,dias:'0'}).kcal)}catch{return 0}}
+const dinamico=()=>S.gastoCfg.modo==='dinamico';
+function objDia(d){const O=S.obj;if(!dinamico())return{...O,extra:0,base:O.kcal,baseC:O.c};
+  const dl=deltaEntreno(),base=Math.max(1000,O.kcal-dl),baseC=Math.max(0,O.c-Math.round(dl/4/5)*5),g=gastoDia(d),extra=Math.round((g.ent+g.extraP)*S.gastoCfg.pct/100/10)*10;
+  return{kcal:base+extra,p:O.p,c:baseC+Math.round(extra/4/5)*5,g:O.g,extra,base,baseC}}
+async function saveAct(d,a){S.act[d]=a;try{await store.set('act',S.act)}catch{toast('No se pudo guardar.')}renderAll()}
+function renderGasto(){const d=S.day,g=gastoDia(d),a=actDe(d),OD=objDia(d);
+  $('#gastoT').textContent=d===today()?'Ejercicio y pasos':'Ejercicio y pasos · '+shortD(d);
+  $('#gastoV').textContent='≈ '+fmt(g.total);
+  $('#gastoInfo').textContent=dinamico()?(g.total?`Suma a tu objetivo de hoy: +${fmt(OD.extra)} kcal (el ${S.gastoCfg.pct} % del ejercicio y de los pasos por encima de ${fmt(pasosBase())}).`:`Lo que apuntes aquí se suma a tu objetivo del día (el ${S.gastoCfg.pct} %).`):'Solo informativo: tu objetivo no cambia. Puedes cambiarlo en «ajustes».';
+  $('#entL').innerHTML=(a.ent||[]).map(e=>`<div class="mr"><span><b>${esc(ACTN(e.tipo))}</b> · ${fmt(e.min)} min${e.fuente==='hevy'?' · Hevy':''}<br><small>${e.reloj?'kcal de tu reloj':'intensidad '+INT[e.int].toLowerCase()} · estimación</small></span><span class="num">≈ ${fmt(e.kcal)} kcal</span><button type="button" class="btn sec" data-ent="${esc(e.id)}">Borrar</button></div>`).join('');
+  if(document.activeElement!==$('#pasosIn'))$('#pasosIn').value=a.pasos||'';
+  $('#pasosInfo').textContent=a.pasos?`${fmt(a.pasos)} pasos ≈ ${fmt(g.pk)} kcal (estimación con ${f1(pesoKg())} kg).`:'Apunta los pasos que marque tu móvil o tu reloj y calculo lo que gastas.'}
+$('#pasosOk').onclick=async()=>{const n=Math.round(num($('#pasosIn').value));if(!(n>=0&&n<=100000)){st('#stGasto','Pon un número de pasos válido.',1);return}
+  st('#stGasto','');$('#pasosIn').blur();await saveAct(S.day,{...actDe(S.day),pasos:n});toast(`Pasos guardados: ${fmt(n)} ≈ ${fmt(kcalPasos(n))} kcal (estimación)`)};
+$('#pasosIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#pasosOk').click()}});
+$('#eTipo').innerHTML=ACT.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+$('#eInt').insertAdjacentHTML('beforeend',INT.map((l,i)=>`<label><input type="radio" name="eInt" value="${i}"><span>${l}</span></label>`).join(''));
+let entFuente='manual';
+const eInt=()=>+($('#eInt input:checked')?.value??1);
+function ePrev(){const t=$('#eTipo').value,min=num($('#eMin').value),kw=num($('#eKcal').value);
+  $('#ePrev').innerHTML=kw>0?`<b>≈ ${fmt(kw)} kcal</b> <span class="est">estimación de tu reloj</span>`:min>0?`<b>≈ ${fmt(kcalAct(t,min,eInt()))} kcal</b> <span class="est">estimación</span><br><small class="tip">Calculado con ${f1(pesoKg())} kg, ${fmt(min)} min de ${ACTN(t).toLowerCase()} a intensidad ${INT[eInt()].toLowerCase()}. Puede desviarse un 20–30 %.</small>`:'<small class="tip">Pon los minutos para calcular.</small>'}
+function openEnt(o={}){entFuente=o.fuente||'manual';$('#entF').classList.remove('hid');$('#eTipo').value=o.tipo||'fuerza';$('#eMin').value=o.min||'';$('#eKcal').value=o.kcal||'';
+  $$('#eInt input').forEach(x=>x.checked=+x.value===(o.int??1));$('#eHevy').textContent=o.info||'';$('#entFT').textContent=o.fuente==='hevy'?'Entreno leído de Hevy':'Nuevo entreno';ePrev();$('#entF').scrollIntoView({block:'nearest'})}
+$('#entMan').onclick=()=>openEnt({});
+$('#eX').onclick=()=>{$('#entF').classList.add('hid');st('#stGasto','')};
+$('#entF').addEventListener('input',ePrev);$('#entF').addEventListener('change',ePrev);
+$('#entF').onsubmit=async e=>{e.preventDefault();const t=$('#eTipo').value,min=Math.round(num($('#eMin').value)),kw=Math.round(num($('#eKcal').value));
+  if(!(min>0&&min<=600)){st('#stGasto','Pon cuántos minutos duró el entreno.',1);return}
+  const reloj=kw>0&&kw<5000,ent={id:newId(),tipo:t,min,int:eInt(),kcal:reloj?kw:Math.round(kcalAct(t,min,eInt())),reloj,fuente:entFuente,creado:Date.now()};
+  const a=actDe(S.day);await saveAct(S.day,{...a,ent:[...(a.ent||[]),ent]});$('#entF').classList.add('hid');st('#stGasto','');
+  toast(`Entreno guardado: ≈ ${fmt(ent.kcal)} kcal (estimación)`)};
+$('#entL').addEventListener('click',async e=>{const b=e.target.closest('[data-ent]');if(!b)return;const d=S.day,a=actDe(d),x=(a.ent||[]).find(y=>y.id===b.dataset.ent);if(!x)return;
+  await saveAct(d,{...a,ent:a.ent.filter(y=>y.id!==x.id)});toast(`Entreno borrado`,'Deshacer',()=>{const a2=actDe(d);saveAct(d,{...a2,ent:[...(a2.ent||[]),x]})})});
+/* Captura de Hevy: duración, volumen, series y kcal (si el entreno se hizo con reloj) */
+async function ocr(file,sel){const Ts=await loadTS(),img=await prepImg(file,2000);const w=await Ts.createWorker('spa',1,{logger:m=>{if(m.status==='recognizing text')st(sel,`Leyendo la captura… ${Math.round(m.progress*100)} %`)}});
+  try{const{data:{text}}=await w.recognize(img);return text}finally{try{await w.terminate()}catch{}}}
+function parseHevy(text){const L=String(text).toLowerCase().replace(/ /g,' '),o={};let m;
+  if((m=L.match(/(\d{1,2})\s*h(?:oras?|rs?)?\s*(\d{1,2})\s*m(?:in)?/)))o.min=+m[1]*60+ +m[2];
+  else if((m=L.match(/\b(\d{1,2}):(\d{2}):(\d{2})\b/)))o.min=+m[1]*60+ +m[2]+Math.round(+m[3]/60);
+  else if((m=L.match(/\b(\d{1,2})\s*h\b/)))o.min=+m[1]*60;
+  else if((m=L.match(/\b(\d{1,3})\s*min/)))o.min=+m[1];
+  if((m=L.match(/\b(\d{2,4})\s*(?:kcal|cal)\b/))||(m=L.match(/calor[ií]as?\D{0,15}(\d{2,4})/))||(m=L.match(/calories\D{0,15}(\d{2,4})/)))o.kcal=+m[1];
+  if((m=L.match(/(\d{1,3}(?:[.,\s]\d{3})+|\d{2,6})\s*kg/)))o.vol=+m[1].replace(/[.,\s]/g,'');
+  if((m=L.match(/\b(\d{1,3})\s*(?:series|sets)\b/))||(m=L.match(/(?:series|sets)\D{0,12}(\d{1,3})/)))o.series=+m[1];
+  return o}
+$('#fHevy').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;st('#stGasto','Preparando el lector… la primera vez descarga unos MB.');
+  try{const h=parseHevy(await ocr(f,'#stGasto'));
+    const info=[h.min?`duración ${Math.floor(h.min/60)?Math.floor(h.min/60)+' h ':''}${h.min%60} min`:'',h.vol?`volumen ${fmt(h.vol)} kg`:'',h.series?`${h.series} series`:'',h.kcal?`${h.kcal} kcal del reloj`:''].filter(Boolean).join(' · ');
+    openEnt({tipo:'fuerza',min:h.min||'',int:1,kcal:h.kcal||'',fuente:'hevy',info:info?`Leído de la captura: ${info}. Revísalo antes de guardar.`:'No he podido leer los datos: rellénalos tú.'});
+    st('#stGasto',h.min?'':'No he encontrado la duración en la captura: escríbela tú.',!h.min)}
+  catch{st('#stGasto','No se pudo cargar el lector (¿sin conexión?). Mete el entreno a mano.',1)}};
+$('[data-go="gasto"]').onclick=()=>{$('#gastoBox').open=true;$('#gastoBox').scrollIntoView({block:'start'})};
+function fillGastoCfg(){const c=S.gastoCfg;$$('#gModo input').forEach(x=>x.checked=x.value===c.modo);$('#gPct').value=String(c.pct);$('#gPB').value=c.pasosBase>0?c.pasosBase:'';
+  const dl=deltaEntreno(),OD=objDia(today());
+  $('#gInfo').textContent=(c.modo==='dinamico'?`Tu objetivo base (un día sin entreno) es ${fmt(OD.base)} kcal${dl?`: le he quitado las ${fmt(dl)} kcal de entreno que ya contaba tu objetivo, para no contarlas dos veces`:''}. Cada día se le suma el ${c.pct} % de lo que gastas en ejercicio y en pasos por encima de ${fmt(pasosBase())}. Se suma solo una parte porque las estimaciones de gasto suelen pasarse.`:`Tu objetivo es fijo (${fmt(S.obj.kcal)} kcal) y ya cuenta con el ejercicio que dijiste en tu perfil. El gasto sale solo como información.`)+(S.perfil?'':' Calcula tu perfil para que el cálculo use tu peso y tu día a día.')}
+async function saveGastoCfg(){const c=S.gastoCfg,pb=Math.round(num($('#gPB').value));c.modo=$('#gModo input:checked')?.value||'dinamico';c.pct=+$('#gPct').value||75;c.pasosBase=pb>=0&&pb<=30000&&$('#gPB').value.trim()?pb:0;
+  try{await store.set('gastoCfg',c)}catch{}fillGastoCfg();renderAll()}
+$('#gModo').addEventListener('change',saveGastoCfg);$('#gPct').addEventListener('change',saveGastoCfg);$('#gPB').addEventListener('change',saveGastoCfg);
+
 /* ---------- Exportar a Excel (CSV) ---------- */
 $('#csvBtn').onclick=async()=>{try{const all=(await store.all()).sort((a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:(a.creado||0)-(b.creado||0));
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,dn=v=>v==null||v===''||!isFinite(+v)?'':String(Math.round(+v*10)/10).replace('.',',');
-  const H=['Fecha','Comida','Nombre','kcal','Proteínas (g)','Hidratos (g)','Grasas (g)',...MK.map(([,l,u])=>`${l} (${u})`),'Agua (ml)','Origen'];
-  const rows=all.map(e=>[e.fecha,(MEALS.find(m=>m[0]===e.comida)||[0,'Picoteo'])[1],q(e.nombre),dn(e.kcal),dn(e.p),dn(e.c),dn(e.g),...MKEYS.map(k=>dn(e.mi?.[k])),'',q(ORIG[e.origen]||e.origen||'')].join(';'));
-  for(const[d,ml]of Object.entries(S.agua).sort())if(ml>0)rows.push([d,'Agua',q('Agua'),'','','','',...MKEYS.map(()=>''),ml,''].join(';'));
+  const H=['Fecha','Comida','Nombre','kcal','Proteínas (g)','Hidratos (g)','Grasas (g)',...MK.map(([,l,u])=>`${l} (${u})`),'Agua (ml)','Origen','Gasto estimado (kcal)','Pasos'];
+  const rows=all.map(e=>[e.fecha,(MEALS.find(m=>m[0]===e.comida)||[0,'Picoteo'])[1],q(e.nombre),dn(e.kcal),dn(e.p),dn(e.c),dn(e.g),...MKEYS.map(k=>dn(e.mi?.[k])),'',q(ORIG[e.origen]||e.origen||''),'',''].join(';'));
+  for(const[d,ml]of Object.entries(S.agua).sort())if(ml>0)rows.push([d,'Agua',q('Agua'),'','','','',...MKEYS.map(()=>''),ml,'','',''].join(';'));
+  for(const[d,a]of Object.entries(S.act).sort()){for(const x of a.ent||[])rows.push([d,'Ejercicio',q(`${ACTN(x.tipo)} ${x.min} min`),'','','','',...MKEYS.map(()=>''),'',q(x.fuente==='hevy'?'Hevy':'A mano'),x.kcal,''].join(';'));if(a.pasos)rows.push([d,'Pasos',q('Pasos'),'','','','',...MKEYS.map(()=>''),'','',Math.round(kcalPasos(a.pasos)),a.pasos].join(';'))}
   download(`calkalorias-historial-${today()}.csv`,'﻿'+[H.join(';'),...rows].join('\r\n'),'text/csv;charset=utf-8');st('#stBak',`Exportadas ${all.length} comidas. Se abre con Excel o Google Sheets.`)}catch{st('#stBak','No se pudo exportar.',1)}};
 
 /* ---------- Bienvenida: perfil y objetivo ---------- */
@@ -1371,6 +1487,7 @@ function obResult(){const d=obData(),r=obCalc=calcObj(d),kp=r.p*4/r.kcal*100,kc=
   if(r.floored)x.push(`He puesto un mínimo de ${fmt(r.kcal)} kcal: bajar más de eso no es recomendable sin control profesional.`);
   x.push(`Proteínas: ${f1(r.p/r.ref)} g por kg${r.refAdj?' de un peso de referencia para tu altura':''}, ${r.goal==='deficit'?'para no perder músculo mientras bajas':'para recuperarte bien del ejercicio'}. Grasas: ${Math.round(kg)}\u00a0% de las kcal. El resto, hidratos (${Math.round(kc)}\u00a0%).`);
   if(r.minor)x.push('Como tienes menos de 18 años, el cálculo es solo orientativo: lo ideal es que lo revise un profesional.');
+  if(dinamico()&&d.dias!=='0'){const r0=calcObj({...d,dias:'0'});if(r.kcal>r0.kcal)x.push(`Como la app suma el ejercicio y los pasos que apuntes, tu objetivo de base (un día sin entreno) será de unas <b>${fmt(r0.kcal)} kcal</b>, y subirá los días que entrenes.`)}
   x.push('Es una estimación: si en 2–3 semanas el peso no va como esperas, ajusta unas 100–200 kcal. Puedes cambiar todo a mano cuando quieras.');
   $('#obX').innerHTML=x.map(t=>`<li>${t}</li>`).join('')}
 function obOpen(){const p=S.perfil||{};setRv('obSexo',p.sexo);$('#obEdad').value=p.edad||'';$('#obPeso').value=p.peso||'';$('#obAlt').value=p.alt||'';setRv('obDias',p.dias);setRv('obTipo',p.tipo);setRv('obDia',p.dia);setRv('obObj',p.obj);
@@ -1384,7 +1501,7 @@ $('#obSkip').onclick=obClose;
 $('#ob').addEventListener('keydown',e=>{if(e.key==='Escape')obClose()});
 $('#pfBtn').onclick=obOpen;
 function renderPerfil(){const p=S.perfil;
-  $('#pfTxt').textContent=p?`${p.sexo==='hombre'?'Hombre':'Mujer'} · ${p.edad} años · ${f1(p.peso)} kg · ${fmt(p.alt)} cm · entrenas ${p.dias==='0'?'0 días':p.dias==='7'?'todos los días':p.dias.replace('-','–')+' días'} (${TIPN[p.tipo]||p.tipo}) · ${DIAN[p.dia]||''} · objetivo: ${(OBN[p.obj]||'').toLowerCase()}. Objetivo actual: ${fmt(S.obj.kcal)} kcal, P ${fmt(S.obj.p)} · H ${fmt(S.obj.c)} · G ${fmt(S.obj.g)} g.`:'Aún no has calculado tu objetivo. Te pregunto tus datos y te recomiendo kcal y macros.';
+  $('#pfTxt').textContent=p?`${p.sexo==='hombre'?'Hombre':'Mujer'} · ${p.edad} años · ${f1(p.peso)} kg · ${fmt(p.alt)} cm · entrenas ${p.dias==='0'?'0 días':p.dias==='7'?'todos los días':p.dias.replace('-','–')+' días'} (${TIPN[p.tipo]||p.tipo}) · ${DIAN[p.dia]||''} · objetivo: ${(OBN[p.obj]||'').toLowerCase()}. Objetivo actual: ${dinamico()?`${fmt(objDia(today()).base)} kcal de base + lo que gastes`:`${fmt(S.obj.kcal)} kcal`}, P ${fmt(S.obj.p)} · H ${fmt(dinamico()?objDia(today()).baseC:S.obj.c)} · G ${fmt(S.obj.g)} g.`:'Aún no has calculado tu objetivo. Te pregunto tus datos y te recomiendo kcal y macros.';
   $('#pfBtn').textContent=p?'Recalcular con datos nuevos':'Calcular mi objetivo'}
 
 /* ---------- Modo claro / oscuro ---------- */
@@ -1408,6 +1525,7 @@ addRow();addRow();addRow();setMeal(defMeal());renderAll();updAI();
   try{const o=await store.get('obj'),m=+(await store.get('meta'));if(o&&+o.kcal>0)S.obj=o;else if(m>0)S.obj=splitKcal(m);
     S.perfil=(await store.get('perfil'))||null;S.gkey=(await store.get('gkey'))||'';S.gmodel=(await store.get('gmodel'))||'';
     for(const k of['favs','recetas','misAl','pesos']){const v=await store.get(k);if(Array.isArray(v))S[k]=v}
+    const ac2=await store.get('act');if(ac2&&typeof ac2==='object')S.act=ac2;const gc=await store.get('gastoCfg');if(gc)S.gastoCfg={...S.gastoCfg,...gc};
     const ag=await store.get('agua');if(ag&&typeof ag==='object')S.agua=ag;const ac=await store.get('aguaCfg');if(ac)S.aguaCfg={...S.aguaCfg,...ac,rec:{...S.aguaCfg.rec,...(ac.rec||{})}};
     S.aguaUlt=+(await store.get('aguaUlt'))||0;S.aguaAviso=+(await store.get('aguaAviso'))||0;S.pesoAj=(await store.get('pesoAj'))||''}catch{}
   mergeMiAl();renderRecetas();renderMiAl();renderPeso();fillAguaCfg();

@@ -1,5 +1,5 @@
 /* CALKALORIAS: funciona sin conexión. Cambia VERSION cuando actualices los archivos. */
-const VERSION = 'calkalorias-v3';
+const VERSION = 'calkalorias-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

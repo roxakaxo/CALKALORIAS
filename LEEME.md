@@ -21,6 +21,7 @@ App web instalable (PWA). No depende de Claude ni de ninguna suscripción. Tu di
 - **Qué me falta hoy:** kcal que quedan, nutrientes que faltan con ideas concretas, y avisos de sal, azúcar o grasa saturada.
 - **Resumen de la semana:** totales, días en objetivo, medias y los contras que más se repiten.
 - **Peso:** gráfico, tendencia y propuesta de ajuste del objetivo si no vas al ritmo esperado.
+- **Ejercicio y pasos:** captura de Hevy (lee duración, volumen, series y kcal si entrenaste con reloj) o entreno a mano, y pasos del día. Las kcal son **estimaciones** con tu peso, el tiempo y la intensidad. Por defecto se suma el 75 % a tu objetivo del día (objetivo base sin entrenos + lo que gastas), o se puede dejar solo informativo en Ajustes.
 - **Agua:** vasos, objetivo según tu peso y **recordatorio** (dentro de la app, notificación y avisos diarios en tu calendario).
 - **Racha** de días seguidos apuntando.
 - **Pros y contras** de cada cosa, **modo claro/oscuro**, **exportar a Excel (CSV)** y copia de seguridad.
