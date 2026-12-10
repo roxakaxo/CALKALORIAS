@@ -2,13 +2,17 @@
 
 App web instalable (PWA). No depende de Claude ni de ninguna suscripción. Tu diario se guarda en el propio móvil.
 
+Se maneja con cuatro pestañas abajo: **Hoy** (el día, tus comidas, agua, ejercicio y qué te falta), **Añadir**, **Progreso** (semana, racha y peso) y **Ajustes**.
+
 ## Qué hace
 
 **Apuntar comidas**
 - **Código de barras:** escanéalo, haz foto del código o escribe los números. Datos de Open Food Facts (gratis, necesita internet).
 - **Buscar por nombre** en Open Food Facts cuando no tienes el código a mano.
 - **Foto de la tabla nutricional:** la lee el propio móvil (sin IA) y rellena los datos para que los revises.
-- **Plato casero:** ingredientes y pesos, con raciones. **Mis recetas** guarda tus platos para reutilizarlos.
+- **Plato casero:** ingredientes en gramos o en unidades, con raciones. **Mis recetas** guarda tus platos para reutilizarlos.
+- **Gramos o unidades:** para lo que se cuenta por piezas (huevos, fruta, yogures, galletas, tostadas, latas…) la app pone unidades sola y sabe cuánto pesa cada una; para lo demás (uvas, arroz, pasta…) gramos, y las **bebidas** (leche, zumo, café, cerveza, refrescos… y los envases en ml, cl o l) van en **ml**, con la opción de contarlas en vasos, latas o copas. Siempre se puede cambiar.
+- **Cada cosa en su comida:** por la hora se elige sola (desayuno 6:00–10:00, media mañana 10:00–13:00, comida 13:00–16:30, merienda 16:30–20:00, cena 20:00–00:00; de madrugada, picoteo). Se puede cambiar al guardar, crear comidas propias («Pre-entreno», «Recena»…) y cambiar el horario en Ajustes.
 - **Tabla interna** de unos 150 alimentos y platos españoles (paella, cocido, lentejas, bocadillos…), más **Mis alimentos**, que creas tú.
 - **Lo de siempre:** favoritos (★) y comidas recientes, con un toque.
 - **Editar, repetir, copiar a hoy** cualquier comida, o **copiar todo el día anterior**.
