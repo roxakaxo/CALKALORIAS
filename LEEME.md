@@ -4,7 +4,11 @@ App web instalable (PWA). No depende de Claude ni de ninguna suscripción. Tu di
 
 Diseño deportivo con **modo noche** (negro y verde lima, el de por defecto) y **modo día** (claro). Se cambia con el botón de la luna/sol, arriba, o en Ajustes → Aspecto (también hay «Automático», que sigue al móvil).
 
-Abajo hay tres botones: **Hoy**, el **+ verde** para añadir y **Progreso**. Los **Ajustes** están en la rueda de arriba a la derecha.
+Abajo hay cinco botones: **Hoy**, **Recetas**, el **+ verde** para añadir, **Progreso** y **Ajustes**.
+
+- **Recetas:** un recetario propio de 100 recetas (española, italiana, mexicana, americana, china, japonesa, coreana, tailandesa, india, árabe, peruana, griega, desayunos y dulces fit) con ingredientes, pasos y kcal y macros por ración calculados con la tabla de la app. Filtros (proteicas, rápidas, veggie, ligeras), favoritas (♡), «Te comes» para elegir cuántas raciones, «Ajustar a lo que me queda hoy» y «Apuntar» en un toque. «Personalizar» la copia al plato casero para cambiarla y guardarla como tuya.
+- **Tus recetas:** con «+ Crear receta» (o desde Plato casero) guardas las tuyas con cocina, tiempo y pasos; salen en «Mías y favoritas».
+- **Comida rápida:** menús y productos de McDonald's, Burger King, KFC, Telepizza, Domino's, Papa John's, Subway, Five Guys, Taco Bell, Popeyes, Goiko, 100 Montaditos, Starbucks y Dunkin'. También salen al buscar en «Añadir» (p. ej. «whopper»). Son valores orientativos: los de España cuando están publicados y, si no, de otros países.
 
 - **Hoy:** un anillo con las kcal que te quedan, lo comido y tu límite, barras de proteína, hidratos y grasas, el gasto aproximado con tu balance, tus comidas con su icono (cada una con su +), dos tarjetas de **Agua** (el + suma un vaso) y **Movimiento** (pasos y entrenos; tócala para abrirla), «Qué me falta hoy» y los micronutrientes.
 - **Añadir:** un **buscador** que te sugiere alimentos de la tabla mientras escribes (con sus kcal) y, debajo, cuatro botones: **Foto del plato** (IA), **Código de barras** (escanear, foto del código o de la tabla, o buscar por nombre en internet), **Plato casero** y **Solo las kcal**. Más abajo, **Lo de siempre**: tus favoritos y lo último que has comido, con un toque.
