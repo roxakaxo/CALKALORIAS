@@ -124,6 +124,20 @@ body[data-vista=hoy] [data-vw=hoy],body[data-vista=add] [data-vw=add],body[data-
 .mic .mr small{font-size:12px;color:var(--mut);font-weight:400}
 .bar.lim i{background:var(--mut)}.bar.lim.over i{background:var(--con)}
 .mic .tip{margin:8px 0 12px}
+.gas{border-top:1px solid var(--ink);margin-top:12px}
+.gas summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:58px;padding:6px 0}
+.gas summary::-webkit-details-marker{display:none}
+.gas summary::after{content:"+";font-weight:900;font-size:20px;flex:none}
+.gas[open] summary::after{content:"−"}
+.gas2{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gas2 small{display:block;font-size:13px;color:var(--mut)}
+.gas2 b{font:900 22px/1.15 Archivo,system-ui,sans-serif}
+.gasl{list-style:none;margin:0 0 8px;padding:0}
+.gasl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.gasl li b{white-space:nowrap}
+.gasl li.t{font-weight:900;border-top:2px solid var(--ink)}
+.gasl small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.gas .tip{margin:0 0 12px}
 </style>
 <div class="dnav"><button id="prev" type="button" aria-label="Día anterior">‹</button><span id="dayLbl">Hoy</span><button id="next" type="button" aria-label="Día siguiente">›</button></div>
 <h2 id="dayT" style="font-size:clamp(24px,7vw,32px)">Información nutricional</h2>
@@ -131,6 +145,8 @@ body[data-vista=hoy] [data-vw=hoy],body[data-vista=add] [data-vw=add],body[data-
 <div class="kc"><div><span class="l">Calorías</span><b id="kTot" class="num">0</b></div><small id="kRest">de 2000 kcal<br>quedan 2000</small></div>
 <div class="bar kbar" id="kBar"><i></i></div>
 <p class="tip kex" id="kExtra"></p>
+<details class="gas" id="gasBox"><summary><span class="gas2"><span><small>Gasto total aprox.</small><b id="bGas" class="num">—</b><small>ver desglose</small></span><span><small>Balance</small><b id="bBal" class="num">—</b><small id="bBalL"></small></span></span></summary>
+<ul class="gasl" id="gasList"></ul><p class="tip" id="gasNote"></p></details>
 <div class="r4"></div>
 <div id="macros"></div>
 <details class="mic" id="micBox"><summary><span><b>Micronutrientes y más</b><small id="micSum"></small></span></summary><div id="micList"></div><p class="tip" id="micNote"></p></details>
@@ -336,7 +352,8 @@ textarea.in{min-height:92px;resize:vertical}
 </div>
 <form id="labF" class="stack" novalidate>
 <label class="fld">Alimento o producto<input class="in" id="lN" list="foods" autocomplete="off" placeholder="p. ej. plátano, 2 huevos, yogur griego…"></label>
-<p class="tip" id="lH">Si está en la tabla de la app (unos 150 alimentos y platos), basta con la cantidad. Si no, copia los datos de la etiqueta.</p>
+<p class="tip" id="lH">Si está en la tabla de la app (más de 400 alimentos y platos), basta con la cantidad. Si no, copia los datos de la etiqueta.</p>
+<div class="btns hid" id="lAlt"><button class="btn sec" type="button" id="lWeb">Buscar en internet</button><button class="btn sec" type="button" id="lKm">Poner solo las kcal</button></div>
 <div class="qrow"><label class="fld">Cantidad<input class="in" id="lG" inputmode="decimal" placeholder="125"></label><label class="fld">En<select class="in" id="lU"><option value="g">gramos (o ml)</option><option value="ud">unidades</option></select></label></div>
 <label class="fld hid" id="lGUw">Cuánto tiene 1 unidad (g o ml)<input class="in" id="lGU" inputmode="decimal" placeholder="mira el envase"></label>
 <details class="mic" id="lEt"><summary><span><b>Datos de la etiqueta</b><small>Si no está en la tabla o quieres usar los de tu envase (por 100 g o 100 ml)</small></span></summary>
@@ -348,6 +365,15 @@ textarea.in{min-height:92px;resize:vertical}
 </div></details>
 <button class="btn">Calcular</button>
 <p class="st" id="stLab"></p>
+</form>
+<p class="sub" id="kmSub">Solo las kcal (a mano)</p>
+<form id="kmF" class="stack" novalidate>
+<p class="tip">Cuando ya sabes las kcal (del menú, de otra app, del envase…) y no quieres buscar nada.</p>
+<div class="krow"><label class="fld">Qué es<input class="in" id="kmN" autocomplete="off" placeholder="p. ej. menú del bar"></label><label class="fld">kcal en total<input class="in" id="kmK" inputmode="decimal" placeholder="450"></label></div>
+<details class="mic" id="kmEt"><summary><span><b>Proteínas, hidratos y grasas</b><small>Opcional · en gramos, del total</small></span></summary>
+<div class="g3" style="padding-bottom:12px"><label class="fld">Proteínas<input class="in" id="kmP" inputmode="decimal" placeholder="g"></label><label class="fld">Hidratos<input class="in" id="kmC" inputmode="decimal" placeholder="g"></label><label class="fld">Grasas<input class="in" id="kmG" inputmode="decimal" placeholder="g"></label></div></details>
+<button class="btn">Apuntar estas kcal</button>
+<p class="st" id="stKm"></p>
 </form>
 <p class="sub">Buscar un producto envasado (internet)</p>
 <form id="srF" class="cf"><input class="in" id="srIn" autocomplete="off" placeholder="p. ej. galletas María Gullón" aria-label="Buscar producto por nombre"><button class="btn sec">Buscar</button></form>
@@ -386,6 +412,12 @@ textarea.in{min-height:92px;resize:vertical}
 .ig label{display:flex;align-items:center;gap:6px}
 .ig .in{width:5.2em;padding:8px 10px}
 .ig select.in{width:auto;max-width:9em;padding:8px 6px}
+.krow{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px}
+.ikw{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ek{border:0;background:var(--tint);color:var(--ink);border-radius:999px;min-width:34px;min-height:34px;font-size:15px;cursor:pointer;padding:0 8px}
+.ek[aria-expanded=true]{background:var(--ink);color:var(--lab)}
+.kedit{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0;font-size:14px;color:var(--mut)}
+.kedit label{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}.kedit .in{width:6em;padding:8px 10px}
 .qh{margin:0}.qh:empty{display:none}
 .pc{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:15px}
 .pc li{padding-left:1.3em;position:relative}
@@ -515,7 +547,7 @@ textarea.in{min-height:92px;resize:vertical}
 </div></details>
 <details class="cd" id="gastoBox"><summary>Gasto y ejercicio</summary>
 <div class="stack">
-<fieldset class="ml" id="gModo" style="margin:0"><legend>¿Qué hago con lo que gastas?</legend><label><input type="radio" name="gModo" value="dinamico"><span>Sumarlo a mi objetivo</span></label><label><input type="radio" name="gModo" value="fijo"><span>Solo mostrarlo</span></label></fieldset>
+<fieldset class="ml" id="gModo" style="margin:0"><legend>¿Qué hago con lo que gastas?</legend><label><input type="radio" name="gModo" value="fijo"><span>Objetivo fijo (límite) y gasto aparte</span></label><label><input type="radio" name="gModo" value="dinamico"><span>Sumarlo a mi objetivo</span></label></fieldset>
 <label class="fld">Cuánto sumar del gasto estimado<select class="in" id="gPct"><option value="50">50 % (más prudente)</option><option value="75">75 % (recomendado)</option><option value="100">100 %</option></select></label>
 <label class="fld">Pasos que ya cuenta tu objetivo<input class="in" id="gPB" inputmode="numeric" placeholder="automático"></label>
 <p class="tip" id="gInfo"></p>
@@ -648,7 +680,7 @@ const COMH0={desayuno:'06:00',mediamanana:'10:00',comida:'13:00',merienda:'16:30
 const hm2m=x=>{const[h,m]=String(x||'0:0').split(':').map(Number);return(h||0)*60+(m||0)};
 const mealLabel=k=>String(k||'').startsWith('x:')?String(k).slice(2):(MEALS.find(m=>m[0]===k)||[0,'Picoteo'])[1];
 const fq=n=>(Math.round(n*100)/100).toLocaleString('es-ES',{maximumFractionDigits:2});
-const ORIG={foto:'Foto',texto:'Descripción',receta:'Plato casero',etiqueta:'A mano',codigo:'Código de barras',busqueda:'Open Food Facts',rapido:'Lo de siempre',tabla:'Etiqueta leída'};
+const ORIG={foto:'Foto',texto:'Descripción',receta:'Plato casero',etiqueta:'A mano',codigo:'Código de barras',busqueda:'Open Food Facts',rapido:'Lo de siempre',tabla:'Etiqueta leída',manual:'Kcal a mano'};
 
 /* Tabla orientativa por 100 g: nombres | kcal, proteínas, hidratos, grasas, pro, contra */
 const RAW=[
@@ -666,28 +698,28 @@ const RAW=[
 ['quinoa',368,14,57,6,'Proteína vegetal completa y fibra','Kcal parecidas al arroz'],
 ['cuscús|cuscus',376,13,72,0.6,'Se prepara en minutos','Poca fibra si no es integral'],
 ['harina de trigo|harina',364,10,76,1,'Base de masas y rebozados','Refinada: poca fibra'],
-['patata|patatas|patata cocida|patatas cocidas',77,2,17,0.1,'Potasio y vitamina C; muy saciante','Frita multiplica sus calorías'],
+['patata|patatas',77,2,17,0.1,'Potasio y vitamina C; muy saciante','Frita multiplica sus calorías'],
 ['patatas fritas|patata frita',312,3.4,41,15,'Muy apetecibles','Absorben mucho aceite y sal'],
 ['patatas chips|chips|patatas de bolsa',536,7,53,35,'Ninguno destacable','Mucha grasa y sal, y sacian poco'],
 ['boniato|batata',86,1.6,20,0.1,'Betacarotenos y fibra','Algo más dulce que la patata'],
 ['pechuga de pollo|pollo|pechuga|pollo a la plancha',120,22.5,0,2.6,'Proteína magra de calidad','Ojo con rebozados y salsas'],
-['muslo de pollo|contramuslo|muslos de pollo|pollo asado',177,18,0,11,'Proteína y hierro','Más grasa que la pechuga, sobre todo con piel'],
+['muslo de pollo|contramuslo|muslos de pollo',177,18,0,11,'Proteína y hierro','Más grasa que la pechuga, sobre todo con piel'],
 ['pechuga de pavo|pavo',114,24,0,1.5,'Proteína muy magra','Sin contras relevantes'],
 ['fiambre de pavo|pavo en lonchas|pechuga de pavo en lonchas',104,18,2,2.5,'Proteína práctica','Procesado: sal y aditivos'],
 ['ternera|filete de ternera|filete|carne de ternera|entrecot',150,21,0,7,'Hierro y B12 muy bien absorbidos','Carne roja: mejor 2-3 veces por semana'],
 ['carne picada|picada|hamburguesa de carne|albóndigas|albondigas',241,18,0,18,'Proteína, hierro y B12','Más grasa saturada que los cortes magros'],
-['lomo de cerdo|cerdo|lomo|solomillo de cerdo|cinta de lomo|solomillo',143,21,0,6,'Proteína y vitamina B1','Elige cortes magros'],
-['panceta|bacon|beicon|costillas|costillas de cerdo',395,15,0,37,'Sabor intenso','Mucha grasa saturada'],
-['chorizo|salchichón|salchichon|fuet|morcilla',455,24,2,38,'Mucha proteína','Grasa saturada y sal; procesado'],
+['lomo de cerdo|cerdo|lomo|cinta de lomo|solomillo',143,21,0,6,'Proteína y vitamina B1','Elige cortes magros'],
+['panceta',395,15,0,37,'Sabor intenso','Mucha grasa saturada'],
+['chorizo',455,24,2,38,'Mucha proteína','Grasa saturada y sal; procesado'],
 ['jamón serrano|jamon serrano|jamón ibérico|jamon iberico|jamón|jamon',241,31,0,13,'Proteína y grasa en parte monoinsaturada','Muy salado'],
 ['jamón cocido|jamon cocido|jamón york|jamon york',107,18,1.5,3.5,'Proteína con poca grasa','Procesado: elige el de más del 90 % de carne'],
 ['salchichas|salchicha|frankfurt',290,12,2,26,'Prácticas','Ultraprocesadas: sal, grasa y aditivos'],
 ['salmón|salmon',208,20,0,13,'Omega-3 y vitamina D','Más calórico que el pescado blanco (grasa buena)'],
 ['atún en aceite|atun en aceite|atún|atun|atún en lata|atun en lata',198,29,0,8,'Proteína y omega-3','No abuses por el mercurio; algo de sal'],
 ['atún al natural|atun al natural',116,26,0,1,'Proteína muy magra','No abuses por el mercurio'],
-['merluza|bacalao|pescado blanco|lubina|dorada|rape|pescadilla|pescado',86,17,0,2,'Proteína ligera y fácil de digerir','Rebozado pierde su ventaja'],
-['sardinas|caballa|boquerones|sardina',190,20,0,12,'Omega-3 y vitamina D','En lata, algo de sal'],
-['gambas|langostinos|marisco|mejillones|calamares|sepia',90,19,1,1,'Proteína magra, yodo y zinc','Pueden llevar sulfitos y sal'],
+['merluza|pescado blanco|pescadilla|pescado',86,17,0,2,'Proteína ligera y fácil de digerir','Rebozado pierde su ventaja'],
+['sardinas|sardina',190,20,0,12,'Omega-3 y vitamina D','En lata, algo de sal'],
+['gambas|marisco|calamares',90,19,1,1,'Proteína magra, yodo y zinc','Pueden llevar sulfitos y sal'],
 ['huevo|huevos',143,12.6,0.7,9.5,'Proteína completa, colina y vitaminas','Fritos suman el aceite que absorben'],
 ['clara de huevo|claras|claras de huevo',52,11,0.7,0.2,'Proteína casi sin grasa','Sin las vitaminas de la yema'],
 ['leche entera',64,3.2,4.7,3.6,'Calcio y proteína','Grasa saturada'],
@@ -697,30 +729,30 @@ const RAW=[
 ['bebida de soja|leche de soja',38,3.3,2.5,1.8,'Proteína vegetal y sin lactosa','Elígela enriquecida en calcio y sin azúcar'],
 ['yogur natural|yogur|yogures',61,3.5,4.7,3.3,'Calcio y fermentos para la flora intestinal','Los de sabores llevan mucho azúcar'],
 ['yogur griego',130,3.5,4.5,10.5,'Cremoso y saciante','Bastante grasa (estilo griego)'],
-['yogur proteico|skyr|queso batido',62,10,4,0.2,'Mucha proteína y poca grasa','Algunos llevan edulcorantes'],
-['queso fresco|queso de burgos|requesón|requeson',160,12,3,11,'Calcio y proteína con menos grasa','Algo de sal'],
-['queso semicurado|queso|queso tierno|queso en lonchas',380,26,1,31,'Calcio y proteína','Calórico y salado'],
-['queso curado|queso manchego|parmesano|queso rallado',440,32,0.5,35,'Muchísimo calcio y proteína','Muy calórico y salado'],
+['yogur proteico|skyr',62,10,4,0.2,'Mucha proteína y poca grasa','Algunos llevan edulcorantes'],
+['queso fresco|queso de burgos',160,12,3,11,'Calcio y proteína con menos grasa','Algo de sal'],
+['queso semicurado|queso',380,26,1,31,'Calcio y proteína','Calórico y salado'],
+['queso curado|queso manchego',440,32,0.5,35,'Muchísimo calcio y proteína','Muy calórico y salado'],
 ['mozzarella',280,22,2,20,'Calcio y proteína','Grasa saturada'],
 ['plátano|platano|plátanos|platanos|banana',94,1.2,20,0.3,'Potasio y energía rápida','Algo más de azúcar que otras frutas'],
 ['manzana|manzanas',52,0.3,14,0.2,'Fibra (pectina) y saciante','Sin contras relevantes'],
 ['naranja|naranjas|mandarina|mandarinas',47,0.9,12,0.1,'Vitamina C y fibra','Sin contras relevantes'],
 ['pera|peras|melocotón|melocoton|ciruelas',55,0.5,14,0.1,'Fibra y agua','Sin contras relevantes'],
-['fresas|fresa|frutos rojos|arándanos|arandanos|frambuesas',40,0.7,9,0.3,'Antioxidantes y vitamina C con pocas kcal','Sin contras relevantes'],
+['fresas|fresa|frutos rojos',40,0.7,9,0.3,'Antioxidantes y vitamina C con pocas kcal','Sin contras relevantes'],
 ['uvas|uva',69,0.7,18,0.2,'Antioxidantes','Es fácil comer muchas: bastante azúcar'],
-['sandía|sandia|melón|melon',32,0.7,8,0.2,'Hidratante y muy ligera','Sacia poco'],
+['sandía|sandia',32,0.7,8,0.2,'Hidratante y muy ligera','Sacia poco'],
 ['kiwi|kiwis',61,1.1,15,0.5,'Vitamina C y ayuda al tránsito','Sin contras relevantes'],
-['mango|piña|pina',58,0.7,14,0.3,'Vitamina C y fibra','Algo más dulces'],
+['mango',58,0.7,14,0.3,'Vitamina C y fibra','Algo más dulces'],
 ['aguacate',160,2,8.5,15,'Grasa monoinsaturada, potasio y fibra','Calórico: medio aguacate ≈ 160 kcal'],
 ['tomate|tomates',18,0.9,3.9,0.2,'Licopeno y vitamina C con muy pocas kcal','Sin contras relevantes'],
-['lechuga|ensalada|canónigos|canonigos|rúcula|rucula|escarola',15,1.4,2.9,0.2,'Fibra y agua; casi sin kcal','Las calorías vienen del aliño'],
+['lechuga|ensalada|escarola',15,1.4,2.9,0.2,'Fibra y agua; casi sin kcal','Las calorías vienen del aliño'],
 ['cebolla|cebollas|puerro|puerros',40,1.1,9,0.1,'Fibra prebiótica','Sin contras relevantes'],
 ['zanahoria|zanahorias',41,0.9,10,0.2,'Betacarotenos (vitamina A)','Sin contras relevantes'],
 ['pimiento|pimientos|pimiento rojo|pimiento verde',27,1,6,0.3,'Mucha vitamina C','Sin contras relevantes'],
-['calabacín|calabacin|berenjena|pepino|calabaza',20,1,4,0.2,'Fibra y agua; muy ligeras','La berenjena frita absorbe mucho aceite'],
-['brócoli|brocoli|coliflor|col|repollo|coles de bruselas',34,2.8,7,0.4,'Fibra, vitamina C y compuestos protectores','Pueden dar gases'],
+['calabacín|calabacin|berenjena|pepino',20,1,4,0.2,'Fibra y agua; muy ligeras','La berenjena frita absorbe mucho aceite'],
+['brócoli|brocoli',34,2.8,7,0.4,'Fibra, vitamina C y compuestos protectores','Pueden dar gases'],
 ['espinacas|acelgas',23,2.9,3.6,0.4,'Folatos, hierro vegetal y magnesio','Oxalatos: modera si tienes cálculos renales'],
-['champiñones|champinones|setas',22,3.1,3.3,0.3,'Vitaminas B con pocas kcal','Sin contras relevantes'],
+['champiñones|champinones',22,3.1,3.3,0.3,'Vitaminas B con pocas kcal','Sin contras relevantes'],
 ['judías verdes|judias verdes',31,1.8,7,0.2,'Fibra y vitamina C','Sin contras relevantes'],
 ['guisantes',81,5.4,14,0.4,'Proteína vegetal y fibra','Sin contras relevantes'],
 ['ajo|ajos',149,6.4,33,0.5,'Compuestos antioxidantes','Se usa en poca cantidad'],
@@ -732,7 +764,7 @@ const RAW=[
 ['alubias cocidas|alubias de bote',110,7.5,15,0.5,'Proteína vegetal, fibra y hierro','Pueden dar gases'],
 ['hummus',230,7,14,17,'Proteína vegetal y fibra','Los de súper llevan bastante aceite'],
 ['tofu',120,13,2,7,'Proteína vegetal y calcio','Sin contras relevantes'],
-['frutos secos|almendras|avellanas|anacardos|pistachos',590,21,10,51,'Grasa buena, vitamina E y magnesio','Muy calóricos: un puñado (30 g) ≈ 175 kcal'],
+['frutos secos',590,21,10,51,'Grasa buena, vitamina E y magnesio','Muy calóricos: un puñado (30 g) ≈ 175 kcal'],
 ['nueces',654,15,7,65,'Omega-3 vegetal','Muy calóricas'],
 ['cacahuetes|maní|mani',567,26,10,49,'Proteína y grasa buena','Muy calóricos; fritos y con sal, peor'],
 ['crema de cacahuete|mantequilla de cacahuete',588,25,14,50,'Proteína y grasa buena','Muy calórica; evita la que lleva azúcar o palma'],
@@ -740,8 +772,8 @@ const RAW=[
 ['chocolate negro|chocolate 70',598,7.8,33,43,'Antioxidantes del cacao','Calórico'],
 ['chocolate con leche|chocolate',535,7.7,59,30,'Placer ocasional','Mucho azúcar y grasa'],
 ['galletas|galleta|galletas maría|galletas maria',440,7,72,13,'Energía rápida','Azúcar y harina refinada'],
-['bollería|bolleria|croissant|cruasán|cruasan|donut|magdalena|magdalenas|palmera',420,7,48,22,'Placer ocasional','Grasa saturada, azúcar y harina refinada'],
-['cereales de desayuno|cereales|corn flakes',380,7,84,1,'Suelen estar enriquecidos con vitaminas','La mayoría llevan mucho azúcar y poca fibra'],
+['bollería|bolleria|croissant|cruasán|cruasan|donut|magdalena|magdalenas',420,7,48,22,'Placer ocasional','Grasa saturada, azúcar y harina refinada'],
+['cereales de desayuno|cereales',380,7,84,1,'Suelen estar enriquecidos con vitaminas','La mayoría llevan mucho azúcar y poca fibra'],
 ['azúcar|azucar',400,0,100,0,'Energía inmediata','Calorías vacías: no aporta nutrientes'],
 ['miel',304,0.3,82,0,'Algo de antioxidantes','Sigue siendo azúcar'],
 ['mermelada',250,0.4,60,0.1,'Parte de fruta','Mucho azúcar'],
@@ -767,7 +799,7 @@ const RAW=[
 ['cocido madrileño|cocido|puchero',140,10,10,7,'Legumbre, verdura y proteína','Embutido y tocino: grasa y sal'],
 ['fabada|fabada asturiana',165,8,12,10,'Mucha fibra y proteína vegetal','Chorizo, morcilla y lacón: grasa saturada y sal'],
 ['lentejas guisadas|lentejas con chorizo|potaje de lentejas',120,7,13,4,'Hierro, fibra y proteína vegetal','Con chorizo sube la grasa y la sal'],
-['garbanzos con espinacas|potaje de garbanzos|potaje',115,6,14,3.5,'Fibra, hierro y proteína vegetal','Sin contras relevantes'],
+['garbanzos con espinacas',115,6,14,3.5,'Fibra, hierro y proteína vegetal','Sin contras relevantes'],
 ['arroz a la cubana',160,5,24,5,'Energía rápida','Huevo y plátano fritos: más aceite'],
 ['macarrones con tomate|espaguetis con tomate|pasta con tomate|macarrones con chorizo',150,5,24,4,'Energía sostenida','Poca proteína si no lleva nada más'],
 ['espaguetis carbonara|carbonara|pasta carbonara',220,8,22,11,'Proteína del huevo y el queso','Nata y bacon: grasa saturada'],
@@ -778,8 +810,8 @@ const RAW=[
 ['salmorejo',110,2.5,9,7,'Tomate y aceite de oliva','Más kcal que el gazpacho por el pan y el aceite'],
 ['tortilla francesa',180,12,0.5,14.5,'Proteína completa','El aceite al cuajarla'],
 ['huevos fritos con patatas|huevos rotos',230,6,18,15,'Proteína del huevo','Mucho aceite: muy calórico'],
-['calamares a la romana|calamares fritos|bocadillo de calamares',230,12,16,13,'Proteína','Rebozado y fritura'],
-['filete empanado|pollo empanado|escalope|san jacobo',240,17,14,13,'Proteína','Empanado y frito: absorbe aceite'],
+['calamares a la romana|calamares fritos',230,12,16,13,'Proteína','Rebozado y fritura'],
+['filete empanado|pollo empanado|escalope',240,17,14,13,'Proteína','Empanado y frito: absorbe aceite'],
 ['albóndigas en salsa|albondigas en salsa',190,11,8,13,'Proteína y hierro','Grasa de la carne y de la salsa'],
 ['bocadillo de jamón|bocadillo de jamon',260,14,33,8,'Proteína y energía','Mucha sal (jamón y pan)'],
 ['bocadillo de tortilla',240,8,30,10,'Energía y proteína del huevo','Pan blanco y aceite'],
@@ -798,7 +830,269 @@ const RAW=[
 ['café con leche|cortado',30,1.8,2.6,1.1,'Calcio y antioxidantes del café','Con azúcar suma calorías'],
 ['leche con cacao|cola cao|colacao|nesquik',80,3.3,12,2,'Calcio','Bastante azúcar'],
 ['migas',290,6,28,17,'Energía','Mucha grasa: aceite y embutido'],
-['tostada con mantequilla y mermelada',330,5,50,13,'Energía rápida','Azúcar y grasa saturada']
+['tostada con mantequilla y mermelada',330,5,50,13,'Energía rápida','Azúcar y grasa saturada'],
+['carne picada de pollo|pollo picado|picada de pollo|carne picada de pollo y pavo|picada de pollo y pavo',130,17,3,6,'Proteína con menos grasa que la picada de cerdo o ternera','La de súper lleva sal y algo de fécula'],
+['carne picada de pavo|pavo picado|picada de pavo',120,18,1,4.6,'Muy proteica y bastante magra','La de súper lleva sal añadida'],
+['carne picada de ternera|carne picada de vacuno|picada de vacuno|ternera picada|vacuno picado',204,19,0.5,14,'Proteína,hierro y B12','Bastante grasa saturada'],
+['carne picada mixta|carne picada de cerdo y ternera|picada mixta|carne picada vacuno y cerdo|carne picada de vacuno y cerdo',215,17,1.5,16,'Proteína,hierro y B12','Grasa saturada; suele llevar sal y sulfitos'],
+['carne picada de cerdo|picada de cerdo|cerdo picado',240,17,0,19,'Proteína y vitaminas B','Mucha grasa'],
+['hamburguesa de pollo|burger de pollo|burger meat de pollo|hamburguesa pollo|hamburguesas de pollo',148,16,4.3,7.5,'Proteína con menos grasa que la de ternera','Sal (≈ 2 g por 100 g) y algo de fécula'],
+['hamburguesa de pavo|burger de pavo|hamburguesa pavo|burger de pavo y espinacas',130,15,3,6.5,'Proteína y poca grasa','Sal añadida'],
+['hamburguesa de pollo y pavo|burger meat pollo pavo|hamburguesa pavopollo|burger de pollo y pavo',135,18,2,6,'Proteína y poca grasa','Sal añadida'],
+['hamburguesa de ternera|hamburguesa de vacuno|burger de vacuno|burger meat de vacuno|burger meat vacuno|hamburguesa de vaca|hamburguesa de buey',207,19.4,0.9,14,'Proteína,hierro y B12','Grasa saturada y sal'],
+['hamburguesa mixta|hamburguesa de cerdo y ternera|burger de vacuno y cerdo|burger meat mixta|hamburguesa de vacuno y cerdo',219,17,2,16,'Proteína y hierro','Grasa,sal y conservantes'],
+['hamburguesa de cerdo|burger meat de cerdo|burger de cerdo',206,17,2,16,'Proteína y vitaminas B','Grasa y sal'],
+['hamburguesa vegetal|burger vegetal|hamburguesa vegana|burger vegana|hamburguesa de soja|burger heura|hamburguesa heura',210,15,8,12,'Proteína vegetal y algo de fibra','Ultraprocesada: aceites y sal'],
+['hamburguesa de pollo empanada|burger crunchy|hamburguesa de pollo crujiente|burger de pollo crujiente',240,17,12.5,13.5,'Proteína','Rebozada: más grasa y harina'],
+['nuggets de pollo|nuggets|nugget|fingers de pollo|tiras de pollo empanadas',230,11,17,13,'Algo de proteína','Más rebozado y aceite que pollo'],
+['san jacobo|san jacobos|cordon bleu',200,8,28,6.5,'Algo de proteína y calcio del queso','Empanado y procesado'],
+['pollo frito|pollo frito rebozado|pollo rebozado crujiente|pollo kentucky',260,20,10,15.5,'Proteína','Fritura y rebozado: mucha grasa'],
+['salchichas de pollo|salchicha de pollo|salchichas de pavo|salchicha de pavo|salchichas de pollo y pavo',185,12,3,14,'Prácticas','Carne separada mecánicamente,sal y aditivos'],
+['longaniza de pollo|longaniza fresca de pollo',130,16,0.8,6,'Proteína con poca grasa','Sal añadida'],
+['longaniza|longaniza fresca|salchicha fresca|butifarra|botifarra',270,15,1,23,'Proteína','Mucha grasa y sal'],
+['albóndigas de pollo',160,14,6,9,'Proteína','Llevan pan rallado y sal'],
+['albóndigas de ternera|albóndigas crudas',230,15,6,16,'Proteína y hierro','Grasa y sal'],
+['pollo asado|pollo al horno|pollo rustido|pollo asado con piel|cuarto de pollo asado',215,26,0,12,'Proteína completa','La piel suma bastante grasa'],
+['alitas de pollo|alas de pollo|alita de pollo|alitas',200,18,0,14,'Proteína','Mucha piel: grasa'],
+['alitas de pollo fritas|alitas fritas|alitas barbacoa|alitas picantes',290,24,6,19,'Proteína','Fritas o con salsa: más grasa,azúcar y sal'],
+['jamoncitos de pollo|muslitos de pollo|pernil de pollo|jamoncito de pollo',180,18,0,12,'Proteína y hierro','La piel suma grasa'],
+['conejo',133,22,0,4.6,'Carne muy magra con B12','Sin contras relevantes'],
+['cordero|chuletas de cordero|chuletillas de cordero|pierna de cordero|paletilla de cordero',250,17,0,20,'Proteína,hierro,zinc y B12','Mucha grasa saturada'],
+['chuleta de cerdo|chuletas de cerdo|chuleta de aguja|aguja de cerdo',240,18,0,18.5,'Proteína y tiamina (B1)','Bastante grasa'],
+['costillas de cerdo|costilla de cerdo|costillas|costillar',277,16,0,24,'Proteína','Mucha grasa'],
+['solomillo de cerdo',120,21,0,3.5,'Muy magro y con vitaminas B','Sin contras relevantes'],
+['secreto ibérico|secreto de cerdo|presa ibérica|pluma ibérica',330,16,0,30,'Grasa en parte monoinsaturada','Muy calórico'],
+['bacon|beicon|bacon ahumado|bacon en lonchas',330,15,1,30,'Sabor con poca cantidad','Grasa saturada y mucha sal'],
+['morcilla|morcilla de burgos|morcilla de cebolla',330,13,15,24,'Mucho hierro','Grasa y sal'],
+['salchichón|salami',430,25,2,36,'Proteína','Mucha grasa y sal'],
+['fuet|espetec',450,27,2,37,'Proteína','Mucha grasa y sal'],
+['lomo embuchado|caña de lomo|lomo curado',260,42,1,10,'Muy proteico','Mucha sal'],
+['mortadela',244,13,7.3,18,'Algo de proteína','Grasa,sal y aditivos'],
+['chopped|chopped de cerdo|chopped de pavo',250,13,4,20,'Algo de proteína','Ultraprocesado: grasa y sal'],
+['pechuga de pollo en lonchas|fiambre de pollo|pechuga de pollo cocida|lonchas de pollo',95,18,2,1.5,'Proteína magra y cómoda','Sal añadida'],
+['hígado de ternera|hígado|hígado de pollo',135,20,4,3.6,'Muchísimo hierro,B12 y vitamina A','No abuses: demasiada vitamina A'],
+['atún fresco|bonito|bonito del norte|bonito fresco',140,23,0,5,'Proteína,omega-3,vitamina D y B12','No abuses del atún grande por el mercurio'],
+['caballa|verdel',205,19,0,14,'Omega-3 y mucha vitamina D','Más calórica que el pescado blanco (grasa buena)'],
+['boquerones|boquerón|anchoa fresca',131,20,0,4.8,'Omega-3 y calcio','Sin contras relevantes'],
+['anchoas en aceite|anchoas|anchoa',210,29,0,10,'Proteína y omega-3','Muchísima sal'],
+['dorada',115,20,0,4,'Proteína y algo de omega-3','Sin contras relevantes'],
+['lubina|robalo',110,19,0,3.5,'Proteína magra','Sin contras relevantes'],
+['emperador|pez espada',145,20,0,6.7,'Proteína y vitamina D','No abuses por el mercurio (embarazo y niños,mejor evitarlo)'],
+['rape',76,15,0,1.5,'Proteína muy magra','Sin contras relevantes'],
+['lenguado|gallo|platija',85,17,0,1.5,'Proteína muy magra','Sin contras relevantes'],
+['trucha',141,20,0,6.2,'Omega-3 y vitamina D','Sin contras relevantes'],
+['salmón ahumado',170,21,0,9.5,'Omega-3 y vitamina D','Mucha sal'],
+['bacalao fresco|bacalao|bacalao desalado',82,18,0,0.7,'Proteína muy magra','Sin contras relevantes'],
+['calamar|calamares crudos|chipirones|sepia|choco',92,16,3,1.4,'Proteína magra','Sin contras relevantes (crudo o a la plancha)'],
+['pulpo|pulpo crudo',82,15,2,1,'Proteína,hierro y B12','Sin contras relevantes'],
+['mejillones|mejillón',86,12,3.7,2.2,'Hierro,B12 y proteína','Sin contras relevantes'],
+['mejillones en escabeche|mejillones en lata',175,16,4,10.5,'Hierro y B12','Aceite y sal'],
+['almejas|almeja|berberechos|berberecho|navajas',86,15,3,1,'Mucha B12 y hierro','Sin contras relevantes'],
+['langostinos|langostino|gambones|gambón',90,20,0,1,'Proteína muy magra','Colesterol (poco importante) y algo de sal'],
+['surimi|palitos de cangrejo|palitos de surimi',105,7.5,16,1.2,'Pocas kcal','Más almidón y azúcar que pescado'],
+['sardinas en lata|sardinas en aceite|sardinillas',208,25,0,11.5,'Calcio (por las espinas),omega-3 y vitamina D','Sal y aceite'],
+['varitas de pescado|palitos de pescado|varitas de merluza',220,12,20,10,'Algo de pescado','Rebozado y aceite'],
+['merluza a la romana|merluza rebozada|pescado rebozado|pescado empanado',200,13,11,11.5,'Proteína','Rebozado y aceite'],
+['huevo cocido|huevo duro|huevos cocidos|huevos duros',155,12.6,1.1,10.6,'Proteína completa sin aceite','Sin contras relevantes'],
+['huevos revueltos|revuelto|revuelto de huevo|huevo revuelto',150,10,1.6,11,'Proteína completa','La grasa de la sartén'],
+['queso fresco batido|queso batido|queso fresco batido 0%|queso batido 0%|queso fresco batido desnatado',46,8,3.5,0.1,'Mucha proteína para muy pocas kcal','Sin contras relevantes'],
+['queso cottage|cottage|queso cottage cheese',99,14,1.7,4,'Mucha proteína y poca grasa','Algo de sal'],
+['requesón|ricotta',139,9.9,2.2,10,'Proteína y calcio','Grasa saturada'],
+['queso de burgos 0%|queso fresco 0%|queso fresco desnatado|queso de burgos desnatado',42,5.7,4.4,0.2,'Proteína casi sin grasa','Algo de sal'],
+['queso crema|queso de untar|queso para untar|queso philadelphia',235,5.5,4,22,'Cremoso: con poco untas mucho','Mucha grasa saturada'],
+['queso crema light|queso de untar light|queso para untar light',140,8,5,10,'Menos grasa que el normal','Algo de sal'],
+['queso rallado',340,25,1.5,26,'Calcio y proteína','Grasa saturada y sal'],
+['parmesano|queso parmesano|grana padano',392,33,0,28,'Muchísimo calcio y proteína','Sal y grasa saturada'],
+['queso de cabra|rulo de cabra|queso de cabra rulo',300,19,1,24.5,'Proteína y calcio','Grasa saturada'],
+['queso feta|feta',264,14,4,21,'Calcio y proteína','Mucha sal'],
+['brie|camembert|queso brie',334,21,0.5,28,'Proteína y B12','Grasa saturada'],
+['queso gouda|gouda|queso edam|edam|queso en lonchas|queso havarti|havarti|queso tierno',350,25,1,28,'Calcio y proteína','Grasa saturada y sal'],
+['emmental|queso emmental|gruyere|queso gruyere',380,28,0,29.5,'Mucho calcio y B12','Grasa saturada'],
+['queso havarti light|queso light en lonchas|lonchas de queso light|queso light',255,27,0.5,16,'Calcio y proteína con menos grasa','Sal'],
+['kéfir',60,3.5,4.5,3.3,'Probióticos y calcio','Sin contras relevantes'],
+['yogur desnatado|yogur natural desnatado|yogur 0%|yogur natural 0%',40,4.5,5.5,0.1,'Proteína y calcio casi sin grasa','Sin contras relevantes'],
+['yogur de sabores|yogur de fresa|yogur azucarado|yogur de frutas|yogur de vainilla|yogur de limón',95,3.4,15,2.4,'Calcio','Azúcar añadido'],
+['yogur líquido|yogur bebible|actimel',75,2.8,11.5,1.6,'Probióticos y calcio','Azúcar añadido'],
+['leche condensada',321,7.9,54,8.7,'Calcio','Muchísimo azúcar'],
+['nata para montar|nata montada|nata líquida',337,2.1,3,35,'Algo de vitamina A','Muy calórica y con grasa saturada'],
+['leche de almendras|bebida de almendras',24,0.5,3,1.1,'Pocas kcal','Casi sin proteína; mira que lleve calcio'],
+['bebida de arroz|leche de arroz',47,0.3,9.5,1,'Suave y sin lactosa','Casi sin proteína; sube la glucosa'],
+['pan de hamburguesa|pan de burger|pan hamburguesa|panecillo de hamburguesa|pan de hamburguesas',275,9.5,45,5.5,'Energía','Harina refinada y algo de azúcar'],
+['pan de perrito|pan de hot dog|pan de perritos|pan para perritos',270,9,47,4.5,'Energía','Harina refinada'],
+['pan de pita|pita',275,9,55,1.2,'Poca grasa','Harina refinada'],
+['pan brioche|brioche',340,10,48,12,'Energía','Azúcar y mantequilla'],
+['bagel',257,10,50,1.6,'Poca grasa','Harina refinada'],
+['tortillas de trigo|tortilla de trigo|wrap|wraps|tortilla mexicana|tortillas mexicanas|tortillas para fajitas',300,8.5,51,6.5,'Prácticas para comer con relleno','Harina refinada y algo de sal'],
+['tortillas integrales|tortilla integral|wrap integral|wraps integrales|tortillas de trigo integrales',275,9.3,41,5.8,'Más fibra que las blancas','Algo de sal'],
+['tortillas de maíz|tortilla de maiz|tacos de maíz',218,5.7,40,2.9,'Fibra y sin gluten','Sin contras relevantes'],
+['pan tostado|biscotes|biscote|tostadas de pan|pan tostado integral|tostas',411,11,69,9,'Dura mucho y es práctico','Más kcal por gramo que el pan (sin agua)'],
+['picos|picos de pan|regañás|colines|picos camperos',415,11,70,9.5,'Prácticos','Muy fácil pasarse; sal'],
+['pasta integral (cruda)|pasta integral|macarrones integrales|espaguetis integrales',350,13,63,2.5,'Más fibra que la blanca','Kcal parecidas a la blanca'],
+['pasta integral cocida|macarrones integrales cocidos|espaguetis integrales cocidos',150,6,27,1.5,'Fibra y sacia más','Sin contras relevantes'],
+['arroz integral cocido|arroz integral hervido',123,2.7,24,1,'Más fibra y magnesio que el blanco','Sigue siendo denso en hidratos'],
+['quinoa cocida|quinua cocida',120,4.4,18.5,1.9,'Proteína vegetal completa y fibra','Sin contras relevantes'],
+['cuscús cocido',112,3.8,22,0.2,'Energía rápida','Poca fibra'],
+['ñoquis|gnocchi|ñoquis de patata',150,3.6,32,0.6,'Energía','Poca proteína y fibra'],
+['fideos instantáneos|ramen instantáneo|noodles instantáneos|yatekomo',440,9.5,60,18,'Prácticos','Fritos y con mucha sal (sobre todo el sobre)'],
+['fideos de arroz|noodles de arroz',360,6,80,0.6,'Sin gluten','Poca fibra y proteína'],
+['corn flakes|copos de maíz|cereales de maíz',357,7.5,82,0.4,'Suelen ir enriquecidos con hierro y vitaminas','Azúcar y sal; sacian poco'],
+['muesli',365,10,60,6,'Fibra de la avena y la fruta seca','Algunos llevan bastante azúcar'],
+['granola',470,10,58,20,'Fibra y energía','Muy calórica y con azúcar añadido'],
+['galletas digestive|digestive|galletas integrales',480,7,62,21.5,'Algo de fibra','Grasa y azúcar'],
+['galletas rellenas de chocolate|galletas tipo oreo|galletas oreo|oreo|galletas de chocolate',480,5,68,20,'Energía rápida','Mucho azúcar y grasa'],
+['pan rallado',395,13,68,5.3,'Para rebozar','Sal y harina refinada'],
+['maicena|almidón de maíz|harina fina de maíz',381,0.3,91,0.1,'Espesa con poco','Solo almidón'],
+['pizza de carne|pizza barbacoa|pizza pepperoni|pizza 4 quesos|pizza cuatro quesos|pizza carbonara|pizza de pepperoni',275,12,29,12.5,'Proteína y calcio del queso','Grasa saturada,sal y harina refinada'],
+['edamame|edamames',121,12,8.9,5.2,'Proteína vegetal completa y fibra','Sin contras relevantes'],
+['soja texturizada|proteína de soja texturizada',361,50,13,8.8,'Muchísima proteína vegetal','Hay que hidratarla: en seco abulta poco'],
+['seitán',150,20,13,2,'Proteína vegetal','Gluten puro; algo de sal'],
+['tempeh',192,20,7.6,10.8,'Proteína vegetal fermentada','Sin contras relevantes'],
+['falafel',333,13,28,17.8,'Proteína vegetal y fibra','Frito: bastante aceite'],
+['habas|habitas|habas baby',80,7,11,0.6,'Proteína vegetal y fibra','Sin contras relevantes'],
+['coliflor',25,1.9,3,0.3,'Vitamina C y fibra con muy pocas kcal','Sin contras relevantes'],
+['espárragos|espárragos verdes|trigueros|espárragos trigueros',20,2.2,1.8,0.1,'Fibra y folato','Sin contras relevantes'],
+['espárragos blancos|espárragos de lata|esparragos en lata',22,2,2.5,0.3,'Muy pocas kcal','Los de lata llevan sal'],
+['alcachofa|alcachofas',47,3.3,5,0.2,'Mucha fibra y potasio','Sin contras relevantes'],
+['col|repollo|berza',25,1.3,3.3,0.1,'Vitamina C y fibra','Puede dar gases'],
+['lombarda|col lombarda',31,1.4,5.3,0.2,'Vitamina C y antioxidantes','Sin contras relevantes'],
+['coles de bruselas',43,3.4,5.2,0.3,'Mucha vitamina C y fibra','Puede dar gases'],
+['calabaza',26,1,6,0.1,'Vitamina A y fibra con pocas kcal','Sin contras relevantes'],
+['remolacha',43,1.6,7,0.2,'Folato y nitratos','Algo más de azúcar que otras verduras'],
+['rúcula',25,2.6,2,0.7,'Calcio,vitamina K y antioxidantes','Sin contras relevantes'],
+['canónigos|hojas verdes|mezclum|ensalada de bolsa',21,2,2,0.4,'Vitamina C y fibra','Sin contras relevantes'],
+['maíz dulce|maíz en lata|maíz|mazorca',85,3,16,1.3,'Fibra y energía','Más hidratos que otras verduras'],
+['apio',16,0.7,1.4,0.2,'Casi sin kcal','Sin contras relevantes'],
+['rábanos|rábano',16,0.7,2,0.1,'Vitamina C con muy pocas kcal','Sin contras relevantes'],
+['endivias|endibias|endivia',17,1.3,0.5,0.2,'Fibra con muy pocas kcal','Sin contras relevantes'],
+['setas|seta|shiitake|setas de cardo|setas variadas',33,3.3,3.8,0.4,'Fibra y vitaminas B con pocas kcal','Sin contras relevantes'],
+['menestra de verduras|menestra|verduras congeladas|mezcla de verduras',40,2.4,5,0.6,'Fibra y vitaminas','Sin contras relevantes'],
+['puré de patatas|puré de patata',105,2,15,4,'Energía y potasio','Lleva mantequilla y leche'],
+['patata asada|patatas asadas|patata al horno|patatas al horno',93,2.5,19.5,0.1,'Potasio y energía sin aceite','Sube la glucosa'],
+['patata cocida|patatas cocidas|patata hervida|patatas hervidas',86,1.7,18.2,0.1,'Potasio y energía sin aceite','Sube la glucosa'],
+['pepinillos|pepinillo|encurtidos',12,0.5,1.5,0.2,'Casi sin kcal','Mucha sal'],
+['tomate triturado|tomate natural triturado|tomate en lata|tomate pelado',32,1.6,5,0.2,'Licopeno','Algo de sal'],
+['pimientos de padrón|pimientos fritos',70,1.5,3,5.5,'Vitamina C','El aceite de freírlos'],
+['escalivada|verduras asadas',60,1.2,5,3.5,'Verdura y aceite de oliva','Sin contras relevantes'],
+['guacamole',155,1.8,5,14,'Grasa monoinsaturada y fibra','Calórico si te pasas'],
+['pesto|salsa pesto',470,5,6,47,'Aceite y frutos secos','Muy calórico y con sal'],
+['salsa barbacoa|barbacoa',170,1,40,0.6,'Sabor','Mucho azúcar y sal'],
+['salsa de soja|salsa soja',53,8,5,0.6,'Sabor con pocas kcal','Muchísima sal'],
+['mostaza',66,4.4,5.8,4,'Sabor con pocas kcal','Sal'],
+['vinagre|vinagre de vino|vinagre de manzana',20,0,0.5,0,'Sin apenas kcal','Sin contras relevantes'],
+['vinagre balsámico|balsámico|crema balsámica',88,0.5,17,0,'Sabor','La crema lleva azúcar'],
+['bechamel|besamel',130,4,10,8,'Calcio de la leche','Mantequilla y harina'],
+['caldo de pollo|caldo|caldo de verduras|caldo de carne|consomé',8,1,0.5,0.3,'Casi sin kcal e hidrata','El de brick suele llevar sal'],
+['tahini|tahín|pasta de sésamo',595,17,12,54,'Calcio,hierro y grasa insaturada','Muy calórico'],
+['melón',34,0.8,7.5,0.2,'Agua,potasio y vitamina C','Sin contras relevantes'],
+['piña',50,0.5,11.7,0.1,'Vitamina C y fibra','Sin contras relevantes'],
+['cerezas|cereza|picotas|picota',63,1.1,13.9,0.2,'Antioxidantes','Sin contras relevantes'],
+['frambuesas|frambuesa',52,1.2,5.4,0.7,'Muchísima fibra y vitamina C','Sin contras relevantes'],
+['arándanos|arándano',57,0.7,12,0.3,'Antioxidantes','Sin contras relevantes'],
+['moras|mora',43,1.4,4.3,0.5,'Mucha fibra y vitamina C','Sin contras relevantes'],
+['higos|higo|brevas|breva',74,0.8,16.3,0.3,'Fibra y potasio','Algo más de azúcar que otras frutas'],
+['granada',83,1.7,14.7,1.2,'Fibra y antioxidantes','Sin contras relevantes'],
+['papaya',43,0.5,9,0.3,'Mucha vitamina C','Sin contras relevantes'],
+['pomelo',42,0.8,9,0.1,'Vitamina C','Interfiere con algunos medicamentos'],
+['limón|lima',29,1.1,6.5,0.3,'Vitamina C','Sin contras relevantes'],
+['albaricoque|albaricoques',48,1.4,9,0.4,'Vitamina A y potasio','Sin contras relevantes'],
+['nectarina|nectarinas|paraguayo|paraguayos',44,1.1,8.9,0.3,'Vitamina C y fibra','Sin contras relevantes'],
+['caqui|kaki|persimon',70,0.6,15,0.2,'Fibra y vitamina A','Algo más de azúcar'],
+['chirimoya',75,1.6,15,0.7,'Fibra y potasio','Algo más de azúcar'],
+['dátiles|dátil',282,2.5,67,0.4,'Fibra y potasio','Mucho azúcar: muy calóricos'],
+['pasas|uvas pasas|pasas de corinto',299,3.1,75,0.5,'Potasio y hierro','Mucho azúcar concentrado'],
+['ciruelas pasas|ciruela pasa',240,2.2,57,0.4,'Fibra y potasio (ayudan al tránsito)','Azúcar concentrado'],
+['orejones|orejones de albaricoque',241,3.4,55,0.5,'Potasio y fibra','Azúcar concentrado'],
+['coco|coco fresco',354,3.3,6.2,33.5,'Fibra','Mucha grasa saturada'],
+['coco rallado',660,6.9,7,64.5,'Fibra','Muy calórico y con grasa saturada'],
+['compota de manzana|compota|puré de manzana',68,0.2,16.5,0.1,'Fácil de tomar','Azúcar añadido en muchas'],
+['fruta en almíbar|melocotón en almíbar|piña en almíbar',75,0.5,18,0.1,'Algo de fruta','Almíbar: azúcar añadido'],
+['almendras|almendra|almendras tostadas|almendras crudas',590,21,8,51,'Vitamina E,magnesio,calcio y fibra','Muy calóricas'],
+['anacardos|anacardo',553,18,27,44,'Magnesio y hierro','Calóricos'],
+['pistachos|pistacho',562,20,17,45,'Potasio y fibra','Calóricos; los salados llevan sal'],
+['avellanas|avellana',628,15,7,61,'Vitamina E y grasa insaturada','Muy calóricas'],
+['pipas de girasol|pipas|semillas de girasol|pipas peladas',584,21,11,51,'Vitamina E y magnesio','Calóricas; las saladas llevan mucha sal'],
+['pipas de calabaza|semillas de calabaza',559,30,5,49,'Hierro,magnesio y proteína','Calóricas'],
+['semillas de chía|chía',486,17,7.7,31,'Muchísima fibra,omega-3 vegetal y calcio','Calóricas'],
+['semillas de lino|lino|linaza',534,18,1.6,42,'Omega-3 vegetal y fibra','Calóricas; mejor molidas'],
+['sésamo|semillas de sésamo',573,17.7,11.7,49.7,'Calcio y hierro','Calórico'],
+['crema de almendras|mantequilla de almendras',614,21,8.5,55.5,'Calcio,magnesio y vitamina E','Muy calórica'],
+['crema de cacao|crema de cacao y avellanas|nutella|nocilla|crema de chocolate',540,6,57,31,'Energía','Más de la mitad es azúcar; grasa saturada'],
+['barrita de chocolate|chocolatina|kit kat|kitkat|snickers|twix|mars|bounty',495,6,61,25,'Energía rápida','Mucho azúcar y grasa saturada'],
+['gominolas|chuches|golosinas|caramelos de goma|ositos de goma',330,5.5,76,0.5,'Energía rápida','Casi todo azúcar'],
+['caramelos|caramelo|piruleta|piruletas',390,0,97,0.2,'Energía rápida','Solo azúcar'],
+['palomitas|palomitas de maíz|palomitas de microondas|palomitas de cine',480,8,55,25,'Fibra del maíz','Las de microondas y cine llevan mucha grasa y sal'],
+['nachos|tortilla chips|totopos|doritos',500,7,59,25,'Energía','Fritos y con sal'],
+['barrita de cereales|barritas de cereales',420,6.5,68,13,'Práctica','Azúcar añadido'],
+['barrita de proteínas|barrita proteica|barritas de proteínas|barritas proteicas|barrita de proteina',360,32,33,12,'Mucha proteína y práctica','Edulcorantes,polioles y ultraprocesado'],
+['bizcocho|bizcocho casero|plum cake|plumcake',380,6,52,16,'Energía','Azúcar y grasa'],
+['tarta de queso|cheesecake',320,5.5,25.5,22.5,'Calcio','Azúcar y grasa saturada'],
+['tarta de chocolate|pastel de chocolate|tarta|pastel',380,4.5,52,17,'Energía','Azúcar y grasa saturada'],
+['brownie|brownies',430,5.5,55,21,'Energía','Azúcar y grasa'],
+['cookies|cookie|galletas con pepitas de chocolate|galleta con pepitas de chocolate',495,5.7,63,24,'Energía rápida','Azúcar y grasa saturada'],
+['palmera|palmera de hojaldre|palmera de chocolate|palmeras',545,5.5,52,35,'Energía','Muy calórica: hojaldre y azúcar'],
+['ensaimada|ensaimadas',459,6.7,51,25,'Energía','Azúcar y manteca'],
+['napolitana de chocolate|napolitana|napolitanas|caña de chocolate',420,7,47,22,'Energía','Azúcar y grasa saturada'],
+['turrón|turrón de almendra|turron duro|turrón de jijona|turrón blando',500,11,48,29,'Almendra: grasa buena y vitamina E','Azúcar y muy calórico'],
+['polvorón|polvorones|mantecados|mantecado',530,6,58,31,'Energía','Manteca y azúcar'],
+['mazapán',450,9,57,21,'Almendra','Mucho azúcar'],
+['roscón de reyes|roscón',360,7.5,52,13,'Energía','Azúcar; con nata,más grasa'],
+['crema catalana|natillas caseras|crema pastelera',160,4,22,6,'Calcio','Azúcar añadido'],
+['gofre|gofres|waffle|waffles',300,7,40,12,'Energía','Azúcar y grasa; más con toppings'],
+['tortitas americanas|pancakes|tortitas para desayuno|tortitas de desayuno',230,6,28,9.7,'Energía','Harina refinada; ojo con el sirope'],
+['crepe|crepes|creps|crep',225,6,26,10,'Energía','Lo que pongas dentro suma mucho'],
+['té|infusión|té verde|té negro|manzanilla|poleo|tila|rooibos',1,0,0.2,0,'Sin kcal (sin azúcar); el verde aporta antioxidantes','Sin contras relevantes'],
+['capuchino|cappuccino|café capuchino',45,2.3,3.6,2.3,'Calcio de la leche','Si lleva azúcar o nata,suma'],
+['bebida isotónica|isotónica|aquarius|powerade|gatorade',25,0,6.2,0,'Sales y azúcar para deporte largo','Si no entrenas,es azúcar líquido'],
+['bebida energética|red bull|monster|energética',45,0,11,0,'Cafeína','Azúcar y mucha cafeína'],
+['zumo de manzana|zumo de piña|zumo de uva|zumo multifrutas|néctar|néctar de melocotón|zumo de melocotón',50,0.3,12,0.1,'Algo de vitaminas','Azúcar libre: mejor la fruta entera'],
+['batido de chocolate|batido de cacao|cacaolat|batido de vainilla',75,3.3,11,1.8,'Calcio y proteína de la leche','Azúcar añadido'],
+['batido de fresa|batido de plátano',70,3,11,1.5,'Calcio','Azúcar añadido'],
+['horchata|horchata de chufa',75,0.5,12.5,2.5,'Refrescante y sin lactosa','Azúcar añadido'],
+['cerveza sin alcohol|cerveza 0,0|cerveza 0.0|cerveza 00|cerveza tostada 0,0',22,0.3,5,0,'Pocas kcal y sin alcohol','Algo de hidratos'],
+['cerveza con limón|radler|clara con limón',37,0.3,7,0,'Menos alcohol que la cerveza','Azúcar del refresco'],
+['cava|champán|espumoso|champagne',75,0.2,1.5,0,'Pocas kcal para ser alcohol','Alcohol'],
+['sidra',49,0,5,0,'Menos alcohol que el vino','Alcohol y azúcar'],
+['vermut|vermouth|vermú',145,0,14,0,'Ninguno destacable','Alcohol y azúcar'],
+['ron|ginebra|gin|whisky|vodka|tequila|brandy|coñac|orujo|destilado|aguardiente',231,0,0,0,'Ninguno destacable','Alcohol: muchas kcal y sin nutrientes'],
+['licor|pacharán|licor de hierbas|licor de café|crema de orujo',290,0,30,0,'Ninguno destacable','Alcohol y azúcar'],
+['cubata|gin tonic|gin-tonic|gintonic|ron con cola|whisky con cola|cubalibre|cuba libre',80,0,8,0,'Ninguno destacable','Alcohol y azúcar del refresco'],
+['tinto de verano',45,0,5,0,'Menos alcohol que el vino solo','Alcohol y azúcar'],
+['kalimotxo|calimocho',55,0,7,0,'Ninguno destacable','Alcohol y azúcar'],
+['sangría',85,0.1,10,0,'Algo de fruta','Alcohol y azúcar'],
+['smoothie|batido de frutas|batido de fruta|licuado',55,0.6,12.5,0.2,'Vitaminas de la fruta','Sacia menos que la fruta entera'],
+['kombucha',18,0,4,0,'Fermentada','Algo de azúcar'],
+['agua de coco|bebida de coco',19,0.7,3.7,0.2,'Potasio e hidratación','Sin contras relevantes'],
+['potaje de garbanzos|potaje|potaje de vigilia',120,6,14,4.5,'Legumbre: fibra y proteína vegetal','Algo de sal'],
+['ensalada césar',170,9,6,12,'Proteína y verdura','La salsa suma mucha grasa'],
+['ensalada de pasta',160,5,20,6.5,'Energía y algo de verdura','Mayonesa o aliño suman'],
+['crema de verduras|puré de verduras|crema de calabacín|crema de calabaza|crema de puerros',50,1.3,6,2.3,'Verdura con pocas kcal','Si lleva nata o quesitos,más grasa'],
+['sopa de pescado|sopa de marisco',50,4,4,2,'Proteína y pocas kcal','Algo de sal'],
+['fideuá',170,8,20,6.5,'Proteína del marisco','Aceite y alioli'],
+['arroz con pollo|arroz negro|arroz al horno|arroz meloso|arroz caldoso',160,8,21,5,'Energía y proteína','Aceite y sal'],
+['espaguetis a la boloñesa|espaguetis boloñesa|pasta boloñesa|macarrones boloñesa|macarrones a la boloñesa',150,7,18,5.5,'Energía y proteína de la carne','Grasa de la carne'],
+['pollo al curry|curry de pollo|pollo tikka masala',145,12.5,5,8.5,'Proteína y especias','Nata o leche de coco: grasa'],
+['pollo con verduras|wok de pollo|pollo salteado|salteado de pollo',110,12,5,4.5,'Proteína y verdura','Salsa de soja: sal'],
+['arroz tres delicias|arroz frito|arroz chino',165,5,24,5.5,'Energía','Aceite y sal'],
+['rollito de primavera|rollitos de primavera|rollito',230,5.5,25,12,'Algo de verdura','Frito'],
+['sushi|maki|nigiri|uramaki|california roll|sushi variado',150,6,26,2.5,'Pescado y arroz: equilibrado','Sal (salsa de soja) y arroz con azúcar'],
+['poke|poke bowl',140,8,15,5.5,'Proteína,verdura y grasa buena','Salsas con azúcar'],
+['ramen|sopa ramen',85,4.5,10,3,'Caliente y saciante','Mucha sal en el caldo'],
+['gyozas|gyoza|empanadillas japonesas|gyozas de pollo',165,5.7,23,5.6,'Algo de proteína','Harina refinada; fritas,más aceite'],
+['burrito|burritos',210,9,25,8,'Proteína y legumbre','Harina refinada y queso'],
+['tacos|taco|tacos de carne',220,10,18,12,'Proteína','Grasa y sal'],
+['fajitas|fajitas de pollo|fajita',180,11,18,7,'Proteína y verdura','Harina refinada y salsas'],
+['hot dog|perrito caliente|perritos calientes|perrito',260,9.5,23,14.5,'Energía','Salchicha ultraprocesada y pan blanco'],
+['bocadillo de lomo|bocadillo de lomo con queso',230,15,25,8,'Proteína','Pan blanco y sal'],
+['bocadillo de calamares|bocata de calamares',270,10,32,11,'Proteína','Fritura y pan blanco'],
+['bocadillo de atún|sándwich de atún',230,12,26,8,'Proteína y omega-3','Pan blanco; mayonesa si la lleva'],
+['sándwich vegetal|sándwich de pollo|sándwich de pavo',200,9,22,8.5,'Algo de verdura y proteína','Mayonesa y pan de molde'],
+['aros de cebolla',330,4.5,38,18,'Ninguno destacable','Fritos y rebozados'],
+['pincho moruno|pinchos morunos|brocheta de cerdo|brochetas de cerdo',200,22,2,12,'Proteína','Grasa y sal del adobo'],
+['flamenquín|flamenquines',290,15,17,18,'Proteína','Empanado y frito'],
+['cachopo',270,17,14,16,'Proteína','Empanado,frito y con queso'],
+['pollo al ajillo',190,20,2,11.5,'Proteína','Aceite'],
+['callos|callos a la madrileña',150,13,3,9.5,'Proteína y colágeno','Grasa y sal'],
+['gelatina 0%|gelatina sin azúcar|gelatina light',6,1,0.5,0,'Casi sin kcal','Edulcorantes']
 ];
 const FOODS=RAW.map(r=>{const n=r[0].split('|');return{name:n[0],nm:n,al:n.map(norm),kcal:r[1],p:r[2],c:r[3],g:r[4],pro:r[5],con:r[6]}});
 /* Micros por 100 g: fibra, azúcares, g. saturada, sal (g) · calcio, hierro, potasio, magnesio, vit. C (mg) · vit. D, B12 (µg). Orientativos. */
@@ -840,7 +1134,239 @@ const MIC={
 'sándwich mixto':[2,4,6,1.6,180,1.3,170,20,0,0.3,0.6],'pan con tomate':[2.5,3,1,1,25,1.3,200,22,5,0,0],'patatas bravas':[2.5,1.5,1.5,0.8,12,0.8,480,25,8,0,0],'empanada gallega':[1.5,2,4,0.9,30,1.3,150,18,2,0.2,0.4],
 'kebab':[1.5,2,4,1.4,50,1.5,250,20,3,0.2,1],'pulpo a la gallega':[0.5,0,1.2,1,50,5,350,35,3,0,20],'gambas al ajillo':[0.3,0,2,1.1,70,2,200,40,2,0,1.2],'boquerones fritos':[0.3,0.2,2,0.6,120,1.5,300,30,0,4,6],
 'sopa de fideos':[0.3,0.3,0.3,0.8,8,0.3,60,6,0,0,0.1],'churros':[2,0.5,3,0.6,15,1,90,15,0,0,0],'flan':[0,17,1.6,0.15,110,0.3,170,13,0,0.4,0.4],'arroz con leche':[0.2,12,1.8,0.1,100,0.1,140,12,0,0.1,0.3],
-'café con leche':[0,2.6,0.7,0.05,65,0,120,8,0,0,0.2],'leche con cacao':[0.8,11,1.2,0.15,115,0.8,180,18,0,0.6,0.3],'migas':[2,1,4,1.3,20,1.3,120,15,0,0.1,0.2],'tostada con mantequilla y mermelada':[2,20,7,0.8,30,1.2,120,18,2,0.5,0]
+'café con leche':[0,2.6,0.7,0.05,65,0,120,8,0,0,0.2],'leche con cacao':[0.8,11,1.2,0.15,115,0.8,180,18,0,0.6,0.3],'migas':[2,1,4,1.3,20,1.3,120,15,0,0.1,0.2],'tostada con mantequilla y mermelada':[2,20,7,0.8,30,1.2,120,18,2,0.5,0],
+'carne picada de pollo':[0,0.5,1.8,1.2,10,0.8,250,22,0,0.1,0.4],
+'carne picada de pavo':[0,0.3,1.4,1,10,1,260,25,0,0.1,0.8],
+'carne picada de ternera':[0,0,6,0.2,15,2.2,300,19,0,0.1,2.3],
+'carne picada mixta':[0,0.5,6,1.2,12,1.6,280,18,0,0.3,1.5],
+'carne picada de cerdo':[0,0,7,0.15,14,0.9,290,20,0,0.5,0.7],
+'hamburguesa de pollo':[0.5,1.4,2.4,1.9,12,0.8,230,20,0,0.1,0.3],
+'hamburguesa de pavo':[0.5,1,2,1.8,12,1,240,20,0,0.1,0.6],
+'hamburguesa de pollo y pavo':[0,0.5,2,1.5,10,0.9,240,20,0,0.1,0.4],
+'hamburguesa de ternera':[0,0.5,6.5,1.5,15,2,280,18,0,0.1,2],
+'hamburguesa mixta':[0,0.5,6.5,1.6,12,1.5,260,17,0,0.3,1.2],
+'hamburguesa de cerdo':[0,0.5,6,1.6,12,1,270,18,0,0.4,0.7],
+'hamburguesa vegetal':[4,1,2,1.4,40,2.5,300,40,0,0,0],
+'hamburguesa de pollo empanada':[1,1.5,2.5,1.5,15,0.8,220,20,0,0.1,0.3],
+'nuggets de pollo':[1,2.1,2.7,1.1,15,0.7,200,20,0,0.1,0.2],
+'san jacobo':[1,1.5,2,1.5,80,0.8,150,15,0,0.1,0.3],
+'pollo frito':[0.5,0.3,4,1.2,15,1,250,22,0,0.2,0.3],
+'salchichas de pollo':[0,0.9,3.5,1.8,15,1,150,14,0,0.1,0.3],
+'longaniza de pollo':[0,0.5,1.8,1.8,10,0.8,220,20,0,0.1,0.3],
+'longaniza':[0,0.5,8.5,1.8,10,1,240,16,0,0.5,0.8],
+'albóndigas de pollo':[0.5,1,2.5,1.2,20,0.9,220,20,0,0.1,0.3],
+'albóndigas de ternera':[0.5,1,6,1.2,20,1.8,250,18,0,0.1,1.5],
+'pollo asado':[0,0,3.5,0.3,15,1.3,240,23,0,0.1,0.3],
+'alitas de pollo':[0,0,3.8,0.2,11,0.8,170,17,0,0.1,0.3],
+'alitas de pollo fritas':[0.2,4,5,1.5,15,1.2,200,20,0,0.1,0.3],
+'jamoncitos de pollo':[0,0,3.3,0.2,10,0.9,230,21,0,0.1,0.4],
+'conejo':[0,0,1.5,0.1,13,1.6,330,21,0,0,7],
+'cordero':[0,0,9,0.15,12,1.6,280,21,0,0.1,2.3],
+'chuleta de cerdo':[0,0,6.5,0.15,15,0.8,330,21,0,0.6,0.6],
+'costillas de cerdo':[0,0,8.8,0.2,15,0.9,240,15,0,0.5,0.6],
+'solomillo de cerdo':[0,0,1.2,0.13,5,1,400,27,0,0.6,0.5],
+'secreto ibérico':[0,0,10.5,0.15,10,0.8,250,17,0,0.5,0.5],
+'bacon':[0,0.5,11,2.5,8,0.6,250,14,0,0.5,0.6],
+'morcilla':[1,0.5,9,1.8,30,15,200,15,0,0.2,1],
+'salchichón':[0,1,13,4.5,20,1.5,350,20,0,0.5,1],
+'fuet':[0,1,14,4.5,20,1.5,350,20,0,0.5,1],
+'lomo embuchado':[0,0.5,3.5,4,15,1.5,450,30,0,0.6,1],
+'mortadela':[0.2,1,6.5,2,20,1,180,15,0,0.3,1.2],
+'chopped':[0.2,1.5,7,2.2,15,1,200,15,0,0.3,0.8],
+'pechuga de pollo en lonchas':[0,1,0.5,1.8,8,0.5,280,22,0,0,0.3],
+'hígado de ternera':[0,0,1.2,0.2,5,4.9,313,18,1.3,1.2,59],
+'atún fresco':[0,0,1.3,0.1,8,1,250,50,0,5.7,9.4],
+'caballa':[0,0,3.3,0.2,12,1.6,314,76,0.4,16,8.7],
+'boquerones':[0,0,1.3,0.27,147,3.3,383,41,0,1.7,0.6],
+'anchoas en aceite':[0,0,2.2,9,232,4.6,544,69,0,1.7,0.9],
+'dorada':[0,0,1,0.2,20,0.4,360,30,0,8,1.5],
+'lubina':[0,0,0.8,0.2,10,0.3,256,41,0,6,3],
+'emperador':[0,0,1.6,0.2,4,0.4,288,27,1,13.9,2],
+'rape':[0,0,0.3,0.05,8,0.3,400,21,1,0,0.9],
+'lenguado':[0,0,0.3,0.2,20,0.4,300,25,0,1.5,1.3],
+'trucha':[0,0,1.7,0.1,67,0.3,450,31,3,12,4.4],
+'salmón ahumado':[0,0,1.5,3,11,0.9,175,18,0,17,3.3],
+'bacalao fresco':[0,0,0.1,0.15,16,0.4,413,32,1,0.9,0.9],
+'calamar':[0,0,0.4,0.1,32,0.7,246,33,4.7,0,1.3],
+'pulpo':[0,0,0.2,0.6,53,5.3,350,30,5,0,20],
+'mejillones':[0,0,0.4,0.7,26,4,320,34,8,0,12],
+'mejillones en escabeche':[0,0.5,1.5,1.5,40,4.5,200,30,0,0,10],
+'almejas':[0,0,0.1,1.5,46,1.6,null,null,0,0,11],
+'langostinos':[0,0,0.2,0.6,60,0.5,170,30,0,0,1.1],
+'surimi':[0.3,5,0.2,1.8,10,0.3,90,30,0,0,1.6],
+'sardinas en lata':[0,0,1.5,0.8,382,2.9,397,39,0,4.8,8.9],
+'varitas de pescado':[1,1.5,1.5,1,20,0.6,250,25,0,0.5,1],
+'merluza a la romana':[0.5,0.5,1.5,0.6,30,0.6,250,25,0,0.5,1],
+'huevo cocido':[0,1.1,3.3,0.3,50,1.2,126,10,0,2.2,1.1],
+'huevos revueltos':[0,1.5,3.3,0.4,65,1.3,130,11,0,1.9,0.9],
+'queso fresco batido':[0,3.5,0.1,0.1,120,0.1,150,10,0,0,0.4],
+'queso cottage':[0,1.7,2.6,0.83,83,0.1,104,8,0,0.1,0.4],
+'requesón':[0,2.2,6,0.5,200,0.4,100,10,0,0.1,0.3],
+'queso de burgos 0%':[0,4.4,0.1,0.6,100,0.1,120,10,0,0,0.4],
+'queso crema':[0,3.5,13,0.8,98,0.1,130,9,0,0.6,0.2],
+'queso crema light':[0,4,6,0.9,120,0.1,150,10,0,0.2,0.3],
+'queso rallado':[0,1,16,1.6,700,0.4,90,30,0,0.4,1.4],
+'parmesano':[0,0.8,19,1.6,1184,0.8,92,44,0,0.5,1.2],
+'queso de cabra':[0,1,16.5,1.2,140,1.6,26,16,0,0.4,0.2],
+'queso feta':[0,4,15,2.8,493,0.7,62,19,0,0.4,1.7],
+'brie':[0,0.5,17.4,1.6,184,0.5,152,20,0,0.6,1.7],
+'queso gouda':[0,1,18,1.8,700,0.2,120,29,0,0.6,1.5],
+'emmental':[0,0,19,0.5,900,0.2,80,35,0,1,3.1],
+'queso havarti light':[0,0.5,10,1.6,800,0.2,100,30,0,0.3,1.4],
+'kéfir':[0,4.5,2.1,0.1,120,0.1,160,12,1,0.1,0.3],
+'yogur desnatado':[0,5,0.1,0.13,150,0.1,200,14,1,0,0.4],
+'yogur de sabores':[0,14,1.6,0.12,120,0.1,170,12,1,0,0.3],
+'yogur líquido':[0,11,1,0.1,90,0.1,130,10,0,0,0.2],
+'leche condensada':[0,54,5.5,0.3,284,0.2,371,26,2.6,0.2,0.4],
+'nata para montar':[0,3,23,0.1,65,0,95,7,0.6,0.6,0.2],
+'leche de almendras':[0.4,2.5,0.1,0.13,120,0.2,60,7,0,0.75,0.38],
+'bebida de arroz':[0.3,4,0.1,0.1,120,0.1,27,10,0,0.75,0.38],
+'pan de hamburguesa':[2.5,5,0.8,1.1,60,1.5,120,20,0,0,0],
+'pan de perrito':[2.3,5,0.8,1.2,60,1.5,120,20,0,0,0],
+'pan de pita':[2.2,1.3,0.2,1.3,86,2.6,120,26,0,0,0],
+'pan brioche':[2,10,5,1,50,1.5,120,20,0,0.5,0.1],
+'bagel':[2.3,6,0.2,1.1,20,1.5,100,25,0,0,0],
+'tortillas de trigo':[2.5,2,1.8,1.3,90,2.5,130,20,0,0,0],
+'tortillas integrales':[8.5,2.1,1.9,1.5,60,2.5,250,60,0,0,0],
+'tortillas de maíz':[6.3,0.9,0.4,0.1,81,1.2,186,72,0,0,0],
+'pan tostado':[4.4,4,0.9,1.7,40,2,150,30,0,0,0],
+'picos':[3.5,2,1,1.8,30,1.5,130,25,0,0,0],
+'pasta integral (cruda)':[9,3,0.4,0,40,3.6,360,140,0,0,0],
+'pasta integral cocida':[3.9,0.8,0.2,0,15,1.3,62,54,0,0,0],
+'arroz integral cocido':[1.8,0.2,0.3,0,3,0.6,86,39,0,0,0],
+'quinoa cocida':[2.8,0.9,0.2,0,17,1.5,172,64,0,0,0],
+'cuscús cocido':[1.4,0.1,0,0,8,0.4,58,8,0,0,0],
+'ñoquis':[1.5,0.5,0.1,1,10,0.5,150,15,0,0,0],
+'fideos instantáneos':[2,2,8,4,20,4,120,25,0,0,0],
+'fideos de arroz':[1.6,0,0.1,0,18,0.7,30,12,0,0,0],
+'corn flakes':[3,8,0.1,1.1,5,8,100,15,0,4.2,0.8],
+'muesli':[7,20,1,0.1,50,3,400,90,1,0,0],
+'granola':[6,25,3.5,0.3,50,3,450,100,1,0,0],
+'galletas digestive':[3.5,17,9,1,50,2,170,25,0,0,0],
+'galletas rellenas de chocolate':[3,40,6,0.9,20,4,200,40,0,0,0],
+'pan rallado':[4.5,6,1.2,1.8,180,4.8,200,43,0,0,0],
+'maicena':[0.9,0,0,0,2,0.5,3,3,0,0,0],
+'pizza de carne':[2,3.5,5.5,1.6,180,1.5,200,20,1,0.2,0.6],
+'edamame':[5.2,2.2,0.6,0,63,2.3,436,64,6.1,0,0],
+'soja texturizada':[16,7,1.2,0,240,9,2000,250,0,0,0],
+'seitán':[0.6,0,0.3,1.2,40,2.5,60,20,0,0,0],
+'tempeh':[0,0,2.5,0,111,2.7,412,81,0,0,0.1],
+'falafel':[4.5,2,2.4,0.8,54,3.4,585,82,1.6,0,0],
+'habas':[5,1,0.1,0,22,1.5,250,33,3.7,0,0],
+'coliflor':[2,1.9,0.1,0.08,22,0.4,299,15,48,0,0],
+'espárragos':[2.1,1.9,0,0,24,2.1,202,14,5.6,0,0],
+'espárragos blancos':[1.5,1.5,0.1,0.9,15,0.7,170,10,10,0,0],
+'alcachofa':[5.4,1,0,0.24,44,1.3,370,60,11.7,0,0],
+'col':[2.5,3.2,0,0.05,40,0.5,170,12,36.6,0,0],
+'lombarda':[2.1,3.8,0,0.07,45,0.8,243,16,57,0,0],
+'coles de bruselas':[3.8,2.2,0.1,0.06,42,1.4,389,23,85,0,0],
+'calabaza':[0.5,2.8,0.1,0,21,0.8,340,12,9,0,0],
+'remolacha':[2.8,6.8,0,0.2,16,0.8,325,23,4.9,0,0],
+'rúcula':[1.6,2,0.1,0.07,160,1.5,369,47,15,0,0],
+'canónigos':[1.8,0.5,0.1,0,38,2.2,459,13,38,0,0],
+'maíz dulce':[2,4.5,0.2,0.4,3,0.5,240,30,4,0,0],
+'apio':[1.6,1.3,0,0.2,40,0.2,260,11,3.1,0,0],
+'rábanos':[1.6,1.9,0,0.1,25,0.3,233,10,14.8,0,0],
+'endivias':[3.1,0.3,0,0.05,52,0.8,314,15,6.5,0,0],
+'setas':[2.3,1.1,0.1,0,3,1.3,420,18,0,0.7,0],
+'menestra de verduras':[3,2,0.1,0.1,30,0.8,200,18,10,0,0],
+'puré de patatas':[1.5,1.5,2.6,0.5,25,0.3,300,20,7,0.1,0.1],
+'patata asada':[1.5,1,0,0,5,0.4,391,25,12.6,0,0],
+'patata cocida':[1.8,0.9,0,0,8,0.3,328,20,7.4,0,0],
+'pepinillos':[1,1,0,2.4,40,0.4,100,6,1,0,0],
+'tomate triturado':[1.9,4.4,0,0.4,34,1.3,293,20,9,0,0],
+'pimientos de padrón':[2,2,0.8,0.5,10,0.5,200,10,80,0,0],
+'escalivada':[2.5,3.5,0.5,0.3,15,0.5,250,15,30,0,0],
+'guacamole':[5,1,2,1,15,0.5,450,28,8,0,0],
+'pesto':[1.5,2,7,2.5,300,1.5,200,30,2,0,0.2],
+'salsa barbacoa':[0.9,33,0.1,2.6,33,0.6,230,13,0.7,0,0],
+'salsa de soja':[0.8,0.4,0.1,14,33,1.5,212,40,0,0,0],
+'mostaza':[4,0.9,0.2,2.8,63,1.6,138,48,0.3,0,0],
+'vinagre':[0,0,0,0,6,0.03,2,1,0,0,0],
+'vinagre balsámico':[0,15,0,0.06,27,0.7,112,12,0,0,0],
+'bechamel':[0.3,4,4.5,0.6,120,0.2,150,12,0.5,0.5,0.3],
+'caldo de pollo':[0,0.2,0.1,0.8,3,0.1,20,2,0,0,0],
+'tahini':[9.3,0.5,7.5,0.1,426,8.9,414,95,0,0,0],
+'melón':[0.9,7.9,0.1,0.04,9,0.2,267,12,36.7,0,0],
+'piña':[1.4,9.9,0,0,13,0.3,109,12,47.8,0,0],
+'cerezas':[2.1,12.8,0,0,13,0.4,222,11,7,0,0],
+'frambuesas':[6.5,4.4,0,0,25,0.7,151,22,26.2,0,0],
+'arándanos':[2.4,10,0,0,6,0.3,77,6,9.7,0,0],
+'moras':[5.3,4.9,0,0,29,0.6,162,20,21,0,0],
+'higos':[2.9,16.3,0.1,0,35,0.4,232,17,2,0,0],
+'granada':[4,13.7,0.1,0,10,0.3,236,12,10.2,0,0],
+'papaya':[1.7,7.8,0.1,0.02,20,0.25,182,21,60.9,0,0],
+'pomelo':[1.6,6.9,0,0,22,0.1,135,9,31.2,0,0],
+'limón':[2.8,2.5,0,0,26,0.6,138,8,53,0,0],
+'albaricoque':[2,9.2,0,0,13,0.4,259,10,10,0,0],
+'nectarina':[1.7,7.9,0,0,6,0.3,201,9,5.4,0,0],
+'caqui':[3.6,12.5,0,0,8,0.2,161,9,7.5,0,0],
+'chirimoya':[3,12.9,0.2,0.02,10,0.3,287,17,12.6,0,0],
+'dátiles':[8,63,0,0,39,1,656,43,0.4,0,0],
+'pasas':[3.7,59,0.1,0.03,50,1.9,749,32,2.3,0,0],
+'ciruelas pasas':[7.1,38,0,0,43,0.9,732,41,0.6,0,0],
+'orejones':[7.3,53,0,0,55,2.7,1162,32,1,0,0],
+'coco':[9,6.2,29.7,0.05,14,2.4,356,32,3.3,0,0],
+'coco rallado':[16.3,7.4,57,0.1,26,3.3,543,90,1.5,0,0],
+'compota de manzana':[1.2,14,0,0,3,0.1,75,3,1,0,0],
+'fruta en almíbar':[1,17,0,0,3,0.3,90,5,3,0,0],
+'almendras':[12.5,4.4,3.8,0,269,3.7,733,270,0,0,0],
+'anacardos':[3.3,5.9,7.8,0,37,6.7,660,292,0.5,0,0],
+'pistachos':[10.6,7.7,5.9,0,105,3.9,1025,121,5.6,0,0],
+'avellanas':[9.7,4.3,4.5,0,114,4.7,680,163,6.3,0,0],
+'pipas de girasol':[8.6,2.6,4.5,0,78,5.3,645,325,1.4,0,0],
+'pipas de calabaza':[6,1.4,8.7,0,46,8.8,809,592,1.9,0,0],
+'semillas de chía':[34.4,0,3.3,0,631,7.7,407,335,1.6,0,0],
+'semillas de lino':[27.3,1.6,3.7,0.1,255,5.7,813,392,0.6,0,0],
+'sésamo':[11.8,0.3,7,0,975,14.6,468,351,0,0,0],
+'crema de almendras':[10.3,4.4,4.2,0,347,3.5,748,279,0,0,0],
+'crema de cacao':[3.4,56,10.6,0.1,108,4.4,400,60,0,0,0],
+'barrita de chocolate':[2,50,11,0.4,100,1,300,40,0,0,0.2],
+'gominolas':[0,55,0.1,0.1,5,0.1,5,2,0,0,0],
+'caramelos':[0,63,0.1,0.1,3,0.3,5,3,0,0,0],
+'palomitas':[8,1,9,2,10,2,220,100,0,0,0],
+'nachos':[5,1.5,3,1.5,150,1.5,200,80,0,0,0],
+'barrita de cereales':[4,28,4,0.4,40,2,250,50,0,0,0],
+'barrita de proteínas':[5,10,6,0.5,150,2,200,50,0,0,0],
+'bizcocho':[1,30,3.5,0.6,50,1.2,100,12,0,0.5,0.2],
+'tarta de queso':[0.4,22,12,0.6,51,0.6,90,11,0.4,0.5,0.3],
+'tarta de chocolate':[2,35,6,0.7,40,2,200,30,0,0.2,0.2],
+'brownie':[2.2,35,7,0.6,30,2,150,40,0,0,0.1],
+'cookies':[2.4,35,9,0.8,25,2.5,180,30,0,0,0.1],
+'palmera':[1.5,22,18,0.8,15,1.5,90,15,0,0,0],
+'ensaimada':[1.5,15,12,0.6,30,1.3,100,15,0,0.2,0.1],
+'napolitana de chocolate':[2,15,12,0.8,40,1.5,150,20,0,0.2,0.2],
+'turrón':[4,40,2.5,0.1,120,2.2,450,150,0,0,0],
+'polvorón':[2,25,12,0.2,30,1,100,20,0,0,0],
+'mazapán':[4,50,2,0.1,130,1.5,300,120,0,0,0],
+'roscón de reyes':[1.5,20,5,0.6,40,1.2,120,15,0,0.2,0.1],
+'crema catalana':[0,18,3.2,0.1,110,0.4,150,12,0,0.5,0.4],
+'gofre':[1.5,10,4,1,100,2,120,15,0,0.2,0.2],
+'tortitas americanas':[1.2,6,2.4,1.2,200,1.8,130,15,0,0.4,0.3],
+'crepe':[0.8,5,3,0.6,100,1,130,12,0,0.5,0.3],
+'té':[0,0,0,0,0,0,20,1,0,0,0],
+'capuchino':[0,3.6,1.4,0.1,100,0.1,160,10,0,0.1,0.3],
+'bebida isotónica':[0,6,0,0.3,0,0,12,0,0,0,0],
+'bebida energética':[0,11,0,0.2,0,0,5,0,0,0,0.8],
+'zumo de manzana':[0.2,10.5,0,0,8,0.2,110,6,2,0,0],
+'batido de chocolate':[0.6,10,1.2,0.15,110,0.3,170,15,0,0,0.3],
+'batido de fresa':[0,10,1,0.1,110,0.1,150,12,0,0,0.3],
+'horchata':[0.3,11,0.5,0.05,10,0.3,70,10,0,0,0],
+'cerveza sin alcohol':[0,2.5,0,0,4,0,30,8,0,0,0],
+'cerveza con limón':[0,6,0,0,4,0,20,5,0,0,0],
+'cava':[0,1.4,0,0,8,0.3,70,10,0,0,0],
+'sidra':[0,4.5,0,0,5,0.2,70,4,0,0,0],
+'vermut':[0,13,0,0,5,0.3,40,5,0,0,0],
+'ron':[0,0,0,0,0,0,1,0,0,0,0],
+'licor':[0,30,0,0,1,0,2,0,0,0,0],
+'cubata':[0,8,0,0,2,0,2,0,0,0,0],
+'tinto de verano':[0,4.5,0,0,5,0.2,60,6,0,0,0],
+'kalimotxo':[0,6.5,0,0,5,0.3,60,6,0,0,0],
+'sangría':[0,9,0,0,6,0.3,80,6,3,0,0],
+'smoothie':[1,11,0,0,10,0.2,200,10,15,0,0],
+'kombucha':[0,3,0,0,0,0,10,0,0,0,0],
+'agua de coco':[1.1,2.6,0.2,0.26,24,0.3,250,25,2.4,0,0],
+'gelatina 0%':[0,0,0,0.1,0,0,0,0,0,0,0]
 };
 const MK=[['fib','Fibra','g','min'],['az','Azúcares','g','max'],['sat','Grasa saturada','g','max'],['sal','Sal','g','max'],['ca','Calcio','mg'],['fe','Hierro','mg'],['k','Potasio','mg'],['mg','Magnesio','mg'],['vc','Vitamina C','mg'],['vd','Vitamina D','µg'],['b12','Vitamina B12','µg']];
 const MKEYS=MK.map(m=>m[0]);
@@ -895,20 +1421,137 @@ const UDS0={
 'atún en lata|atun en lata':[56,'lata','latas',1],'atún|atun|atún en aceite|atun en aceite|atún al natural|atun al natural':[56,'lata','latas',0],
 'pechuga de pollo|pollo|pechuga|pollo a la plancha|pechuga de pavo|pavo|ternera|filete de ternera|filete|lomo de cerdo|lomo|merluza|bacalao|pescado blanco':[150,'filete','filetes',0],
 'muslo de pollo|contramuslo|muslos de pollo':[150,'muslo','muslos',0],'salmón|salmon':[150,'rodaja','rodajas',0],
-'pizza':[110,'porción','porciones',0],'tortilla de patatas|tortilla española|tortilla':[120,'pincho','pinchos',0],'empanada gallega|empanada':[150,'trozo','trozos',0]};
+'pizza':[110,'porción','porciones',0],'tortilla de patatas|tortilla española|tortilla':[120,'pincho','pinchos',0],'empanada gallega|empanada':[150,'trozo','trozos',0],
+'hamburguesa de pollo|burger de pollo|hamburguesa de pavo|burger de pavo|hamburguesa de pollo y pavo|hamburguesa de ternera|hamburguesa de vacuno|burger de vacuno|hamburguesa mixta|hamburguesa de cerdo|hamburguesa vegetal|burger vegetal|hamburguesa vegana':[120,'hamburguesa','hamburguesas',1],
+'hamburguesa de pollo empanada|burger crunchy|hamburguesa de pollo crujiente':[100,'hamburguesa','hamburguesas',1],
+'nuggets de pollo|nuggets|nugget|fingers de pollo':[18,'nugget','nuggets',1],
+'san jacobo|san jacobos|cordon bleu':[90,'san jacobo','san jacobos',1],
+'salchichas de pollo|salchicha de pollo|salchichas de pavo|salchicha de pavo':[40,'salchicha','salchichas',1],
+'longaniza de pollo|longaniza':[50,'longaniza','longanizas',1],
+'albóndigas de pollo|albondigas de pollo|albóndigas de ternera|albondigas de ternera':[30,'albóndiga','albóndigas',1],
+'pollo asado|pollo al horno':[250,'cuarto','cuartos',0],
+'alitas de pollo|alas de pollo|alita de pollo|alitas|alitas de pollo fritas|alitas fritas|alitas barbacoa':[30,'alita','alitas',1],
+'jamoncitos de pollo|muslitos de pollo|jamoncito de pollo':[80,'jamoncito','jamoncitos',1],
+'chuleta de cerdo|chuletas de cerdo':[150,'chuleta','chuletas',0],
+'chuletas de cordero|chuletillas de cordero':[40,'chuletilla','chuletillas',1],
+'bacon|beicon|bacon en lonchas':[12,'loncha','lonchas',0],
+'mortadela|chopped|pechuga de pollo en lonchas|fiambre de pollo':[15,'loncha','lonchas',0],
+'salchichón|salchichon|salami|fuet|espetec':[5,'rodaja','rodajas',0],
+'lomo embuchado':[8,'loncha','lonchas',0],
+'morcilla':[100,'morcilla','morcillas',0],
+'huevo cocido|huevo duro|huevos cocidos|huevos duros':[55,'huevo','huevos',1],
+'yogur desnatado|yogur natural desnatado|yogur 0%|yogur natural 0%|yogur de sabores|yogur de fresa|yogur azucarado|yogur de frutas|yogur de vainilla|yogur de limón':[125,'yogur','yogures',1],
+'yogur líquido|yogur liquido|yogur bebible|actimel':[100,'botellita','botellitas',0],
+'kéfir|kefir':[200,'vaso','vasos',0],
+'queso de burgos 0%|queso fresco 0%|queso de burgos desnatado':[62.5,'tarrina','tarrinas',0],
+'queso crema|queso de untar|queso crema light':[15,'cucharada','cucharadas',0],
+'queso havarti light|queso light en lonchas|lonchas de queso light|queso gouda|queso edam|queso havarti':[20,'loncha','lonchas',0],
+'parmesano|queso rallado':[5,'cucharada','cucharadas',0],
+'pan de hamburguesa|pan de burger|pan hamburguesa|panecillo de hamburguesa':[60,'pan','panes',1],
+'pan de perrito|pan de hot dog|pan de perritos':[55,'pan','panes',1],
+'pan de pita|pita':[60,'pita','pitas',1],
+'bagel':[90,'bagel','bagels',1],
+'tortillas de trigo|tortilla de trigo|wrap|wraps|tortilla mexicana|tortillas integrales|tortilla integral|wrap integral':[40,'tortilla','tortillas',1],
+'tortillas de maíz|tortilla de maiz|tortilla de maíz|tacos de maíz':[25,'tortilla','tortillas',1],
+'pan tostado|biscotes|biscote|tostadas de pan':[8,'biscote','biscotes',1],
+'picos|picos de pan|regañás|regañas':[5,'pico','picos',0],
+'corn flakes|muesli|granola':[30,'ración','raciones',0],
+'galletas digestive|digestive':[15,'galleta','galletas',1],
+'galletas rellenas de chocolate|galletas tipo oreo|oreo':[11,'galleta','galletas',1],
+'cookies|cookie|galletas con pepitas de chocolate':[15,'cookie','cookies',1],
+'pizza de carne|pizza barbacoa|pizza pepperoni|pizza 4 quesos|pizza cuatro quesos':[110,'porción','porciones',0],
+'falafel':[17,'bola','bolas',1],
+'gyozas|gyoza|gyozas de pollo':[23,'gyoza','gyozas',1],
+'coliflor':[600,'coliflor','coliflores',0],
+'alcachofa|alcachofas':[50,'alcachofa','alcachofas',1],
+'espárragos|esparragos|trigueros|espárragos blancos':[15,'espárrago','espárragos',0],
+'calabaza':[200,'trozo','trozos',0],
+'remolacha':[100,'remolacha','remolachas',1],
+'maíz dulce|maiz dulce|maíz en lata':[140,'lata','latas',0],
+'patata asada|patatas asadas|patata al horno|patata cocida|patatas cocidas|patata hervida':[170,'patata','patatas',1],
+'melón|melon':[200,'rodaja','rodajas',0],
+'piña|pina':[100,'rodaja','rodajas',0],
+'cerezas|cereza|picotas':[8,'cereza','cerezas',0],
+'higos|higo|brevas':[50,'higo','higos',1],
+'granada':[150,'granada','granadas',1],
+'pomelo':[230,'pomelo','pomelos',1],
+'limón|limon|lima':[60,'limón','limones',0],
+'albaricoque|albaricoques':[35,'albaricoque','albaricoques',1],
+'nectarina|nectarinas|paraguayo|paraguayos':[120,'pieza','piezas',1],
+'caqui|kaki':[170,'caqui','caquis',1],
+'chirimoya':[200,'chirimoya','chirimoyas',1],
+'dátiles|datiles|dátil|datil':[8,'dátil','dátiles',1],
+'ciruelas pasas|ciruela pasa':[8,'ciruela','ciruelas',0],
+'orejones':[8,'orejón','orejones',0],
+'almendras|almendra':[1.2,'almendra','almendras',0],
+'avellanas|avellana':[1.5,'avellana','avellanas',0],
+'anacardos|anacardo':[1.5,'anacardo','anacardos',0],
+'pistachos|pistacho':[0.7,'pistacho','pistachos',0],
+'semillas de chía|chía|chia|semillas de lino|lino|sésamo|sesamo|pipas de calabaza':[10,'cucharada','cucharadas',0],
+'crema de almendras|crema de cacao|nutella|tahini|guacamole|pesto|salsa barbacoa':[15,'cucharada','cucharadas',0],
+'salsa de soja|mostaza':[5,'cucharadita','cucharaditas',0],
+'barrita de chocolate|chocolatina|kit kat|snickers|twix|mars':[45,'barrita','barritas',1],
+'barrita de cereales|barritas de cereales':[25,'barrita','barritas',1],
+'barrita de proteínas|barrita proteica|barritas de proteínas':[55,'barrita','barritas',1],
+'palmera|palmera de chocolate':[80,'palmera','palmeras',1],
+'ensaimada':[60,'ensaimada','ensaimadas',1],
+'napolitana de chocolate|napolitana':[80,'napolitana','napolitanas',1],
+'polvorón|polvorones|mantecados|mantecado':[35,'polvorón','polvorones',1],
+'mazapán|mazapan':[15,'figurita','figuritas',1],
+'turrón|turron|turrón de almendra|turrón duro|turrón blando':[25,'porción','porciones',0],
+'roscón de reyes|roscón':[80,'porción','porciones',0],
+'tarta de queso|cheesecake|tarta de chocolate|tarta':[110,'porción','porciones',0],
+'brownie|bizcocho':[60,'porción','porciones',0],
+'gofre|gofres|waffle':[70,'gofre','gofres',1],
+'tortitas americanas|pancakes':[40,'tortita','tortitas',1],
+'crepe|crepes|creps':[50,'crep','creps',1],
+'caramelos|caramelo|piruleta':[5,'caramelo','caramelos',1],
+'té|te|infusión|infusion|té verde|té negro|manzanilla|poleo':[250,'taza','tazas',0],
+'capuchino|cappuccino':[200,'taza','tazas',0],
+'bebida isotónica|aquarius':[500,'botella','botellas',0],
+'bebida energética|red bull|monster':[250,'lata','latas',0],
+'zumo de manzana|zumo de piña|zumo multifrutas|néctar|batido de chocolate|batido de fresa|batido de vainilla|smoothie':[200,'vaso','vasos',0],
+'horchata':[250,'vaso','vasos',0],
+'cerveza sin alcohol|cerveza 0,0|cerveza con limón|radler':[330,'lata o tercio','latas o tercios',0],
+'cava|champán|champan':[120,'copa','copas',0],
+'sidra':[200,'vaso','vasos',0],
+'vermut|vermouth':[100,'vaso','vasos',0],
+'ron|ginebra|whisky|vodka|tequila|brandy|orujo|licor|pacharán':[40,'chupito','chupitos',0],
+'cubata|gin tonic|gin-tonic|ron con cola|cubalibre':[300,'copa','copas',0],
+'tinto de verano|kalimotxo|calimocho':[300,'vaso','vasos',0],
+'sangría|sangria':[200,'vaso','vasos',0],
+'kombucha':[330,'botella','botellas',0],
+'agua de coco':[250,'vaso','vasos',0],
+'hot dog|perrito caliente|perrito':[120,'perrito','perritos',1],
+'burrito':[250,'burrito','burritos',1],
+'tacos|taco':[80,'taco','tacos',1],
+'fajitas|fajita|fajitas de pollo':[120,'fajita','fajitas',1],
+'rollito de primavera|rollitos de primavera':[60,'rollito','rollitos',1],
+'sushi|maki|nigiri|uramaki':[30,'pieza','piezas',1],
+'pincho moruno|pinchos morunos':[100,'pincho','pinchos',1],
+'flamenquín|flamenquin':[150,'flamenquín','flamenquines',1],
+'cachopo':[300,'cachopo','cachopos',0],
+'bocadillo de lomo|bocadillo de calamares|bocadillo de atún|bocadillo de atun':[200,'bocadillo','bocadillos',1],
+'sándwich vegetal|sandwich vegetal|sándwich de pollo|sándwich de atún|sándwich de pavo':[150,'sándwich','sándwiches',1],
+'leche condensada':[20,'cucharada','cucharadas',0],
+'huevos revueltos|revuelto':[110,'ración (2 huevos)','raciones',0],
+'gelatina 0%|gelatina sin azúcar':[100,'tarrina','tarrinas',1],
+'compota de manzana|compota':[100,'tarrina','tarrinas',1]
+};
 const UDS={};for(const[k,v]of Object.entries(UDS0))for(const a of k.split('|'))UDS[norm(a)]=v;
 function unidadDe(name){const q=norm(name);if(q.length<2)return null;const f=findFood(name),w=q.split(' ')[0],c=[q,q.replace(/s$/,''),q.replace(/es$/,'')];if(f)c.push(norm(f.label),norm(f.name));c.push(w,w.replace(/s$/,''),w.replace(/es$/,''));
   for(const x of c){const u=UDS[x];if(u)return{g:u[0],s:u[1],p:u[2],d:!!u[3]}}return null}
 /* Bebidas: se miden en ml (1 ml ≈ 1 g a efectos de kcal) */
-const BEB=new Set(['leche entera','leche semidesnatada','leche desnatada','bebida de avena','bebida de soja','zumo de naranja','refresco','refresco zero','cerveza','vino','café solo','café con leche','leche con cacao','gazpacho'].map(norm));
+const BEB=new Set(['leche entera','leche semidesnatada','leche desnatada','bebida de avena','bebida de soja','zumo de naranja','refresco','refresco zero','cerveza','vino','café solo','café con leche','leche con cacao','gazpacho','té','capuchino','bebida isotónica','bebida energética','zumo de manzana','batido de chocolate','batido de fresa','horchata','cerveza sin alcohol','cerveza con limón','cava','sidra','vermut','ron','licor','cubata','tinto de verano','kalimotxo','sangría','smoothie','kombucha','agua de coco','yogur líquido','kéfir','leche de almendras','bebida de arroz','caldo de pollo'].map(norm));
 const BEBRX=/^(leche|zumo|nectar|refresco|cerveza|cana|vino|cafe|cortado|capuchino|bebida|batido|te|infusion|agua|tonica|kombucha|smoothie|licor|ron|ginebra|gin|whisky|vodka|tequila|vermut|sidra|cava|champan|horchata|gazpacho|caldo|coca|cola|fanta|sprite|pepsi|nestea|aquarius|red bull|monster|isotonica|granizado|limonada|sangria|tinto de verano|kefir liquido|yogur liquido|actimel)\b/;
-function esBebida(name){const q=norm(name);if(!q)return false;if(BEBRX.test(q))return true;const f=findFood(name);return!!(f&&!f.mine&&BEB.has(norm(f.name)))}
+const NOBEB=/condensad|en polvo|soluble|para cocinar|para montar|montada/;
+function esBebida(name){const q=norm(name);if(!q||NOBEB.test(q))return false;if(BEBRX.test(q))return true;const f=findFood(name);return!!(f&&!f.mine&&BEB.has(norm(f.name)))}
 const isMl=i=>i&&(i.ml!=null?!!i.ml:esBebida(i.nombre));
 const gU=i=>isMl(i)?'ml':'g';
 const unOf=i=>{if(Array.isArray(i.un))return i.un;const u=unidadDe(i.nombre);return u?[u.s,u.p]:['unidad','unidades']};
 const unN=i=>{const u=unOf(i);return Math.abs(i.uds-1)<1e-9?u[0]:u[1]};
 const esUd=i=>i&&i.uds!=null&&i.gu>0;
-const qtyTxt=i=>esUd(i)?`${fq(i.uds)} ${unN(i)} · ${fmt(i.gramos)} ${gU(i)}`:`${fmt(i.gramos)} ${gU(i)}`;
+const qtyTxt=i=>i.manual?'kcal a mano':esUd(i)?`${fq(i.uds)} ${unN(i)} · ${fmt(i.gramos)} ${gU(i)}`:`${fmt(i.gramos)} ${gU(i)}`;
 function buildList(){const seen=new Set(),o=[];for(const f of FOODS)for(const n of f.nm){const k=norm(n);if(!seen.has(k)){seen.add(k);o.push(`<option value="${esc(n)}"></option>`)}}$('#foods').innerHTML=o.join('')}
 buildList();
 
@@ -943,13 +1586,13 @@ function renderDay(){
   $('#dayLbl').textContent=dayLabel(S.day);
   $('#next').disabled=S.day>=today();
   $('#kTot').textContent=fmt(t.kcal);
-  $('#kRest').innerHTML=`de ${fmt(G)} kcal<br>${rest>=0?'quedan '+fmt(rest):'te pasas '+fmt(-rest)}`;
+  $('#kRest').innerHTML=`límite ${fmt(G)} kcal<br>${rest>=0?'quedan '+fmt(rest):'te pasas '+fmt(-rest)}`;
   $('#kBar').classList.toggle('over',rest<0);$('#kBar i').style.width=Math.min(100,t.kcal/G*100)+'%';
   const T={p:OD.p,c:OD.c,g:OD.g};
   $('#kExtra').textContent=OD.extra?`Tu objetivo de hoy incluye +${fmt(OD.extra)} kcal por ejercicio y pasos (estimación).`:'';
   $('#macros').innerHTML=[['p','Proteínas'],['c','Hidratos'],['g','Grasas']].map(([k,l])=>
     `<div class="mr"><b>${l}</b><div class="bar${t[k]>T[k]*1.1?' over':''}"><i style="width:${T[k]>0?Math.min(100,t[k]/T[k]*100):0}%"></i></div><span class="num">${fmt(t[k])} / ${fmt(T[k])} g</span></div>`).join('');
-  $('#goalL').textContent=dinamico()?'Objetivo base':'Objetivo';$('#goalV').textContent=fmt(OD.base);$('#goalM').textContent=`P ${fmt(S.obj.p)} · H ${fmt(OD.baseC)} · G ${fmt(S.obj.g)} g`;renderMic();
+  $('#goalL').textContent=dinamico()?'Objetivo base':'Límite diario';$('#goalV').textContent=fmt(OD.base);$('#goalM').textContent=`P ${fmt(S.obj.p)} · H ${fmt(OD.baseC)} · G ${fmt(S.obj.g)} g`;renderMic();
   const days=[...Array(7)].map((_,i)=>addD(S.day,i-6));
   const kc=days.map(d=>sum(S.entries.filter(e=>e.fecha===d)).kcal);
   const mx=Math.max(G*1.15,...kc.map(k=>k*1.05)),gp=OD.base/mx*100;
@@ -957,7 +1600,7 @@ function renderDay(){
     return `<button type="button" data-d="${d}" class="${d===S.day?'sel':''}${kc[i]>objDia(d).kcal?' over':''}" aria-label="${dt.toLocaleDateString('es-ES',{weekday:'long',day:'numeric'})}: ${fmt(kc[i])} kcal"><span class="bw"><i class="gl" style="bottom:${gp}%"></i>${kc[i]>0?`<span class="b" style="height:${Math.max(2,kc[i]/mx*100)}%"></span>`:''}</span><span class="dl">${lt} ${dt.getDate()}</span></button>`}).join('');
   const w=kc.filter(k=>k>0);
   $('#wkAvg').textContent=w.length?`media ${fmt(w.reduce((a,b)=>a+b,0)/w.length)} kcal/día`:'sin datos aún';
-  $('#saveBtn').textContent=S.day===today()?'Añadir al diario de hoy':'Añadir al día '+shortD(S.day);
+  $('#saveBtn').textContent=S.day===today()?'Añadir al diario de hoy':'Añadir al día '+shortD(S.day);renderBal();
 }
 const pcl=i=>(i.pros?.length||i.contras?.length)?`<ul class="pc">${(i.pros||[]).map(x=>`<li class="p">${esc(x)}</li>`).join('')}${(i.contras||[]).map(x=>`<li class="c">${esc(x)}</li>`).join('')}</ul>`:'';
 const mac=i=>`P ${f1(i.p)} · H ${f1(i.c)} · G ${f1(i.g)} g`;
@@ -1206,8 +1849,20 @@ $('#lK').addEventListener('input',lUnit);let lAviso='';
 $('#lN').addEventListener('input',()=>{const f=findFood($('#lN').value),u=lUnit(),ut=u?` 1 ${u.s} ≈ ${fmt(u.g)} g.`:'';
   if(!f&&$('#lN').value.trim().length>2)$('#lEt').open=true;
   const bb=esBebida($('#lN').value),gg=bb?'ml':'g',ut2=u?` 1 ${u.s} ≈ ${fmt(u.g)} ${gg}.`:'';
-  $('#lH').textContent=f?`En la tabla: ${f.label} · ${fmt(f.kcal)} kcal/100 ${gg}.${ut2}${bb?' Es una bebida: va en ml.':''} Solo falta la cantidad.`:($('#lN').value.trim().length>2?'No está en la tabla: pon las kcal por 100 g de la etiqueta.':'Si está en la tabla de la app (unos 150 alimentos y platos), basta con la cantidad. Si no, copia los datos de la etiqueta.');
+  $('#lH').textContent=f?`En la tabla: ${f.label} · ${fmt(f.kcal)} kcal/100 ${gg}.${ut2}${bb?' Es una bebida: va en ml.':''} Solo falta la cantidad.`:($('#lN').value.trim().length>2?'No está en la tabla: pon las kcal por 100 g de la etiqueta, búscalo en internet o apunta solo las kcal.':'Si está en la tabla de la app (más de 400 alimentos y platos), basta con la cantidad. Si no, copia los datos de la etiqueta.');
+  $('#lAlt').classList.toggle('hid',!!f||$('#lN').value.trim().length<3);
   $('#lK').placeholder=f?String(f.kcal):'etiqueta';$('#lP').placeholder=f?String(f.p):'g/100 g';$('#lC').placeholder=f?String(f.c):'g/100 g';$('#lF').placeholder=f?String(f.g):'g/100 g'});
+let kmAviso='';
+$('#kmF').onsubmit=e=>{e.preventDefault();const raw=$('#kmK').value.trim(),k=num(raw);
+  if(!raw||!(k>=0)){st('#stKm','Pon las kcal (un número, p. ej. 450).',1);$('#kmK').focus();return}
+  if(k>3000&&kmAviso!==raw){kmAviso=raw;st('#stKm',`¿${fmt(k)} kcal de una vez? Si es correcto, pulsa otra vez.`,1);return}
+  const name=$('#kmN').value.trim()||'Kcal a mano',v=id=>{const x=num($(id).value);return x>=0?x:0},p=v('#kmP'),c=v('#kmC'),g=v('#kmG'),mk=p*4+c*4+g*9;
+  st('#stKm','');kmAviso='';
+  showRes({tipo:'manual',nombre:name,conf:'',items:[{nombre:name,gramos:0,kcal:k,p,c,g,manual:1,pros:[],contras:[]}],resumen:'',
+    supuestos:mk>0&&Math.abs(mk-k)>Math.max(40,k*.2)?`Kcal puestas a mano. Ojo: con esos macros saldrían unas ${fmt(mk)} kcal.`:'Kcal puestas a mano.'},'manual')};
+$('#kmK').addEventListener('input',()=>{if($('#kmK').value.trim())st('#stKm','')});
+$('#lWeb').onclick=()=>{const q=$('#lN').value.trim();if(!q)return;$('#srIn').value=q;$('#srF').requestSubmit();$('#srF').scrollIntoView({block:'start',behavior:'smooth'})};
+$('#lKm').onclick=()=>{$('#kmN').value=$('#lN').value.trim();$('#kmF').scrollIntoView({block:'center',behavior:'smooth'});$('#kmK').focus({preventScroll:true})};
 $('#labF').onsubmit=e=>{e.preventDefault();
   const name=$('#lN').value.trim()||'Producto',q=num($('#lG').value),ud=$('#lU').value==='ud',un=unidadDe(name),gu=ud?(un?.g||num($('#lGU').value)):0,fd=findFood(name),kIn=num($('#lK').value);
   const bb=esBebida(name);
@@ -1216,7 +1871,7 @@ $('#labF').onsubmit=e=>{e.preventDefault();
   if(ud&&q>=25&&lAviso!==name+'|'+q){lAviso=name+'|'+q;st('#stLab',`¿${fq(q)} ${$('#lU').selectedOptions[0].textContent}? Serían ${fmt(q*gu)} ${bb?'ml':'g'}. Si querías decir ${bb?'ml':'gramos'}, cambia «En» a ${bb?'ml':'gramos'}; si es correcto, pulsa Calcular otra vez.`,1);return}
   const gr=ud?q*gu:q;
   const k=!isNaN(kIn)?kIn:fd?.kcal;
-  if(k==null||isNaN(k)){st('#stLab','No tengo eso en la tabla: pon las kcal por 100 g de la etiqueta.',1);return}
+  if(k==null||isNaN(k)){st('#stLab','No tengo eso en la tabla: pon las kcal por 100 g de la etiqueta, búscalo en internet o usa «Solo las kcal», más abajo.',1);$('#lAlt').classList.remove('hid');return}
   const v=(id,def)=>{const x=num($(id).value);return!isNaN(x)?x:(fd?def:0)};
   const p=v('#lP',fd?.p),c=v('#lC',fd?.c),g=v('#lF',fd?.g),m=gr/100;
   const pc=fd&&isNaN(kIn)?{pro:[fd.pro],con:[fd.con]}:rules(k,p,c,g);
@@ -1290,18 +1945,32 @@ function showRes(r,orig,ed){
   $('#rName').textContent=R.nombre;
   const im=$('#rImg');if(R.img){im.src=R.img;im.classList.remove('hid')}else{im.removeAttribute('src');im.classList.add('hid')}
   $('#rMeta').textContent=[ed?'Editando':'',ORIG[orig],R.conf?'confianza '+R.conf:'',R.porcion].filter(Boolean).join(' · ');
-  $('#rItems').innerHTML=R.items.map((i,k)=>{const ud=esUd(i),u=unOf(i);return `<div class="it"><div class="ih"><b>${esc(i.nombre)}</b><span class="num" id="ik${k}">${fmt(i.kcal)} kcal</span></div><div class="ig"><label>Cantidad <input class="in qi" data-k="${k}" inputmode="decimal" value="${ud?fq(i.uds):Math.round(i.gramos)}" aria-label="Cantidad de ${esc(i.nombre)}"></label><select class="in qu" data-k="${k}" aria-label="Unidad de ${esc(i.nombre)}"><option value="g"${ud?'':' selected'}>${gU(i)}</option><option value="ud"${ud?' selected':''}>${esc(u[1])}</option></select><span class="num" id="im${k}">${mac(i)}</span></div><p class="tip qh" id="iq${k}">${qhTxt(i)}</p>${pcl(i)}</div>`}).join('');
+  $('#rItems').innerHTML=R.items.map((i,k)=>{if(i.manual)return `<div class="it"><div class="ih"><b>${esc(i.nombre)}</b><span class="num" id="ik${k}">${fmt(i.kcal)} kcal</span></div><div class="ig"><label>kcal <input class="in kq" data-k="${k}" inputmode="decimal" value="${r1(i.kcal)}" aria-label="Kcal de ${esc(i.nombre)}"></label><span class="num" id="im${k}">${mac(i)}</span></div><p class="tip qh" id="iq${k}">Kcal puestas a mano (sin cantidad ni micros).</p></div>`;
+    const ud=esUd(i),u=unOf(i);return `<div class="it"><div class="ih"><b>${esc(i.nombre)}</b><span class="ikw"><span class="num" id="ik${k}">${fmt(i.kcal)} kcal</span><button type="button" class="ek" data-k="${k}" aria-expanded="false" aria-controls="ke${k}" aria-label="Cambiar las kcal de ${esc(i.nombre)}">✎</button></span></div><div class="kedit hid" id="ke${k}"><label>kcal <input class="in ke" data-k="${k}" inputmode="decimal" value="${Math.round(i.kcal)}" aria-label="Kcal reales de ${esc(i.nombre)}"></label><span>para esta cantidad; los macros se ajustan en proporción</span></div><div class="ig"><label>Cantidad <input class="in qi" data-k="${k}" inputmode="decimal" value="${ud?fq(i.uds):Math.round(i.gramos)}" aria-label="Cantidad de ${esc(i.nombre)}"></label><select class="in qu" data-k="${k}" aria-label="Unidad de ${esc(i.nombre)}"><option value="g"${ud?'':' selected'}>${gU(i)}</option><option value="ud"${ud?' selected':''}>${esc(u[1])}</option></select><span class="num" id="im${k}">${mac(i)}</span></div><p class="tip qh" id="iq${k}">${qhTxt(i)}</p>${pcl(i)}</div>`}).join('');
   $('#rSum').textContent=R.resumen||'';
   $('#rAss').textContent=R.supuestos?'Supuestos: '+R.supuestos:'';renderResMic();
-  $('#rCas').classList.toggle('hid',!(R.tipo==='plato_casero'&&orig!=='receta'));
+  $('#rCas').classList.toggle('hid',!(R.tipo==='plato_casero'&&orig!=='receta')||R.items.every(i=>i.manual));
   setMeal(ed?.comida||S.mealPre||defMeal());totRes();go('add',{keep:true});
   $('#res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
 function qhTxt(i){if(!esUd(i))return'';const u=unOf(i),g=gU(i);return Math.abs(i.uds-1)<1e-9?`1 ${u[0]} ≈ ${fmt(i.gramos)} ${g}`:`${fq(i.uds)} ${unN(i)} ≈ ${fmt(i.gramos)} ${g} (1 ${u[0]} ≈ ${fmt(i.gu)} ${g})`}
-function setQty(k,gr){const i=R.items[k],b=i.base;if(!(gr>=0)||!(b.gramos>0))return;const x=gr/b.gramos;Object.assign(i,{gramos:gr,kcal:b.kcal*x,p:b.p*x,c:b.c*x,g:b.g*x,mi:scaleMi(b.mi,x)});
+function setQty(k,gr,fromK){const i=R.items[k],b=i.base;if(!(gr>=0)||!(b.gramos>0))return;const x=gr/b.gramos;Object.assign(i,{gramos:gr,kcal:b.kcal*x,p:b.p*x,c:b.c*x,g:b.g*x,mi:scaleMi(b.mi,x)});
   if(esUd(i))i.uds=gr/i.gu;
+  if(!fromK){kSnap(i);const ke=$(`#rItems .ke[data-k="${k}"]`);if(ke)ke.value=Math.round(i.kcal)}
   $('#ik'+k).textContent=fmt(i.kcal)+' kcal';$('#im'+k).textContent=mac(i);$('#iq'+k).textContent=qhTxt(i);totRes();renderResMic()}
-$('#rItems').addEventListener('input',e=>{const q=e.target.closest('.qi');if(!q||!R)return;const k=+q.dataset.k,i=R.items[k],v=num(q.value);if(!(v>=0))return;
+function kSnap(i){i.kb=JSON.parse(JSON.stringify(i.base));i.kk=i.kcal}
+function setKcal(k,v){const i=R.items[k];if(!i.kb)kSnap(i);const b0=i.kb;
+  if(i.kk>0){const x=v/i.kk;i.base={...b0,kcal:b0.kcal*x,p:(b0.p||0)*x,c:(b0.c||0)*x,g:(b0.g||0)*x,mi:scaleMi(b0.mi,x)}}
+  else if(b0.gramos>0&&i.gramos>0)i.base={...b0,kcal:v*b0.gramos/i.gramos};
+  i.kedit=1;
+  if(i.base.gramos>0&&i.gramos>0)setQty(k,i.gramos,1);else{i.kcal=v;i.base.kcal=v;$('#ik'+k).textContent=fmt(v)+' kcal';totRes()}
+  $('#iq'+k).textContent=[qhTxt(i),'Kcal cambiadas a mano.'].filter(Boolean).join(' · ')}
+$('#rItems').addEventListener('click',e=>{const b=e.target.closest('.ek');if(!b||!R)return;const k=+b.dataset.k,w=$('#ke'+k),open=w.classList.toggle('hid')===false;
+  b.setAttribute('aria-expanded',String(open));if(open){kSnap(R.items[k]);const inp=w.querySelector('input');inp.value=Math.round(R.items[k].kcal);inp.focus();inp.select()}});
+$('#rItems').addEventListener('input',e=>{if(!R)return;
+  const kq=e.target.closest('.kq');if(kq){const k=+kq.dataset.k,i=R.items[k],v=num(kq.value);if(!(v>=0))return;i.kcal=v;i.base.kcal=v;$('#ik'+k).textContent=fmt(v)+' kcal';totRes();return}
+  const ke=e.target.closest('.ke');if(ke){const v=num(ke.value);if(!(v>=0))return;setKcal(+ke.dataset.k,v);return}
+  const q=e.target.closest('.qi');if(!q)return;const k=+q.dataset.k,i=R.items[k],v=num(q.value);if(!(v>=0))return;
   setQty(k,esUd(i)?v*i.gu:v)});
 $('#rItems').addEventListener('change',e=>{const sl=e.target.closest('.qu');if(!sl||!R)return;const k=+sl.dataset.k,i=R.items[k],inp=$(`#rItems .qi[data-k="${k}"]`);
   if(sl.value==='ud'){const u=unidadDe(i.nombre);i.gu=i.gu||u?.g||(i.gramos>0?i.gramos:100);i.un=unOf(i);i.uds=i.gramos/i.gu;inp.value=fq(i.uds)}
@@ -1327,13 +1996,14 @@ $('#toRec').onclick=()=>{if(!R)return;$('#rows').innerHTML='';R.items.forEach(i=
   tab('receta');$('.add').scrollIntoView({block:'start'});st('#stRec','Revisa ingredientes y pesos (lo que hay en la foto) y pulsa calcular.')};
 $('#saveBtn').onclick=async()=>{if(!R)return;const t=sum(R.items),ed=R.ed;
   const e={id:ed?ed.id:newId(),fecha:ed?ed.fecha:S.day,comida:meal(),nombre:R.nombre,kcal:r1(t.kcal),p:r1(t.p),c:r1(t.c),g:r1(t.g),origen:R.orig,resumen:R.resumen||'',
-    items:R.items.map(i=>({nombre:i.nombre,gramos:r1(i.gramos),ml:isMl(i)?1:0,...(esUd(i)?{uds:Math.round(i.uds*100)/100,gu:r1(i.gu),un:unOf(i)}:{}),kcal:r1(i.kcal),p:r1(i.p),c:r1(i.c),g:r1(i.g),mi:roundMi(i.mi),pros:i.pros||[],contras:i.contras||[]})),creado:Date.now()};
+    items:R.items.map(i=>({nombre:i.nombre,gramos:r1(i.gramos),ml:!i.manual&&isMl(i)?1:0,...(i.manual?{manual:1}:{}),...(esUd(i)?{uds:Math.round(i.uds*100)/100,gu:r1(i.gu),un:unOf(i)}:{}),kcal:r1(i.kcal),p:r1(i.p),c:r1(i.c),g:r1(i.g),mi:roundMi(i.mi),pros:i.pros||[],contras:i.contras||[]})),creado:Date.now()};
   {const s=itemsMi(R.items);if(Object.keys(s.mi).length){e.mi=roundMi(s.mi);e.mc=s.mc;e.mn=s.mn}}
   if(ed)e.creado=ed.creado||e.creado;
   const b=$('#saveBtn');b.disabled=true;const ok=await addEntry(e);b.disabled=false;
   if(ok){toast(ed?`Cambios guardados: ${e.nombre}`:`Apuntado: ${e.nombre} · ${fmt(e.kcal)} kcal`);closeRes();
     if(e.origen==='foto'){photo=null;$('#pv').classList.add('hid');$('#hint').value='';$('#goFoto').disabled=true}
     if(e.origen==='texto')$('#desc').value='';
+    if(e.origen==='manual'){['#kmN','#kmK','#kmP','#kmC','#kmG'].forEach(id=>$(id).value='');$('#kmEt').open=false}
     if(e.origen==='codigo')$('#codeIn').value='';
     if(e.origen==='etiqueta'&&!ed){['#lN','#lG','#lGU','#lK','#lP','#lC','#lF','#lAz','#lSat','#lFib','#lSal'].forEach(id=>$(id).value='');delete $('#lU').dataset.man;$('#lN').dispatchEvent(new Event('input'));$('#lEt').open=false;st('#stLab','')}
     S.mealPre=null;go('hoy');const mg=$(`#dList [data-mg="${CSS.escape(e.comida)}"]`);if(mg){mg.scrollIntoView({block:'center'});mg.classList.add('flash');setTimeout(()=>mg.classList.remove('flash'),1500)}}};
@@ -1446,7 +2116,7 @@ function renderSemana(){
   const dn=d=>pd(d).toLocaleDateString('es-ES',{weekday:'long',day:'numeric'});
   const val=ok/n>=.7?'Semana muy constante: sigue así.':over>=under&&over>ok?'Varios días por encima del objetivo: revisa cenas y picoteo.':under>ok?'Varios días por debajo: si no buscas bajar rápido, come algo más.':'Semana irregular: intenta repartir mejor las kcal entre días.';
   $('#semSum').textContent=`${ok} de ${n} días en objetivo · media ${fmt(tot/n)} kcal`;
-  $('#semBody').innerHTML=`<ul class="obx" style="margin:0 0 14px"><li><b>${fmt(tot)} kcal</b> en ${n} ${n===1?'día apuntado':'días apuntados'}: media de ${fmt(tot/n)} al día (objetivo medio ${fmt(con.reduce((a,x)=>a+x.G,0)/n)}).</li>${(()=>{const gs=days.reduce((a,d)=>a+gastoDia(d).total,0);return gs?`<li>Gasto en ejercicio y pasos: ≈ ${fmt(gs)} kcal en la semana <span class="est">estimación</span></li>`:''})()}<li>En objetivo (±10&nbsp;%): <b>${ok}</b> · por encima: ${over} · por debajo: ${under}.</li><li>Media de macros: P ${fmt(av('p'))}/${fmt(S.obj.p)} g · H ${fmt(av('c'))}/${fmt(S.obj.c)} g · G ${fmt(av('g'))}/${fmt(S.obj.g)} g.</li><li>Media diaria: fibra ${f1(mi('fib'))} g · sal ${f1(mi('sal'))} g · azúcares ${fmt(mi('az'))} g.</li>${top.length?`<li>Lo que más se repite en tus contras: ${top.map(([k,v])=>`${esc(k)} (${v})`).join(' · ')}.</li>`:''}<li>Día más ajustado al objetivo: ${dn(best.d)} (${fmt(best.t.kcal)} kcal).</li><li><b>${val}</b></li></ul>`}
+  $('#semBody').innerHTML=`<ul class="obx" style="margin:0 0 14px"><li><b>${fmt(tot)} kcal</b> en ${n} ${n===1?'día apuntado':'días apuntados'}: media de ${fmt(tot/n)} al día (objetivo medio ${fmt(con.reduce((a,x)=>a+x.G,0)/n)}).</li>${(()=>{const gs=days.reduce((a,d)=>a+gastoDia(d).total,0),cc=con.filter(x=>x.d<today()),gt=cc.map(x=>gastoTotal(x.d)).filter(Boolean);let o=gs?`<li>Gasto en ejercicio y pasos: ≈ ${fmt(gs)} kcal en la semana <span class="est">estimación</span></li>`:'';if(gt.length&&gt.length===cc.length){const nn=cc.length,gm=gt.reduce((a,g)=>a+g.total,0)/nn,bm=cc.reduce((a,x)=>a+x.t.kcal,0)/nn-gm;o+=`<li>Días ya cerrados (${nn}): gasto total medio ≈ <b>${fmt(gm)} kcal/día</b>; balance medio ${bm>0?'+':'−'}${fmt(Math.abs(bm))} kcal/día (≈ ${bm>0?'+':'−'}${f1(Math.abs(bm)*7/7700)} kg por semana si siguieras así) <span class="est">estimación</span></li>`}return o})()}<li>En objetivo (±10&nbsp;%): <b>${ok}</b> · por encima: ${over} · por debajo: ${under}.</li><li>Media de macros: P ${fmt(av('p'))}/${fmt(S.obj.p)} g · H ${fmt(av('c'))}/${fmt(S.obj.c)} g · G ${fmt(av('g'))}/${fmt(S.obj.g)} g.</li><li>Media diaria: fibra ${f1(mi('fib'))} g · sal ${f1(mi('sal'))} g · azúcares ${fmt(mi('az'))} g.</li>${top.length?`<li>Lo que más se repite en tus contras: ${top.map(([k,v])=>`${esc(k)} (${v})`).join(' · ')}.</li>`:''}<li>Día más ajustado al objetivo: ${dn(best.d)} (${fmt(best.t.kcal)} kcal).</li><li><b>${val}</b></li></ul>`}
 
 /* ---------- Agua y recordatorio ---------- */
 const litros=ml=>(ml/1000).toLocaleString('es-ES',{maximumFractionDigits:2})+'\u00a0L';
@@ -1588,7 +2258,7 @@ $('#srF').onsubmit=async e=>{e.preventDefault();const q=$('#srIn').value.trim();
 $('#srL').addEventListener('click',e=>{const b=e.target.closest('[data-s]'),p=b&&srRes[+b.dataset.s];if(p)showRes(offItem(p),'busqueda')});
 
 /* ---------- Gasto: ejercicio y pasos (todo son estimaciones) ---------- */
-Object.assign(S,{act:{},gastoCfg:{modo:'dinamico',pct:75,pasosBase:0}});
+Object.assign(S,{act:{},gastoCfg:{modo:'fijo',pct:75,pasosBase:0,v:2}});
 /* MET (suave, moderada, intensa) aproximados del Compendio de Actividad Física. Se usan MET netos (MET − 1) para no contar dos veces el gasto en reposo. */
 const ACT=[['fuerza','Pesas / fuerza',[3.5,5,6]],['correr','Correr',[8.3,9.8,11.8]],['bici','Bici / spinning',[5,7,10]],['andar','Andar (paseo aparte)',[3,4.3,5]],['nadar','Nadar',[5.8,8.3,10]],['futbol','Fútbol',[5,7,10]],['padel','Pádel / tenis',[4.5,6,7.5]],['basket','Baloncesto',[6,6.5,8]],['hiit','HIIT / crossfit / circuito',[6,8,10]],['eliptica','Elíptica',[5,6,7.5]],['remo','Remo',[4.8,7,8.5]],['boxeo','Boxeo / artes marciales',[5.5,7.8,10.3]],['senderismo','Senderismo / montaña',[5.3,6,7.8]],['baile','Baile',[4.5,5.5,7]],['yoga','Yoga / pilates',[2.5,3,4]],['otro','Otro deporte',[3.5,5,7]]];
 const INT=['Suave','Moderada','Intensa'],ACTN=t=>(ACT.find(a=>a[0]===t)||ACT.at(-1))[1];
@@ -1603,11 +2273,28 @@ const dinamico=()=>S.gastoCfg.modo==='dinamico';
 function objDia(d){const O=S.obj;if(!dinamico())return{...O,extra:0,base:O.kcal,baseC:O.c};
   const dl=deltaEntreno(),base=Math.max(1000,O.kcal-dl),baseC=Math.max(0,O.c-Math.round(dl/4/5)*5),g=gastoDia(d),extra=Math.round((g.ent+g.extraP)*S.gastoCfg.pct/100/10)*10;
   return{kcal:base+extra,p:O.p,c:baseC+Math.round(extra/4/5)*5,g:O.g,extra,base,baseC}}
+/* Gasto total aproximado del día: reposo y día a día (NASEM, sin entrenos) + ejercicio apuntado + pasos por encima de lo habitual */
+function gastoTotal(d){const p=S.perfil;if(!p||!(+p.peso>0)||!(+p.edad>0))return null;let r0;try{r0=calcObj({...p,dias:'0'})}catch{return null}
+  const g=gastoDia(d),base=Math.round(r0.tee/10)*10,ent=Math.round(g.ent),pas=Math.round(g.extraP);
+  return{base,ent,pas,nEnt:(actDe(d).ent||[]).length,pasos:g.pasos,total:base+ent+pas,err:r0.err,dia:p.dia}}
+function renderBal(){const d=S.day,G=gastoTotal(d),c=sum(dayList()).kcal,hoy=d===today();
+  if(!G){$('#bGas').textContent='—';$('#bBal').textContent='—';$('#bBalL').textContent='';$('#gasList').innerHTML='';$('#gasNote').textContent='Calcula tu perfil (Ajustes → Mi perfil) y te digo cuánto gastas cada día.';return}
+  const b=Math.round((c-G.total)/10)*10;
+  $('#bGas').textContent='≈ '+fmt(G.total);$('#bBal').textContent=(b>0?'+':b<0?'−':'')+fmt(Math.abs(b));
+  $('#bBalL').textContent=Math.abs(b)<50?'equilibrio':b<0?`déficit${hoy?' por ahora':''}`:`superávit${hoy?' por ahora':''}`;
+  $('#gasList').innerHTML=[['En reposo y tu día a día',`${DIAN[G.dia]||'tu día a día'}; ya incluye unos ${fmt(pasosBase())} pasos`,G.base],
+    ['Ejercicio',G.nEnt?`${G.nEnt} ${G.nEnt===1?'entreno apuntado':'entrenos apuntados'}`:'nada apuntado',G.ent],
+    ['Pasos de más',G.pasos?`${fmt(G.pasos)} pasos; cuento los que pasan de ${fmt(pasosBase())}`:'sin pasos apuntados',G.pas]]
+    .map(([l,x,v])=>`<li><span>${l}<small>${esc(x)}</small></span><b class="num">≈ ${fmt(v)}</b></li>`).join('')
+    +`<li class="t"><span>Gasto total aproximado</span><b class="num">≈ ${fmt(G.total)} kcal</b></li><li><span>Has comido</span><b class="num">${fmt(c)} kcal</b></li><li class="t"><span>Balance${hoy?' por ahora':''}</span><b class="num">${b>0?'+':b<0?'−':''}${fmt(Math.abs(b))} kcal</b></li>`;
+  const p=S.perfil;
+  $('#gasNote').textContent=`Es una estimación: ±${fmt(G.err)} kcal en el reposo y ±20–30 % en el ejercicio y los pasos. `+(dinamico()?`Tu objetivo de hoy suma el ${S.gastoCfg.pct} % del ejercicio y de los pasos de más.`:`Tu objetivo (${fmt(S.obj.kcal)} kcal) es un límite fijo${p.dias&&p.dias!=='0'?' y ya cuenta con tus entrenos de media: los días que entrenes saldrá más déficit y los de descanso, menos':''}.`)
+    +(!G.nEnt&&p.dias&&p.dias!=='0'&&hoy?' Si hoy entrenas, apúntalo en «Ejercicio y pasos» para sumarlo.':'')}
 async function saveAct(d,a){S.act[d]=a;try{await store.set('act',S.act)}catch{toast('No se pudo guardar.')}renderAll()}
 function renderGasto(){const d=S.day,g=gastoDia(d),a=actDe(d),OD=objDia(d);
   $('#gastoT').textContent=d===today()?'Ejercicio y pasos':'Ejercicio y pasos · '+shortD(d);
   $('#gastoV').textContent='≈ '+fmt(g.total);
-  $('#gastoInfo').textContent=dinamico()?(g.total?`Suma a tu objetivo de hoy: +${fmt(OD.extra)} kcal (el ${S.gastoCfg.pct} % del ejercicio y de los pasos por encima de ${fmt(pasosBase())}).`:`Lo que apuntes aquí se suma a tu objetivo del día (el ${S.gastoCfg.pct} %).`):'Solo informativo: tu objetivo no cambia. Puedes cambiarlo en «ajustes».';
+  $('#gastoInfo').textContent=dinamico()?(g.total?`Suma a tu objetivo de hoy: +${fmt(OD.extra)} kcal (el ${S.gastoCfg.pct} % del ejercicio y de los pasos por encima de ${fmt(pasosBase())}).`:`Lo que apuntes aquí se suma a tu objetivo del día (el ${S.gastoCfg.pct}\u00a0%).`):'Tu objetivo es un límite fijo: esto se suma a tu «Gasto total aprox.», arriba, en «Hoy».';
   $('#entL').innerHTML=(a.ent||[]).map(e=>`<div class="mr"><span><b>${esc(ACTN(e.tipo))}</b> · ${fmt(e.min)} min${e.fuente==='hevy'?' · Hevy':''}<br><small>${e.reloj?'kcal de tu reloj':'intensidad '+INT[e.int].toLowerCase()} · estimación</small></span><span class="num">≈ ${fmt(e.kcal)} kcal</span><button type="button" class="btn sec" data-ent="${esc(e.id)}">Borrar</button></div>`).join('');
   if(document.activeElement!==$('#pasosIn'))$('#pasosIn').value=a.pasos||'';
   $('#pasosInfo').textContent=a.pasos?`${fmt(a.pasos)} pasos ≈ ${fmt(g.pk)} kcal (estimación con ${f1(pesoKg())} kg).`:'Apunta los pasos que marque tu móvil o tu reloj y calculo lo que gastas.'}
@@ -1653,8 +2340,8 @@ $('#fHevy').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(
 $('[data-go="gasto"]').onclick=()=>goCfg('#gastoBox');
 function fillGastoCfg(){const c=S.gastoCfg;$$('#gModo input').forEach(x=>x.checked=x.value===c.modo);$('#gPct').value=String(c.pct);$('#gPB').value=c.pasosBase>0?c.pasosBase:'';
   const dl=deltaEntreno(),OD=objDia(today());
-  $('#gInfo').textContent=(c.modo==='dinamico'?`Tu objetivo base (un día sin entreno) es ${fmt(OD.base)} kcal${dl?`: le he quitado las ${fmt(dl)} kcal de entreno que ya contaba tu objetivo, para no contarlas dos veces`:''}. Cada día se le suma el ${c.pct} % de lo que gastas en ejercicio y en pasos por encima de ${fmt(pasosBase())}. Se suma solo una parte porque las estimaciones de gasto suelen pasarse.`:`Tu objetivo es fijo (${fmt(S.obj.kcal)} kcal) y ya cuenta con el ejercicio que dijiste en tu perfil. El gasto sale solo como información.`)+(S.perfil?'':' Calcula tu perfil para que el cálculo use tu peso y tu día a día.')}
-async function saveGastoCfg(){const c=S.gastoCfg,pb=Math.round(num($('#gPB').value));c.modo=$('#gModo input:checked')?.value||'dinamico';c.pct=+$('#gPct').value||75;c.pasosBase=pb>=0&&pb<=30000&&$('#gPB').value.trim()?pb:0;
+  $('#gInfo').textContent=(c.modo==='dinamico'?`Tu objetivo base (un día sin entreno) es ${fmt(OD.base)} kcal${dl?`: le he quitado las ${fmt(dl)} kcal de entreno que ya contaba tu objetivo, para no contarlas dos veces`:''}. Cada día se le suma el ${c.pct} % de lo que gastas en ejercicio y en pasos por encima de ${fmt(pasosBase())}. Se suma solo una parte porque las estimaciones de gasto suelen pasarse.`:`Tu objetivo es un límite fijo (${fmt(S.obj.kcal)} kcal) que ya cuenta con el ejercicio que dijiste en tu perfil. Lo que gastas cada día (reposo y día a día + ejercicio + pasos de más) sale aparte, en «Gasto total aprox.», junto con tu balance.`)+(S.perfil?'':' Calcula tu perfil para que el cálculo use tu peso y tu día a día.')}
+async function saveGastoCfg(){const c=S.gastoCfg,pb=Math.round(num($('#gPB').value));c.modo=$('#gModo input:checked')?.value||'fijo';c.v=2;c.pct=+$('#gPct').value||75;c.pasosBase=pb>=0&&pb<=30000&&$('#gPB').value.trim()?pb:0;
   try{await store.set('gastoCfg',c)}catch{}fillGastoCfg();renderAll()}
 $('#gModo').addEventListener('change',saveGastoCfg);$('#gPct').addEventListener('change',saveGastoCfg);$('#gPB').addEventListener('change',saveGastoCfg);
 
@@ -1775,6 +2462,7 @@ function obResult(){const d=obData(),r=obCalc=calcObj(d);
     if(!(r.dpal>0)||d.tipo==='cardio'||d.tipo==='ninguno')x.push('Ojo: sin entreno de fuerza, el superávit irá sobre todo a grasa.')}
   x.push(`Proteínas: ${f1(r.pk)} g por kg${r.refAdj?` de un peso de referencia (${f1(r.ref)} kg)`:''}, ${r.goal==='deficit'?'para no perder músculo mientras bajas':r.goal==='superavit'?'para construir músculo':r.emb||r.lac?'lo recomendado en tu situación':d.edad>=65?'que a partir de los 65 años ayuda a conservar el músculo':d.dias==='0'?'algo por encima del mínimo (0,83), porque sacia y protege el músculo':'para recuperarte bien del ejercicio'}. Grasas ≈ ${Math.round(r.g*9/r.kcal*100)} % de las kcal y el resto, hidratos.`);
   if(r.minor)x.push('Como tienes menos de 18 años, el cálculo es solo orientativo: lo ideal es que lo revise un profesional.');
+  if(!dinamico())x.push(`Esta cifra es tu <b>límite diario</b>${d.dias!=='0'?' y ya cuenta con tus entrenos de media':''}. Lo que gastes cada día (reposo, ejercicio y pasos) lo verás aparte, en «Gasto total aprox.», con tu balance.`);
   if(dinamico()&&d.dias!=='0'){const r0=calcObj({...d,dias:'0'}),dl=Math.round((r.eer-r0.eer)/10)*10;if(dl>0)x.push(`Como la app suma el ejercicio y los pasos que apuntes, en los días sin entreno tu objetivo será unas <b>${fmt(dl)} kcal más bajo</b>, y subirá los días que entrenes.`)}
   x.push(`Es una estimación (margen típico ±${fmt(r.err)} kcal). Lo que manda es tu peso: si en 2–3 semanas no va como esperas, la app te propondrá ajustar 100–200 kcal. En «ajustes» tienes cómo lo calculo y las fuentes.`);
   $('#obX').innerHTML=x.map(t=>`<li>${t}</li>`).join('');obConsejo()}
@@ -1845,7 +2533,7 @@ addRow();addRow();addRow();setMeal(defMeal());fillComCfg();renderAll();updAI();
   try{const o=await store.get('obj'),m=+(await store.get('meta'));if(o&&+o.kcal>0)S.obj=o;else if(m>0)S.obj=splitKcal(m);
     S.perfil=(await store.get('perfil'))||null;S.gkey=(await store.get('gkey'))||'';S.gmodel=(await store.get('gmodel'))||'';
     for(const k of['favs','recetas','misAl','pesos']){const v=await store.get(k);if(Array.isArray(v))S[k]=v}
-    const ac2=await store.get('act');if(ac2&&typeof ac2==='object')S.act=ac2;const gc=await store.get('gastoCfg');if(gc)S.gastoCfg={...S.gastoCfg,...gc};
+    const ac2=await store.get('act');if(ac2&&typeof ac2==='object')S.act=ac2;const gc=await store.get('gastoCfg');if(gc){S.gastoCfg={...S.gastoCfg,...gc};if(!gc.v){S.gastoCfg.modo='fijo';S.gastoCfg.v=2;try{await store.set('gastoCfg',S.gastoCfg)}catch{}}}
     const ag=await store.get('agua');if(ag&&typeof ag==='object')S.agua=ag;const ac=await store.get('aguaCfg');if(ac)S.aguaCfg={...S.aguaCfg,...ac,rec:{...S.aguaCfg.rec,...(ac.rec||{})}};
     const ch=await store.get('comH');if(ch&&typeof ch==='object')S.comH={...COMH0,...ch};const cpz=await store.get('comPers');if(Array.isArray(cpz))S.comPers=cpz;
     S.aguaUlt=+(await store.get('aguaUlt'))||0;S.aguaAviso=+(await store.get('aguaAviso'))||0;S.pesoAj=(await store.get('pesoAj'))||''}catch{}

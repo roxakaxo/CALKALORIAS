@@ -13,7 +13,10 @@ Se maneja con cuatro pestañas abajo: **Hoy** (el día, tus comidas, agua, ejerc
 - **Plato casero:** ingredientes en gramos o en unidades, con raciones. **Mis recetas** guarda tus platos para reutilizarlos.
 - **Gramos o unidades:** para lo que se cuenta por piezas (huevos, fruta, yogures, galletas, tostadas, latas…) la app pone unidades sola y sabe cuánto pesa cada una; para lo demás (uvas, arroz, pasta…) gramos, y las **bebidas** (leche, zumo, café, cerveza, refrescos… y los envases en ml, cl o l) van en **ml**, con la opción de contarlas en vasos, latas o copas. Siempre se puede cambiar.
 - **Cada cosa en su comida:** por la hora se elige sola (desayuno 6:00–10:00, media mañana 10:00–13:00, comida 13:00–16:30, merienda 16:30–20:00, cena 20:00–00:00; de madrugada, picoteo). Se puede cambiar al guardar, crear comidas propias («Pre-entreno», «Recena»…) y cambiar el horario en Ajustes.
-- **Tabla interna** de unos 150 alimentos y platos españoles (paella, cocido, lentejas, bocadillos…), más **Mis alimentos**, que creas tú.
+- **Tabla interna** de más de 400 alimentos y platos españoles: carnes picadas y hamburguesas (pollo, pavo, ternera, mixta, vegetal), nuggets, embutidos, pescados y mariscos, quesos y lácteos, pan, wraps y cereales, legumbres y proteína vegetal, verduras, frutas, frutos secos y semillas, salsas, dulces, bebidas (también con alcohol) y platos (paella, cocido, sushi, fajitas…). Los procesados usan los valores de las etiquetas de los productos de súper; el resto, tablas de composición (BEDCA/USDA). Más **Mis alimentos**, que creas tú.
+- **Solo las kcal (a mano):** si ya sabes las kcal (menú del bar, otra app, el envase), las apuntas tal cual, con proteínas, hidratos y grasas si quieres.
+- **Corregir las kcal** de cualquier cosa en la pantalla de resultado (botón ✎): los macros se ajustan en proporción.
+- Si algo no está en la tabla, la app te ofrece **buscarlo en internet** o **poner solo las kcal**.
 - **Lo de siempre:** favoritos (★) y comidas recientes, con un toque.
 - **Editar, repetir, copiar a hoy** cualquier comida, o **copiar todo el día anterior**.
 - **IA opcional** (foto de un plato o descripción libre) con tu clave gratuita de Google Gemini.
@@ -21,12 +24,13 @@ Se maneja con cuatro pestañas abajo: **Hoy** (el día, tus comidas, agua, ejerc
 **Seguimiento**
 - **Bienvenida:** la primera vez pregunta sexo, edad, peso, altura, % de grasa (opcional), embarazo o lactancia, ejercicio semanal (días, tipo y duración), día a día, objetivo y ritmo. Recomienda kcal y macros y te deja **poner tu propia cifra**: te dice qué le parece (ritmo de cambio de peso, margen de error, mínimos seguros) antes de que elijas.
 - **Cálculo de kcal:** ecuaciones NASEM 2023 (agua doblemente marcada) con un nivel de actividad continuo, ajuste por masa magra si das tu % de grasa, ecuaciones de crecimiento hasta los 18 años, embarazo y lactancia. Déficit del 0,5–1 % del peso por semana y superávit del 0,25–0,5 %, con topes de seguridad. En Ajustes → «Cómo calculo tus kcal» está explicado con las fuentes.
-- **Objetivo editable:** kcal, proteínas, hidratos y grasas.
+- **Objetivo editable:** kcal, proteínas, hidratos y grasas. Es tu **límite diario fijo**.
+- **Gasto total aproximado y balance:** aparte del límite, la app estima lo que gastas cada día (reposo y día a día + ejercicio apuntado + pasos de más) y te dice tu balance (déficit o superávit), con el desglose al tocarlo. En Ajustes puedes volver a sumar el ejercicio al objetivo si lo prefieres.
 - **Micronutrientes (desplegable):** fibra, azúcares, grasa saturada, sal, calcio, hierro, potasio, magnesio y vitaminas C, D y B12.
 - **Qué me falta hoy:** kcal que quedan, nutrientes que faltan con ideas concretas, y avisos de sal, azúcar o grasa saturada.
 - **Resumen de la semana:** totales, días en objetivo, medias y los contras que más se repiten.
 - **Peso:** gráfico, tendencia y propuesta de ajuste del objetivo si no vas al ritmo esperado.
-- **Ejercicio y pasos:** captura de Hevy (lee duración, volumen, series y kcal si entrenaste con reloj) o entreno a mano, y pasos del día. Las kcal son **estimaciones** con tu peso, el tiempo y la intensidad. Por defecto se suma el 75 % a tu objetivo del día (objetivo base sin entrenos + lo que gastas), o se puede dejar solo informativo en Ajustes.
+- **Ejercicio y pasos:** captura de Hevy (lee duración, volumen, series y kcal si entrenaste con reloj) o entreno a mano, y pasos del día. Las kcal son **estimaciones** con tu peso, el tiempo y la intensidad. Por defecto van a tu «gasto total aproximado» (el objetivo no cambia); en Ajustes puedes hacer que se sume el 75 % a tu objetivo del día.
 - **Agua:** vasos, objetivo según tu peso y **recordatorio** (dentro de la app, notificación y avisos diarios en tu calendario).
 - **Racha** de días seguidos apuntando.
 - **Pros y contras** de cada cosa, **modo claro/oscuro**, **exportar a Excel (CSV)** y copia de seguridad.
