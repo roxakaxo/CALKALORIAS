@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CALKALORIAS</title>
 <meta name="description" content="Calculadora de calorías para el móvil: código de barras, platos caseros por ingredientes y diario. Gratis y sin registro.">
-<meta name="theme-color" id="themeColor" content="#1f5a3c">
-<script>try{const t=localStorage.getItem('calkalorias.tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<meta name="theme-color" id="themeColor" content="#0b0d10">
+<script>(()=>{let t='dark';try{const v=localStorage.getItem('calkalorias.tema');if(v==='light'||v==='auto')t=v}catch{}document.documentElement.dataset.theme=t})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -14,144 +14,413 @@
 <meta name="apple-mobile-web-app-title" content="CALKALORIAS">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap">
 <style>
-/* VOICE: directo y cercano, de cocina; números grandes y claros
-   IDEA: la etiqueta de información nutricional de un envase
-   PICTURE: la etiqueta del día (kcal enormes, reglas negras gruesas) y la semana en barras
-   COLOUR and TYPE: envase verde hoja, etiqueta blanca, tomate de acento; Archivo 900 + 400
-   LAYOUT: una columna de móvil (máx. 560px): etiqueta del día, añadir, resultado, diario, ajustes */
-:root{color-scheme:light dark;--pkg:light-dark(#1f5a3c,#0b2017);--lab:light-dark(#fff,#141a16);--ink:light-dark(#121412,#eef2ee);--mut:light-dark(#596059,#a0aaa3);--tint:light-dark(#eef3ef,#1f2823);--line:light-dark(#d5ddd7,#33403a);--acc:#d33b1b;--pro:light-dark(#1b7445,#74d6a1);--con:light-dark(#c03418,#ff9478)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* CALKALORIAS v10 · estilo deportivo
+   Noche (por defecto): negro + verde lima · Día: gris muy claro + blanco, mismo lima
+   Títulos: Archivo cursiva 900 en mayúsculas · Texto: la fuente del móvil */
+:root{color-scheme:dark;
+  --bg:light-dark(#f1f3f5,#0b0d10);--card:light-dark(#fff,#15181d);--card2:light-dark(#f3f5f7,#1c2026);
+  --ink:light-dark(#111418,#f2f4f7);--mut:light-dark(#5b6470,#8d95a3);--line:light-dark(#e2e6ea,#262b32);
+  --acc:light-dark(#b9f12e,#c6ff3d);--on-acc:#0b0d10;--acc-t:light-dark(#4a7c09,#c6ff3d);--acc-soft:light-dark(#eefbcf,#c6ff3d1c);
+  --ring:light-dark(#8fd000,#c6ff3d);--pro:light-dark(#2e7d14,#9be15d);--con:light-dark(#d33a3a,#ff6b6b);
+  --cp:light-dark(#0a7fc0,#5ac8fa);--cc:light-dark(#b98500,#ffd60a);--cg:light-dark(#dc3158,#ff5c7a);
+  --agua:light-dark(#0a7fc0,#5ac8fa);--fire:light-dark(#d9620b,#ff9f43);--fire-bg:light-dark(#fff1e4,#2a170b);
+  --sh:light-dark(#10182814,#0000);
+  --pkg:var(--bg);--lab:var(--card);--tint:var(--card2);
+  --dsp:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=auto]{color-scheme:light dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--pkg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:560px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 12px 40px}
-.lab{background:var(--lab);border-radius:6px;padding:16px;box-shadow:0 12px 32px #0004}
-.lab h2{font:900 clamp(26px,7vw,32px)/1.05 Archivo,system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.r8{border-top:9px solid var(--ink)}.r4{border-top:4px solid var(--ink)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--acc);color:#fff;text-decoration:none}
-.btn.sec{background:var(--tint);color:var(--ink)}.btn:disabled{opacity:.45;cursor:default}
-:focus-visible,.btn:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
-.hid{display:none!important}.tip{font-size:14px;color:var(--mut);margin:0}
-a{color:inherit;text-underline-offset:3px}
+a{color:var(--acc-t);text-underline-offset:3px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hid{display:none!important}
+.vh,.vh-in{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
+.tip{font-size:14px;color:var(--mut);margin:0}
+:focus-visible{outline:3px solid var(--acc-t);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* Pestañas: Hoy · Añadir · Progreso · Ajustes */
-.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* Vistas */
 [data-vw]{display:none}
 body[data-vista=hoy] [data-vw=hoy],body[data-vista=add] [data-vw=add],body[data-vista=prog] [data-vw=prog],body[data-vista=cfg] [data-vw=cfg]{display:block}
-.wrap>section+section{margin-top:12px!important}
-.lab h2{font-size:24px;line-height:1.1}
-.ah{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
+body[data-vista=hoy] .dnav,body[data-vista=hoy] .duo{display:flex}
+.wrap>section+section,.wrap>section+.duo,.wrap>.duo+section{margin-top:12px}
+
+/* Cabecera */
+.top{padding:6px 2px 12px}
+.tb{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.brand{margin:0 0 2px;font:900 italic 12px/1 var(--dsp);letter-spacing:.14em;color:var(--acc-t);text-transform:uppercase;font-stretch:90%}
+.top h1{margin:0;font:900 italic clamp(24px,8vw,36px)/1 var(--dsp);white-space:nowrap;text-transform:uppercase;letter-spacing:.01em;font-stretch:88%}
+.tba{display:flex;gap:8px;align-items:center;padding-bottom:2px}
+.th{flex:none;width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 1px 2px var(--sh)}
+.th svg{width:20px;height:20px}.th[aria-current=page]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.th .sun{display:none}
+:root[data-theme=dark] .th .sun{display:block}:root[data-theme=dark] .th .moon{display:none}
+@media (prefers-color-scheme:dark){:root[data-theme=auto] .th .sun{display:block}:root[data-theme=auto] .th .moon{display:none}}
+.rpill{display:inline-flex;align-items:center;gap:4px;height:42px;padding:0 12px;border-radius:14px;border:0;background:var(--fire-bg);color:var(--fire);font:800 15px/1 var(--dsp);cursor:pointer}
+.dnav{align-items:center;gap:6px;margin:8px 0 0;color:var(--mut)}
+.dnav button{width:34px;height:34px;border:0;border-radius:10px;background:var(--card2);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.dnav button:disabled{opacity:.3;cursor:default}
+.dnav span{font-weight:700;font-size:15px;color:var(--ink);padding:0 4px}
+
+/* Tarjetas */
+.lab{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 1px 3px var(--sh),0 8px 24px var(--sh)}
+.lab h2{margin:0 0 8px;font:800 13px/1.3 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.ah{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
 .ah h2{margin:0}
-.hv{font-size:15px;color:var(--mut);white-space:nowrap;text-align:right}.hv b{font:900 24px/1 Archivo,system-ui,sans-serif;color:var(--ink)}
-.ico{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--tint);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}
-.ico svg{width:20px;height:20px}
+.hv{font-size:14px;color:var(--mut);white-space:nowrap;text-align:right}.hv b{font:800 20px/1 var(--dsp);color:var(--ink)}
+.sub{font:800 12px/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin:8px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.sub:first-child{border-top:0;padding-top:0;margin-top:0}
+.r8,.r4{border-top:1px solid var(--line);margin:10px 0}
+.ico{flex:none;width:38px;height:38px;border:0;border-radius:12px;background:var(--card2);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}
+.ico svg{width:19px;height:19px}
 .fn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
 .sb{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:grid;gap:10px}
-.sb>h3{font:700 12px/1.3 Archivo,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--lab);border-top:1px solid var(--line);box-shadow:0 -8px 24px #0003;padding:0 6px env(safe-area-inset-bottom)}
-.nav>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.nav button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:62px;border:0;background:none;color:var(--mut);font-size:12px;font-weight:700;cursor:pointer;padding:6px 2px}
+.sb>h3{font:800 12px/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin:0}
+.empty{color:var(--mut);margin:4px 0}
+
+/* Botones y formularios */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:48px;border:0;border-radius:14px;padding:10px 18px;font-weight:800;font-size:15px;cursor:pointer;background:var(--acc);color:var(--on-acc);text-decoration:none;transition:transform .08s}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.btns .btn{flex:1 1 auto}
+.pan,.stack{display:grid;gap:12px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.r2s .btn{padding:10px 8px;font-size:15px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:520px){.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.krow{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px}
+.fld{display:grid;gap:5px;font-size:14px;font-weight:700}
+.fld small{font-weight:400;color:var(--mut)}
+.in{width:100%;min-height:48px;border:1.5px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;font-size:16px;font-weight:400}
+.in:focus{border-color:var(--acc-t);outline:none}
+.in::placeholder{color:var(--mut);opacity:.85}
+textarea.in{min-height:92px;resize:vertical}
+select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+.cf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--acc-t);flex:none}
+.sr{display:flex;gap:10px;align-items:center}
+.st{flex:1;font-size:15px;color:var(--mut);margin:0;min-height:1.5em}
+.st.err{color:var(--con)}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin:4px 0 0}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.call{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px;font-size:15px}
+.call .btn.sec{background:var(--card)}
+.vasos+.arow,.arow{display:flex;gap:8px}.arow .btn{flex:1}
+.est{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--card2);color:var(--mut);vertical-align:middle}
+.badge{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--card2);color:var(--mut);margin-left:8px;text-transform:uppercase;letter-spacing:.04em}
+.badge.on{background:var(--acc);color:var(--on-acc)}
+
+/* Desplegables */
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+.mic>summary,.gas>summary,.fbx>summary,.cd>summary{display:flex;align-items:center;gap:12px;min-height:52px}
+.mic>summary::after,.gas>summary::after,.fbx>summary::after,.cd>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px auto;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg);transition:transform .2s}
+.mic[open]>summary::after,.gas[open]>summary::after,.fbx[open]>summary::after,.cd[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.mic summary>span,.fbx summary>span{flex:1}
+.mic summary small,.fbx summary small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:2px}
+.mic{border-top:1px solid var(--line)}
+.mic .tip{margin:8px 0 12px}
+
+/* Hoy · anillo */
+.hr{display:flex;align-items:center;gap:18px}
+.ring{position:relative;width:148px;height:148px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}
+.ring .rt{stroke:var(--card2)}
+.ring .ra{stroke:var(--ring);stroke-linecap:round;transition:stroke-dasharray .6s ease}
+.ring.zero .ra{opacity:0}
+.ring.over .ra{stroke:var(--con)}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.rc b{font:900 36px/1 var(--dsp);letter-spacing:-.02em;font-stretch:92%}
+.rc span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.ring.over .rc span{color:var(--con)}
+.kst{flex:1;display:grid;gap:10px}
+.kst>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--mut)}
+.kst b{font:800 20px/1 var(--dsp);color:var(--ink)}
+.kst .kg{border-top:1px dashed var(--line);padding-top:10px}
+.kex{margin:10px 0 0}.kex:empty{display:none}
+.mcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.mc b{display:block;font:800 17px/1.1 var(--dsp)}.mc b small{font:500 12px system-ui,sans-serif;color:var(--mut)}
+.mc span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:3px 0 6px}
+.bar{height:8px;background:var(--card2);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pro);border-radius:8px;transition:width .5s ease}
+.mc.p .bar i{background:var(--cp)}.mc.c .bar i{background:var(--cc)}.mc.g .bar i{background:var(--cg)}
+.bar.over i,.mc .bar.over i{background:var(--con)}
+.bar.lim i{background:var(--mut)}.bar.lim.over i{background:var(--con)}
+.gas{margin-top:14px;border-top:1px solid var(--line)}
+.gas>summary{padding:8px 0 2px}
+.gas2{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gas2 small{display:block;font-size:12px;color:var(--mut)}
+.gas2 b{font:800 20px/1.15 var(--dsp)}
+.gasl{list-style:none;margin:4px 0 8px;padding:0}
+.gasl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.gasl li b{white-space:nowrap}
+.gasl li.t{font-weight:800;border-top:2px solid var(--ink)}
+.gasl small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.gas .tip{margin:0 0 10px}
+.gr{border-top:1px solid var(--line);margin-top:6px}
+.goal{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;width:100%;border:0;background:none;color:var(--mut);cursor:pointer;padding:12px 0 0;min-height:44px;font-size:14px;text-align:left}
+.goal b{color:var(--ink)}.gm{font-size:13px}
+.goal u{margin-left:auto;text-decoration:none;font-weight:800;color:var(--acc-t)}
+.lg{display:none}
+.gf{display:grid;gap:10px;padding:12px 0 4px}
+
+/* Comidas */
+.mg{border-top:1px solid var(--line)}
+.mg:first-child{border-top:0}
+.mh{display:flex;align-items:center;gap:12px;min-height:60px}
+.mh .mi{width:42px;height:42px;border-radius:14px;background:var(--card2);display:grid;place-items:center;font-size:21px;flex:none}
+.mh b{flex:1;font-size:16px}.mh .num{font:800 16px var(--dsp)}
+.mg.vac .mh b{color:var(--mut);font-weight:600}.mg.vac .mh .num{display:none}
+.madd{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--acc-soft);color:var(--acc-t);font:700 22px/1 system-ui,sans-serif;cursor:pointer;padding:0}
+.mg.flash{animation:mfl 1.4s ease}
+@keyframes mfl{from{background:var(--acc-soft)}to{background:transparent}}
+.en{margin:0 0 6px 54px;border-top:1px dashed var(--line)}
+.en summary{display:flex;justify-content:space-between;gap:12px;min-height:46px;align-items:center}
+.en summary small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en summary span:first-child{overflow-wrap:anywhere;flex:1;font-size:15px}.en summary span:last-child{flex:none;color:var(--mut);font-size:14px}
+.en .eb{padding:0 0 14px;display:grid;gap:10px;font-size:15px}
+.en .eb p{margin:0}
+.ebt{display:flex;flex-wrap:wrap;gap:6px}.ebt .btn{min-height:38px;padding:6px 12px;font-size:13px;border-radius:10px}
+.cpall{margin-top:12px;width:100%}
+
+/* Agua y movimiento (resumen) */
+.duo{gap:12px;margin-top:12px}
+.t2{flex:1;position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 1px 3px var(--sh),0 8px 24px var(--sh)}
+.t2[data-open]{border-color:var(--acc-t)}
+.t2b{display:grid;gap:2px;width:100%;text-align:left;border:0;background:none;padding:14px 14px 14px;cursor:pointer;border-radius:22px}
+.t2h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding-right:34px}
+.t2b>b{font:900 26px/1.1 var(--dsp);margin-top:6px}
+.t2b>small{font-size:12.5px;color:var(--mut)}
+.t2g{display:flex;gap:3px;margin-top:8px;flex-wrap:wrap}.t2g i{width:10px;height:15px;border-radius:2px 2px 4px 4px;background:var(--card2)}.t2g i.on{background:var(--agua)}
+.t2p{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:var(--acc-soft);color:var(--acc-t);font:700 20px/1 system-ui,sans-serif;cursor:pointer;padding:0}
+.t2.ag .t2p{background:color-mix(in srgb,var(--agua) 16%,transparent);color:var(--agua)}
+.agua,.gasto{border-color:var(--acc-t)}
+.vasos{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:12px}
+.vaso{width:31px;height:44px;border:0;padding:4px 3px;background:none;cursor:pointer}
+.vaso svg{width:100%;height:100%;display:block}
+.vaso path{fill:none;stroke:var(--mut);stroke-width:1.6}
+.vaso.on path{fill:var(--agua);stroke:var(--agua)}
+.entl .mr{grid-template-columns:minmax(0,1fr) auto auto;font-size:15px;border-top:1px solid var(--line)}
+.entl small{color:var(--mut);font-size:13px}
+.entl .btn{min-height:38px;padding:6px 12px;font-size:14px}
+
+/* Qué me falta */
+.falta{background:var(--acc-soft);border-color:transparent;box-shadow:none}
+.fbx>summary{min-height:44px}
+.fbx summary h2{margin:0;color:var(--acc-t)}
+.fbx summary .fi{font-size:22px;flex:none}
+.fbx summary small{color:var(--ink);font-size:14px}
+.fl{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:10px;font-size:15px}
+.fl li{border-top:1px solid var(--line);padding-top:10px}
+.fl li:first-child{border-top:0;padding-top:0}
+.fl b{display:block}
+.fl .ok{color:var(--pro)}.fl .warn{color:var(--con)}
+.micc{padding-top:4px;padding-bottom:4px}.micc .mic{border-top:0}
+
+/* Filas con barra (micros, mis alimentos…) */
+.mr{display:grid;grid-template-columns:6.4em minmax(0,1fr) 6.8em;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.mr:first-child{border-top:0}.mr>span:last-child{text-align:right}
+.mic .mr{grid-template-columns:7.2em minmax(0,1fr) 8.6em;font-size:14px}
+.mic .mr small{font-size:12px;color:var(--mut);font-weight:400}
+
+/* Añadir */
+.add{background:none;border:0;box-shadow:none;padding:0}
+.addfor{font-size:14px;color:var(--mut);margin:0 2px 10px}
+.addfor b{color:var(--acc-t)}
+.srch{background:var(--card);border:2px solid var(--acc-t);border-radius:20px;padding:6px;box-shadow:0 1px 3px var(--sh),0 8px 24px var(--sh)}
+.sbox{display:flex;align-items:center;gap:8px;padding:0 6px 0 10px}
+.sbox svg{width:22px;height:22px;flex:none;color:var(--mut)}
+.sbox .in{border:0;background:none;padding:10px 4px;min-height:48px;font-size:17px}
+.sbox .in:focus{border:0}
+.sbx{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:var(--card2);color:var(--mut);font-size:16px;cursor:pointer}
+.sug{display:grid;gap:2px;padding:4px 0 2px;border-top:1px solid var(--line);margin-top:2px}
+.sug button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:10px 10px;border-radius:12px;cursor:pointer;min-height:52px}
+.sug button:hover,.sug button:focus-visible{background:var(--card2)}
+.sug b{font-weight:700;font-size:15px}.sug small{display:block;color:var(--mut);font-size:12.5px}
+.sug .sp{width:30px;height:30px;border-radius:50%;background:var(--acc-soft);color:var(--acc-t);display:grid;place-items:center;font:700 18px/1 system-ui,sans-serif}
+.sug .mine{color:var(--acc-t);font-weight:700}
+#lMore{padding:8px 8px 6px;border-top:1px solid var(--line);margin-top:2px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.tiles button{display:grid;justify-items:start;gap:1px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;box-shadow:0 1px 3px var(--sh),0 8px 24px var(--sh);min-height:112px}
+.tiles i{font-style:normal;width:42px;height:42px;border-radius:14px;background:var(--card2);display:grid;place-items:center;font-size:21px;margin-bottom:10px}
+.tiles b{font-size:15px}.tiles small{font-size:12.5px;color:var(--mut)}
+.tiles button[aria-selected=true]{border:2px solid var(--acc-t);padding:13px;background:var(--acc-soft)}
+.pan{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 1px 3px var(--sh),0 8px 24px var(--sh)}
+.pan>.ph{margin:0;font:900 italic 20px/1.1 var(--dsp);text-transform:uppercase;font-stretch:90%}
+#quick{margin-top:18px}
+#quick .ah{margin:0 4px 8px}
+.qk{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:4px 12px;box-shadow:0 1px 3px var(--sh),0 8px 24px var(--sh)}
+.qk button{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 0;cursor:pointer;min-height:62px}
+.qk button:first-child{border-top:0}
+.qk .qic{width:42px;height:42px;border-radius:14px;background:var(--card2);display:grid;place-items:center;font-size:18px}
+.qk .fv .qic{background:var(--acc-soft);color:var(--acc-t)}
+.qk b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.qk small{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qk .qp{width:32px;height:32px;border-radius:50%;background:var(--acc-soft);color:var(--acc-t);display:grid;place-items:center;font:700 20px/1 system-ui,sans-serif}
+#recL{display:flex;gap:8px;overflow-x:auto;background:none;border:0;box-shadow:none;padding:0 0 6px}
+#recL button{flex:none;max-width:72%;display:grid;text-align:left;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);min-height:52px;cursor:pointer}
+#recL button.fv{border-color:var(--acc-t);background:var(--acc-soft)}
+#recL b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#recL span{font-size:12px;color:var(--mut)}
+.srl{display:grid;gap:6px}
+.srl button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card2);cursor:pointer;min-height:58px}
+.srl img,.srl i{width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;display:block}
+.srl small{display:block;color:var(--mut);font-size:12px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.pv{width:100%;max-height:300px;object-fit:cover;border-radius:14px;display:block}
+.scan{position:relative;border-radius:14px;overflow:hidden;background:#000}
+.scan video{display:block;width:100%;max-height:340px;object-fit:cover}
+.scan .aim{position:absolute;left:12%;right:12%;top:50%;height:2px;background:var(--acc);box-shadow:0 0 0 1px #0008;pointer-events:none}
+.scan .btn{position:absolute;right:8px;bottom:8px}
+.ir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 44px;gap:6px;align-items:start;margin-bottom:8px;border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--card2)}
+.ir .in{background:var(--card)}
+.ir .rn{grid-column:1/3;grid-row:1}.ir .x{grid-column:3;grid-row:1}.ir .rg{grid-column:1;grid-row:2}.ir .ru{grid-column:2;grid-row:2;padding:10px 8px}
+.ir .x{width:44px;height:48px;border:0;border-radius:12px;background:var(--card);cursor:pointer;font-size:22px;line-height:1;color:var(--mut)}
+.ir .h{grid-column:1/-1;font-size:13px;color:var(--mut);margin:0 2px}
+.ir .h:empty{display:none}.ir .h.miss{color:var(--con)}
+.ir .k,.ir .w{grid-column:1/-1}
+
+/* Resultado */
+.res{margin-top:12px;border:2px solid var(--acc-t)}
+.res .meta{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-t);margin:0 0 4px}
+.rh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.res h2{font:900 italic 24px/1.1 var(--dsp);text-transform:none;letter-spacing:0;color:var(--ink);margin:0;font-stretch:92%}
+.rh img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#fff;flex:none}
+.rk{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:6px 0 4px}
+.rk .l{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.rk b{font:900 56px/.95 var(--dsp);letter-spacing:-.02em;color:var(--acc-t);font-stretch:92%}
+.rm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.rm div{padding:10px 12px;background:var(--card2);border-radius:14px}
+.rm b{display:block;font:800 18px/1.2 var(--dsp);letter-spacing:0;text-transform:none;color:var(--ink);margin-top:2px}
+.rm div:nth-child(1){box-shadow:inset 3px 0 var(--cp)}.rm div:nth-child(2){box-shadow:inset 3px 0 var(--cc)}.rm div:nth-child(3){box-shadow:inset 3px 0 var(--cg)}
+.it{border-top:1px solid var(--line);padding:12px 0}.it:first-child{border-top:0}
+.ih{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ih b{font-size:16px}.ih span{flex:none}
+.ig{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0;font-size:14px;color:var(--mut)}
+.ig label{display:flex;align-items:center;gap:6px}
+.ig .in{width:5.4em;padding:8px 10px;min-height:42px}
+.ig select.in{width:auto;max-width:10em;padding:8px 30px 8px 10px}
+.ikw{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ek{border:0;background:var(--card2);color:var(--ink);border-radius:10px;min-width:34px;min-height:34px;font-size:15px;cursor:pointer;padding:0 8px}
+.ek[aria-expanded=true]{background:var(--acc);color:var(--on-acc)}
+.kedit{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0;font-size:14px;color:var(--mut)}
+.kedit label{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}.kedit .in{width:6em;padding:8px 10px;min-height:42px}
+.qh{margin:0}.qh:empty{display:none}
+.pc{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:14.5px}
+.pc li{padding-left:1.4em;position:relative}
+.pc li::before{position:absolute;left:0;font-weight:900}
+.pc .p::before{content:"+";color:var(--pro)}.pc .c::before{content:"−";color:var(--con)}
+.sum{font-size:15px;margin:12px 0 6px}
+.res .call{margin-top:12px}
+.ml{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:16px 0 14px}
+.ml legend{font-weight:800;font-size:14px;margin-bottom:8px;padding:0}
+.ml label{position:relative}
+.ml input{position:absolute;opacity:0;inset:0}
+.ml span{display:inline-flex;align-items:center;min-height:42px;padding:6px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:14.5px;font-weight:700;cursor:pointer}
+.ml input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.ml input:focus-visible+span{outline:3px solid var(--acc-t);outline-offset:2px}
+.ml>div{flex-basis:100%}.mlw{display:flex;flex-wrap:wrap;gap:6px}
+.mlx{min-height:42px;padding:6px 14px;border-radius:12px;border:1.5px dashed var(--mut);background:none;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--mut)}
+
+/* Progreso */
+.wkh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding-top:12px;font-size:15px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:150px;margin-top:10px}
+.wk button{display:grid;grid-template-rows:minmax(0,1fr) auto;border:0;background:none;padding:0;cursor:pointer;color:var(--mut);font-size:12px}
+.wk .bw{position:relative;border-bottom:1px solid var(--line)}
+.wk .b{position:absolute;bottom:0;left:22%;right:22%;background:var(--acc);border-radius:8px 8px 3px 3px}
+.wk .over .b{background:var(--con)}
+.wk .gl{position:absolute;left:0;right:0;border-top:2px dashed var(--mut);opacity:.6;pointer-events:none}
+.wk .dl{display:block;margin:6px auto 0;padding:2px 7px;border-radius:8px;white-space:nowrap;font-weight:600}
+.wk .sel .dl{background:var(--ink);color:var(--card);font-weight:800}
+.racha{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;padding:6px 12px 6px 10px;border-radius:12px;background:var(--fire-bg);color:var(--fire);font-size:14px;font-weight:800}
+.racha svg{width:18px;height:18px}
+.obx{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
+.fig{color:var(--ink)}
+
+/* Ajustes */
+.cfg{padding:4px 16px}
+.cd{border-top:1px solid var(--line)}
+.cd:first-of-type{border-top:0}
+.cd>summary{min-height:58px;font-weight:700;font-size:16px}
+.cd>summary .ci{width:36px;height:36px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:18px;flex:none}
+.cd .stack{padding:0 0 16px;font-size:15px}
+.cd p{margin:0}
+.cd ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.foot{color:var(--mut);font-size:12.5px;margin:18px 4px 0;text-align:center}
+
+/* Barra de abajo */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:0 10px env(safe-area-inset-bottom)}
+.nav>div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center}
+.nav button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:68px;border:0;background:none;color:var(--mut);font-size:11.5px;font-weight:800;cursor:pointer;padding:6px 2px;letter-spacing:.02em}
 .nav svg{width:24px;height:24px}
-.nav button[aria-current=page]{color:var(--ink)}.nav button[aria-current=page] svg{color:var(--acc)}
-.nav .nadd svg{width:32px;height:32px;margin-top:-4px;padding:6px;border-radius:50%;background:var(--acc);color:#fff!important}
+.nav button[aria-current=page]{color:var(--acc-t)}
+.nav .fab{width:58px;height:58px;border-radius:18px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;margin-top:-22px;box-shadow:0 8px 22px color-mix(in srgb,var(--acc) 45%,transparent)}
+.nav .fab svg{width:28px;height:28px}
+.nav .nadd[aria-current=page] .fab{outline:3px solid color-mix(in srgb,var(--acc) 35%,transparent);outline-offset:3px}
+
+/* Aviso flotante */
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 8px 8px 16px;border-radius:14px;display:flex;gap:8px;align-items:center;width:max-content;max-width:calc(100vw - 24px);box-shadow:0 8px 24px #0006;z-index:9;font-size:15px;font-weight:600}
+.toast button{background:none;border:0;color:light-dark(#c6ff3d,#3f6c06);font-weight:900;min-height:44px;padding:0 10px;cursor:pointer}
+
+/* Bienvenida */
+.ob{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 14px 28px}
+.obw{max-width:560px;margin:0 auto}
+.obk{color:var(--acc-t);font-size:12px;margin:4px 4px 6px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.obw>h2{color:var(--ink);font:900 italic clamp(28px,8vw,38px)/1.05 var(--dsp);margin:0 4px 16px;text-transform:uppercase;font-stretch:88%;text-wrap:balance}
+.obs{display:grid;gap:14px}
+.obs h3{font:900 italic 20px/1.15 var(--dsp);text-transform:uppercase;margin:0;font-stretch:90%}
+.obs .ml{margin:0}
+.gc{display:grid;gap:8px}
+.gc label{position:relative;display:block;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;background:var(--card2)}
+.gc input{position:absolute;opacity:0}
+.gc label:has(input:checked){border-color:var(--acc-t);background:var(--acc-soft);box-shadow:inset 0 0 0 1px var(--acc-t)}
+.gc label:has(input:focus-visible){outline:3px solid var(--acc-t);outline-offset:2px}
+.gc label:has(input:disabled){opacity:.45;cursor:default}
+.gc b{display:block;font-size:16px}.gc span{font-size:14px;color:var(--mut)}
+.obr{display:flex;align-items:baseline;gap:10px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.obr b{font:900 clamp(56px,17vw,72px)/.9 var(--dsp);letter-spacing:-.02em;color:var(--acc-t);font-stretch:92%}
+.obnav{display:flex;gap:8px;margin-top:16px}.obnav .btn{flex:1}
+.obskip{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;cursor:pointer;font-size:15px}
+.obs small{font-weight:400;color:var(--mut)}
+.obr2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;color:var(--mut);margin:-4px 0 0}
+.obmia{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.obmia h4{margin:0;font:900 italic 18px/1.2 var(--dsp);text-transform:uppercase}
+.obca li.w{color:var(--con);font-weight:700}
 </style>
 </head>
 <body data-vista="hoy">
 <div class="wrap">
 
 <header class="top">
-<style>
-.top{color:#fff;padding:2px 4px 12px}
-.th-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.top h1{font:900 clamp(28px,8.5vw,40px)/1.1 Archivo,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
-.th{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid #ffffff59;background:#ffffff1f;color:#fff;cursor:pointer;display:grid;place-items:center}
-.th svg{width:22px;height:22px}.th .sun{display:none}
-:root[data-theme=dark] .th .sun{display:block}:root[data-theme=dark] .th .moon{display:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .th .sun{display:block}:root:not([data-theme=light]) .th .moon{display:none}}
-.top p{margin:8px 0 0;font-size:16px;color:#ffffffde;max-width:36ch}
-.racha{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:4px 12px 4px 8px;border-radius:999px;background:var(--tint);font-size:14px;font-weight:700}
-.racha svg{width:18px;height:18px;color:#e8772e}
-</style>
-<div class="th-row"><h1>CALKALORIAS</h1><button class="th" id="thBtn" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button></div>
-
+<div class="tb"><div><p class="brand">CALKALORIAS</p><h1 id="vT">Hoy</h1></div>
+<div class="tba"><button class="rpill hid" id="rPill" type="button" data-nav="prog" aria-label="Racha de días apuntando">🔥 <span id="rPillN">0</span></button><button class="th" id="thBtn" type="button" aria-label="Cambiar a modo día" aria-pressed="true"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><button class="th" id="cfgBtn" type="button" data-nav="cfg" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></div>
+<div class="dnav" data-vw="hoy"><button id="prev" type="button" aria-label="Día anterior">‹</button><span id="dayLbl">Hoy</span><button id="next" type="button" aria-label="Día siguiente">›</button></div>
 </header>
 
 <section class="lab day" data-vw="hoy" aria-labelledby="dayT">
-<style>
-.dnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-6px -6px 6px}
-.dnav button{width:44px;height:44px;border:0;border-radius:50%;background:var(--tint);font-size:24px;line-height:1;cursor:pointer}
-.dnav button:disabled{opacity:.3;cursor:default}
-.dnav span{font-weight:700;font-size:15px}
-.kc{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:8px 0}
-.kc .l{font-weight:900;font-size:18px}
-.kc b{display:block;font:900 clamp(52px,16vw,72px)/.92 Archivo,system-ui,sans-serif;letter-spacing:-.02em}
-.kc small{font-size:15px;color:var(--mut);text-align:right;line-height:1.35}
-.bar{height:10px;background:var(--tint);border-radius:5px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--pro);border-radius:5px;transition:width .5s ease}
-.bar.over i{background:var(--con)}
-.kbar{margin:0 0 12px}
-.mr{display:grid;grid-template-columns:6.2em minmax(0,1fr) 6.8em;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--ink);font-size:15px}
-.mr:first-child{border-top:0}.mr>span:last-child{text-align:right}
-.wkh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding-top:12px;font-size:15px}
-.wkh b{flex:none}.wkh span{color:var(--mut);font-size:14px;text-align:right}
-.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:136px;margin-top:8px}
-.wk button{display:grid;grid-template-rows:minmax(0,1fr) auto;border:0;background:none;padding:0;cursor:pointer;color:var(--mut);font-size:13px}
-.wk .bw{position:relative;border-bottom:2px solid var(--ink)}
-.wk .b{position:absolute;bottom:0;left:24%;right:24%;background:var(--ink);border-radius:3px 3px 0 0}
-.wk .over .b{background:var(--con)}
-.wk .gl{position:absolute;left:0;right:0;border-top:2px dashed var(--mut);pointer-events:none}
-.wk .dl{display:block;margin:5px auto 0;padding:1px 7px;border-radius:999px;white-space:nowrap}
-.wk .sel .dl{background:var(--ink);color:var(--lab);font-weight:700}
-.gr{border-top:1px solid var(--ink);margin-top:12px;padding-top:4px}
-.goal{border:0;background:none;color:var(--mut);cursor:pointer;padding:8px 0;min-height:44px;font-size:15px;text-align:left}
-.goal u{color:var(--ink);text-underline-offset:3px}
-.lg{display:inline-block;width:20px;border-top:2px dashed var(--mut);vertical-align:middle;margin:0 2px}
-.goal{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;width:100%}
-.goal b{color:var(--ink)}.gm{font-size:14px}
-.gf{display:grid;gap:10px;padding:8px 0 12px}
-.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media(min-width:520px){.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.mic{border-top:1px solid var(--ink)}
-.mic summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;cursor:pointer;list-style:none;font-size:15px}
-.mic summary::-webkit-details-marker{display:none}
-.mic summary::after{content:"+";font-weight:900;font-size:20px;flex:none}
-.mic[open] summary::after{content:"−"}
-.mic summary small{display:block;color:var(--mut);font-size:13px;font-weight:400}
-.mic .mr{grid-template-columns:7.2em minmax(0,1fr) 8.6em;font-size:14px;border-top:1px solid var(--line)}
-.mic .mr small{font-size:12px;color:var(--mut);font-weight:400}
-.bar.lim i{background:var(--mut)}.bar.lim.over i{background:var(--con)}
-.mic .tip{margin:8px 0 12px}
-.gas{border-top:1px solid var(--ink);margin-top:12px}
-.gas summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:58px;padding:6px 0}
-.gas summary::-webkit-details-marker{display:none}
-.gas summary::after{content:"+";font-weight:900;font-size:20px;flex:none}
-.gas[open] summary::after{content:"−"}
-.gas2{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.gas2 small{display:block;font-size:13px;color:var(--mut)}
-.gas2 b{font:900 22px/1.15 Archivo,system-ui,sans-serif}
-.gasl{list-style:none;margin:0 0 8px;padding:0}
-.gasl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
-.gasl li b{white-space:nowrap}
-.gasl li.t{font-weight:900;border-top:2px solid var(--ink)}
-.gasl small{display:block;color:var(--mut);font-size:13px;font-weight:400}
-.gas .tip{margin:0 0 12px}
-</style>
-<div class="dnav"><button id="prev" type="button" aria-label="Día anterior">‹</button><span id="dayLbl">Hoy</span><button id="next" type="button" aria-label="Día siguiente">›</button></div>
-<h2 id="dayT" style="font-size:clamp(24px,7vw,32px)">Información nutricional</h2>
-<div class="r8"></div>
-<div class="kc"><div><span class="l">Calorías</span><b id="kTot" class="num">0</b></div><small id="kRest">de 2000 kcal<br>quedan 2000</small></div>
-<div class="bar kbar" id="kBar"><i></i></div>
+<h2 id="dayT" class="vh-in">Resumen del día</h2>
+<div class="hr">
+<div class="ring" id="kRing"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52"/><circle class="ra" id="kArc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="0 100"/></svg><div class="rc"><b id="kLeft" class="num">2.000</b><span id="kLeftL">kcal quedan</span></div></div>
+<div class="kst"><div><span>Comido</span><b id="kTot" class="num">0</b></div><div><span id="kGoalL">Límite</span><b id="kGoal" class="num">2.000</b></div></div>
+</div>
+<p id="kRest" class="vh-in" aria-live="polite">de 2000 kcal<br>quedan 2000</p>
+<div class="bar kbar hid" id="kBar"><i></i></div>
 <p class="tip kex" id="kExtra"></p>
+<div id="macros" class="mcs"></div>
 <details class="gas" id="gasBox"><summary><span class="gas2"><span><small>Gasto total aprox.</small><b id="bGas" class="num">—</b><small>ver desglose</small></span><span><small>Balance</small><b id="bBal" class="num">—</b><small id="bBalL"></small></span></span></summary>
 <ul class="gasl" id="gasList"></ul><p class="tip" id="gasNote"></p></details>
-<div class="r4"></div>
-<div id="macros"></div>
-<details class="mic" id="micBox"><summary><span><b>Micronutrientes y más</b><small id="micSum"></small></span></summary><div id="micList"></div><p class="tip" id="micNote"></p></details>
 <div class="gr">
-<button class="goal" id="goalBtn" type="button"><span><span id="goalL">Objetivo</span> <i class="lg" aria-hidden="true"></i> <b id="goalV" class="num">2000</b> kcal/día</span><span class="gm num" id="goalM"></span><u>cambiar</u></button>
+<button class="goal" id="goalBtn" type="button"><span><span id="goalL">Objetivo</span>: <b id="goalV" class="num">2000</b> kcal</span><span class="gm num" id="goalM"></span><u>Cambiar</u></button>
 <form id="goalF" class="gf hid" novalidate>
 <div class="g4"><label class="fld">kcal/día<input class="in" id="gK" inputmode="numeric"></label><label class="fld">Proteínas (g)<input class="in" id="gP" inputmode="numeric"></label><label class="fld">Hidratos (g)<input class="in" id="gC" inputmode="numeric"></label><label class="fld">Grasas (g)<input class="in" id="gG" inputmode="numeric"></label></div>
 <p class="tip" id="gSum"></p>
@@ -162,63 +431,23 @@ body[data-vista=hoy] [data-vw=hoy],body[data-vista=add] [data-vw=add],body[data-
 </section>
 
 <section class="lab diary" data-vw="hoy" aria-labelledby="dT">
-<style>
-.mg{border-top:1px solid var(--ink);padding:0 0 4px}
-.mg:first-child{border-top:4px solid var(--ink)}
-.mh{display:flex;align-items:center;gap:10px;min-height:50px}
-.mh b{flex:1;font-size:17px}.mh .num{color:var(--mut);font-size:15px}
-.mg.vac .mh b{color:var(--mut)}
-.madd{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--ink);padding:0}
-.mg.flash{animation:mfl 1.4s ease}
-@keyframes mfl{from{background:var(--tint)}to{background:transparent}}
-.en{border-top:1px solid var(--line);margin-left:14px}
-.en summary small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.en summary{display:flex;justify-content:space-between;gap:12px;min-height:48px;align-items:center;cursor:pointer;list-style:none}
-.en summary::-webkit-details-marker{display:none}
-.en summary span:first-child{overflow-wrap:anywhere;flex:1}.en summary span:last-child{flex:none}
-.en .eb{padding:0 0 14px;display:grid;gap:10px;font-size:15px}
-.en .eb p{margin:0}
-.empty{color:var(--mut);margin:4px 0}
-.ebt{display:flex;flex-wrap:wrap;gap:6px}.ebt .btn{min-height:40px;padding:8px 14px;font-size:14px}
-.cpall{margin-top:12px;width:100%}
-</style>
 <div class="ah"><h2 id="dT">Comidas</h2><span class="hv"><b id="dTot" class="num">0</b> kcal</span></div>
 <div id="dList"><p class="empty">Cargando tu diario…</p></div>
 </section>
 
-<section class="lab agua" data-vw="hoy" aria-labelledby="aguaT">
-<style>
-:root{--agua:light-dark(#1f6fb8,#6db3f2)}
-.agua,.falta,.peso{margin-top:16px}
-.vasos{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:12px}
-.vaso{width:31px;height:44px;border:0;padding:4px 3px;background:none;cursor:pointer}
-.vaso svg{width:100%;height:100%;display:block}
-.vaso path{fill:none;stroke:var(--mut);stroke-width:1.6}
-.vaso.on path{fill:var(--agua);stroke:var(--agua)}
-.arow{display:flex;gap:8px}.arow .btn{flex:1}
-.fl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px;font-size:15px}
-.fl li{border-top:1px solid var(--line);padding-top:10px}
-.fl li:first-child{border-top:0;padding-top:0}
-.fl b{display:block}
-.fl .ok{color:var(--pro)}.fl .warn{color:var(--con)}
-</style>
+<div class="duo" data-vw="hoy">
+<div class="t2 ag" id="t2Agua"><button type="button" class="t2b" id="tAgua" aria-expanded="false" aria-controls="aguaSec"><span class="t2h">💧 Agua</span><b class="num" id="tAguaV">0 L</b><small id="tAguaM">de 2 L</small><span class="t2g" id="tAguaG" aria-hidden="true"></span></button><button type="button" class="t2p" id="tAguaMas" aria-label="Sumar un vaso de agua">+</button></div>
+<div class="t2 mv" id="t2Mov"><button type="button" class="t2b" id="tMov" aria-expanded="false" aria-controls="gastoSec"><span class="t2h">🏃 Movimiento</span><b class="num" id="tMovV">0</b><small id="tMovM">kcal · pasos y entrenos</small></button><button type="button" class="t2p" id="tMovMas" aria-label="Apuntar pasos o un entreno">+</button></div>
+</div>
+<section class="lab agua hid" id="aguaSec" data-vw="hoy" aria-labelledby="aguaT">
 <div class="ah"><h2 id="aguaT">Agua</h2><span class="hv"><b id="aguaV" class="num" style="color:var(--agua)">0 L</b> <span id="aguaM">de 2 L</span></span></div>
 <div class="vasos" id="vasos"></div>
 <div class="arow"><button class="btn sec" id="aguaMenos" type="button">− Vaso</button><button class="btn" id="aguaMas" type="button">+ Vaso</button></div>
 <div class="fn"><p class="tip" id="aguaRec"></p><button type="button" class="ico" data-go="agua" aria-label="Ajustes del agua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
 </section>
 
-<section class="lab gasto" data-vw="hoy" aria-labelledby="gastoT">
-<style>
-.gasto{margin-top:16px}
-.est{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--mut);vertical-align:middle}
-.entl .mr{grid-template-columns:minmax(0,1fr) auto auto;font-size:15px;border-top:1px solid var(--line)}
-.entl .mr:first-child{border-top:1px solid var(--line)}
-.entl small{color:var(--mut);font-size:13px}
-.entl .btn{min-height:40px;padding:6px 12px;font-size:14px}
-.kex{margin:-4px 0 10px}.kex:empty{display:none}
-</style>
-<div class="ah"><h2 id="gastoT">Ejercicio y pasos</h2><span class="hv"><b id="gastoV" class="num" style="color:var(--acc)">≈ 0</b> kcal</span></div>
+<section class="lab gasto hid" id="gastoSec" data-vw="hoy" aria-labelledby="gastoT">
+<div class="ah"><h2 id="gastoT">Ejercicio y pasos</h2><span class="hv"><b id="gastoV" class="num" style="color:var(--acc-t)">≈ 0</b> kcal</span></div>
 <p class="tip" id="gastoInfo"></p>
 <div class="sb"><h3>Pasos</h3>
 <div class="cf"><input class="in" id="pasosIn" inputmode="numeric" autocomplete="off" placeholder="p. ej. 8500" aria-label="Pasos del día"><button class="btn sec" id="pasosOk" type="button">Guardar</button></div>
@@ -241,93 +470,45 @@ body[data-vista=hoy] [data-vw=hoy],body[data-vista=add] [data-vw=add],body[data-
 </section>
 
 <section class="lab falta" data-vw="hoy" aria-labelledby="faltaT">
-<style>
-.fbx summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:48px}
-.fbx summary::-webkit-details-marker{display:none}
-.fbx summary::after{content:"+";font-weight:900;font-size:22px;flex:none}
-.fbx[open] summary::after{content:"−"}
-.fbx summary h2{margin:0}
-.fbx summary small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
-.fbx .fl{margin:14px 0 2px}
-</style>
-<details class="fbx" id="faltaBox"><summary><span><h2 id="faltaT">Qué me falta hoy</h2><small id="faltaS"></small></span></summary>
+<details class="fbx" id="faltaBox"><summary><span class="fi" aria-hidden="true">💡</span><span><h2 id="faltaT">Qué me falta hoy</h2><small id="faltaS"></small></span></summary>
 <ul class="fl" id="faltaL"></ul></details>
 </section>
 
+<section class="lab micc" data-vw="hoy" aria-label="Micronutrientes">
+<details class="mic" id="micBox"><summary><span><b>Micronutrientes y más</b><small id="micSum"></small></span></summary><div id="micList"></div><p class="tip" id="micNote"></p></details>
+</section>
+
 <section class="lab add" data-vw="add" aria-labelledby="addT">
-<style>
-.add,.res,.diary,.cfg{margin-top:16px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--tint);border-radius:999px;padding:4px;margin:10px 0 16px}
-.tabs button{min-height:44px;border:0;border-radius:999px;background:none;font-weight:700;font-size:14px;padding:0 4px;cursor:pointer;color:var(--mut)}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--lab)}
-.pan,.stack{display:grid;gap:12px}
-.sub{font:700 12px/1.3 Archivo,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:6px 0 0;padding-top:14px;border-top:1px solid var(--line)}
-.sub:first-child{border-top:0;padding-top:0;margin-top:0}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.r2s .btn{padding:10px 8px;font-size:15px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.fld{display:grid;gap:5px;font-size:14px;font-weight:700}
-.in{width:100%;min-height:44px;border:1.5px solid var(--line);background:var(--tint);border-radius:10px;padding:10px 12px;font-size:16px;font-weight:400}
-textarea.in{min-height:92px;resize:vertical}
-.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.pv{width:100%;max-height:300px;object-fit:cover;border-radius:10px;display:block}
-.scan{position:relative;border-radius:10px;overflow:hidden;background:#000}
-.scan video{display:block;width:100%;max-height:340px;object-fit:cover}
-.scan .aim{position:absolute;left:12%;right:12%;top:50%;height:2px;background:var(--acc);box-shadow:0 0 0 1px #fff8;pointer-events:none}
-.scan .btn{position:absolute;right:8px;bottom:8px}
-.cf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.sr{display:flex;gap:10px;align-items:center}
-.st{flex:1;font-size:15px;color:var(--mut);margin:0;min-height:1.5em}
-.st.err{color:var(--con)}
-.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin:4px 0 0}
-.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
-.call{background:var(--tint);border-radius:10px;padding:12px;display:grid;gap:10px;font-size:15px}
-.call .btn.sec{background:var(--lab)}
-.ir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 44px;gap:6px;align-items:start;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;padding:8px}
-.ir .rn{grid-column:1/3;grid-row:1}.ir .x{grid-column:3;grid-row:1}.ir .rg{grid-column:1;grid-row:2}.ir .ru{grid-column:2;grid-row:2;padding:10px 8px}
-.ir .x{width:44px;height:44px;border:0;border-radius:10px;background:var(--tint);cursor:pointer;font-size:22px;line-height:1}
-.ir .h{grid-column:1/-1;font-size:13px;color:var(--mut);margin:0 2px}
-.ir .h:empty{display:none}.ir .h.miss{color:var(--con)}
-.ir .k,.ir .w{grid-column:1/-1}
-.btns{display:flex;flex-wrap:wrap;gap:8px}.btns .btn{flex:1 1 auto}
-</style>
-<h2 id="addT">Añadir comida</h2>
-<p class="tip" id="addFor" style="margin-bottom:4px"></p>
-<style>
-.qk-t{font-size:14px;font-weight:700;margin:8px 0 6px}
-.qk{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
-.qk button{flex:none;max-width:72%;display:grid;text-align:left;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--lab);min-height:52px;cursor:pointer;scroll-snap-align:start}
-.qk b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qk span{font-size:12px;color:var(--mut)}
-.qk .fv{border-color:var(--ink)}
-.srl{display:grid;gap:6px}
-.srl button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--lab);cursor:pointer;min-height:58px}
-.srl img,.srl i{width:44px;height:44px;object-fit:contain;border-radius:6px;background:#fff;display:block}
-.srl small{display:block;color:var(--mut);font-size:12px}
-.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
-.qrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
-.chk input{width:22px;height:22px;accent-color:var(--acc);flex:none}
-</style>
-<div id="quick" class="hid"><p class="qk-t sub" style="border:0;padding-top:4px">Lo de siempre</p><div class="qk" id="qk"></div></div>
-<div class="tabs" role="tablist" aria-label="Cómo añadir">
-<button type="button" role="tab" data-t="foto" aria-selected="true">Foto y código</button>
-<button type="button" role="tab" data-t="texto" aria-selected="false">Escribir</button>
-<button type="button" role="tab" data-t="receta" aria-selected="false">Plato casero</button>
+<h2 id="addT" class="vh-in">Añadir comida</h2>
+<p class="addfor" id="addFor"></p>
+<form id="labF" class="srch" novalidate role="search">
+<div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input class="in" id="lN" autocomplete="off" enterkeyhint="search" placeholder="Busca: hamburguesa de pollo, huevos…" aria-label="Busca un alimento o producto" aria-controls="sug"><button type="button" class="sbx hid" id="lClr" aria-label="Borrar búsqueda">✕</button></div>
+<div class="sug hid" id="sug" aria-label="Sugerencias"></div>
+<div class="stack hid" id="lMore">
+<p class="tip" id="lH">Si está en la tabla de la app (más de 400 alimentos y platos), basta con la cantidad. Si no, copia los datos de la etiqueta.</p>
+<div class="btns hid" id="lAlt"><button class="btn sec" type="button" id="lWeb">Buscar en internet</button><button class="btn sec" type="button" id="lKm">Poner solo las kcal</button></div>
+<div class="qrow"><label class="fld">Cantidad<input class="in" id="lG" inputmode="decimal" placeholder="125"></label><label class="fld">En<select class="in" id="lU"><option value="g">gramos (o ml)</option><option value="ud">unidades</option></select></label></div>
+<label class="fld hid" id="lGUw">Cuánto tiene 1 unidad (g o ml)<input class="in" id="lGU" inputmode="decimal" placeholder="mira el envase"></label>
+<details class="mic" id="lEt"><summary><span><b>Datos de la etiqueta</b><small>Si no está en la tabla o quieres usar los de tu envase (por 100 g o 100 ml)</small></span></summary>
+<div class="stack" style="padding-bottom:12px">
+<label class="fld">kcal por 100 g<input class="in" id="lK" inputmode="decimal" placeholder="etiqueta"></label>
+<div class="g3"><label class="fld">Proteínas<input class="in" id="lP" inputmode="decimal" placeholder="g/100 g"></label><label class="fld">Hidratos<input class="in" id="lC" inputmode="decimal" placeholder="g/100 g"></label><label class="fld">Grasas<input class="in" id="lF" inputmode="decimal" placeholder="g/100 g"></label></div>
+<div class="g4"><label class="fld">Azúcares<input class="in" id="lAz" inputmode="decimal" placeholder="g"></label><label class="fld">G. saturada<input class="in" id="lSat" inputmode="decimal" placeholder="g"></label><label class="fld">Fibra<input class="in" id="lFib" inputmode="decimal" placeholder="g"></label><label class="fld">Sal<input class="in" id="lSal" inputmode="decimal" placeholder="g"></label></div>
+<label class="chk"><input type="checkbox" id="lSave">Guardar en «Mis alimentos» para la próxima vez</label>
+</div></details>
+<button class="btn">Calcular kcal</button>
+<p class="st" id="stLab"></p>
+</div>
+</form>
+<div class="tiles" role="tablist" aria-label="Otras formas de añadir">
+<button type="button" role="tab" data-t="foto" aria-selected="false" aria-controls="p-foto"><i aria-hidden="true">📷</i><b>Foto del plato</b><small>La IA lo calcula</small></button>
+<button type="button" role="tab" data-t="codigo" aria-selected="false" aria-controls="p-codigo"><i aria-hidden="true">▥</i><b>Código de barras</b><small>Productos envasados</small></button>
+<button type="button" role="tab" data-t="receta" aria-selected="false" aria-controls="p-receta"><i aria-hidden="true">🍲</i><b>Plato casero</b><small>Por ingredientes</small></button>
+<button type="button" role="tab" data-t="kcal" aria-selected="false" aria-controls="p-kcal"><i aria-hidden="true">✏️</i><b>Solo las kcal</b><small>Las pones tú</small></button>
 </div>
 
-<div class="pan" id="p-foto" role="tabpanel">
-<p class="sub">Producto envasado</p>
-<button class="btn" id="scanBtn" type="button">Escanear código de barras</button>
-<div class="row2 r2s">
-<label class="btn sec"><input class="vh" type="file" accept="image/*" id="fCode">Foto del código</label>
-<label class="btn sec"><input class="vh" type="file" accept="image/*" id="fTab">Foto de la tabla</label>
-</div>
-<div id="scanBox" class="scan hid"><video id="vid" playsinline muted autoplay></video><i class="aim"></i><button class="btn sec" id="scanX" type="button">Cerrar cámara</button></div>
-<form id="codeF" class="cf"><input class="in" id="codeIn" inputmode="numeric" autocomplete="off" placeholder="o escribe el código" aria-label="Código de barras"><button class="btn sec">Buscar</button></form>
-<p class="st" id="stCode"></p>
-<p class="tip">Kcal, Nutri-Score y grado de procesado salen de <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, una base de datos abierta y gratuita. Necesita internet.</p>
-
-<p class="sub">Plato o comida sin código</p>
+<div class="pan hid" id="p-foto" role="tabpanel">
+<p class="ph">Foto del plato</p>
 <div class="stack hid" id="fotoAI">
 <div class="row2">
 <label class="btn"><input class="vh" type="file" accept="image/*" capture="environment" id="fCam">Foto del plato</label>
@@ -340,48 +521,33 @@ textarea.in{min-height:92px;resize:vertical}
 </div>
 <div class="call" id="fotoNoAI"><span>Para sacar las kcal de un plato con una foto hace falta la IA opcional (gratis con tu clave de Google, en Ajustes). Sin ella, mételo por ingredientes y te lo calculo con la tabla.</span>
 <div class="btns"><button class="btn sec" type="button" data-go="receta">Plato casero</button><button class="btn sec" type="button" data-go="cfg">Activar la IA</button></div></div>
-</div>
-
-<div class="pan hid" id="p-texto" role="tabpanel">
-<p class="sub">Escribirlo tú</p>
-<div class="stack ai hid">
+<div class="stack ai hid"><p class="sub">O descríbelo</p>
 <label class="fld">¿Qué has comido?<textarea class="in" id="desc" placeholder="p. ej. 2 huevos fritos, una tostada con aceite y un café con leche"></textarea></label>
 <button class="btn" id="goTexto" type="button">Estimar con IA</button>
 <div class="sr"><p class="st" id="stTexto"></p><button class="btn sec stop hid" type="button">Parar</button></div>
-<p class="or">o a mano, con la etiqueta o la tabla</p>
+
 </div>
-<form id="labF" class="stack" novalidate>
-<label class="fld">Alimento o producto<input class="in" id="lN" list="foods" autocomplete="off" placeholder="p. ej. plátano, 2 huevos, yogur griego…"></label>
-<p class="tip" id="lH">Si está en la tabla de la app (más de 400 alimentos y platos), basta con la cantidad. Si no, copia los datos de la etiqueta.</p>
-<div class="btns hid" id="lAlt"><button class="btn sec" type="button" id="lWeb">Buscar en internet</button><button class="btn sec" type="button" id="lKm">Poner solo las kcal</button></div>
-<div class="qrow"><label class="fld">Cantidad<input class="in" id="lG" inputmode="decimal" placeholder="125"></label><label class="fld">En<select class="in" id="lU"><option value="g">gramos (o ml)</option><option value="ud">unidades</option></select></label></div>
-<label class="fld hid" id="lGUw">Cuánto tiene 1 unidad (g o ml)<input class="in" id="lGU" inputmode="decimal" placeholder="mira el envase"></label>
-<details class="mic" id="lEt"><summary><span><b>Datos de la etiqueta</b><small>Si no está en la tabla o quieres usar los de tu envase (por 100 g o 100 ml)</small></span></summary>
-<div class="stack" style="padding-bottom:12px">
-<label class="fld">kcal por 100 g<input class="in" id="lK" inputmode="decimal" placeholder="etiqueta"></label>
-<div class="g3"><label class="fld">Proteínas<input class="in" id="lP" inputmode="decimal" placeholder="g/100 g"></label><label class="fld">Hidratos<input class="in" id="lC" inputmode="decimal" placeholder="g/100 g"></label><label class="fld">Grasas<input class="in" id="lF" inputmode="decimal" placeholder="g/100 g"></label></div>
-<div class="g4"><label class="fld">Azúcares<input class="in" id="lAz" inputmode="decimal" placeholder="g"></label><label class="fld">G. saturada<input class="in" id="lSat" inputmode="decimal" placeholder="g"></label><label class="fld">Fibra<input class="in" id="lFib" inputmode="decimal" placeholder="g"></label><label class="fld">Sal<input class="in" id="lSal" inputmode="decimal" placeholder="g"></label></div>
-<label class="chk"><input type="checkbox" id="lSave">Guardar en «Mis alimentos» para la próxima vez</label>
-</div></details>
-<button class="btn">Calcular</button>
-<p class="st" id="stLab"></p>
-</form>
-<p class="sub" id="kmSub">Solo las kcal (a mano)</p>
-<form id="kmF" class="stack" novalidate>
-<p class="tip">Cuando ya sabes las kcal (del menú, de otra app, del envase…) y no quieres buscar nada.</p>
-<div class="krow"><label class="fld">Qué es<input class="in" id="kmN" autocomplete="off" placeholder="p. ej. menú del bar"></label><label class="fld">kcal en total<input class="in" id="kmK" inputmode="decimal" placeholder="450"></label></div>
-<details class="mic" id="kmEt"><summary><span><b>Proteínas, hidratos y grasas</b><small>Opcional · en gramos, del total</small></span></summary>
-<div class="g3" style="padding-bottom:12px"><label class="fld">Proteínas<input class="in" id="kmP" inputmode="decimal" placeholder="g"></label><label class="fld">Hidratos<input class="in" id="kmC" inputmode="decimal" placeholder="g"></label><label class="fld">Grasas<input class="in" id="kmG" inputmode="decimal" placeholder="g"></label></div></details>
-<button class="btn">Apuntar estas kcal</button>
-<p class="st" id="stKm"></p>
-</form>
-<p class="sub">Buscar un producto envasado (internet)</p>
+</div>
+
+<div class="pan hid" id="p-codigo" role="tabpanel">
+<p class="ph">Producto envasado</p>
+<button class="btn" id="scanBtn" type="button">Escanear código de barras</button>
+<div class="row2 r2s">
+<label class="btn sec"><input class="vh" type="file" accept="image/*" id="fCode">Foto del código</label>
+<label class="btn sec"><input class="vh" type="file" accept="image/*" id="fTab">Foto de la tabla</label>
+</div>
+<div id="scanBox" class="scan hid"><video id="vid" playsinline muted autoplay></video><i class="aim"></i><button class="btn sec" id="scanX" type="button">Cerrar cámara</button></div>
+<form id="codeF" class="cf"><input class="in" id="codeIn" inputmode="numeric" autocomplete="off" placeholder="o escribe el código" aria-label="Código de barras"><button class="btn sec">Buscar</button></form>
+<p class="st" id="stCode"></p>
+<p class="sub">Buscar por nombre (internet)</p>
 <form id="srF" class="cf"><input class="in" id="srIn" autocomplete="off" placeholder="p. ej. galletas María Gullón" aria-label="Buscar producto por nombre"><button class="btn sec">Buscar</button></form>
 <p class="st" id="stSr"></p>
 <div class="srl" id="srL"></div>
+<p class="tip">Kcal, Nutri-Score y grado de procesado salen de <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, una base de datos abierta y gratuita. Necesita internet.</p>
 </div>
 
 <div class="pan hid" id="p-receta" role="tabpanel">
+<p class="ph">Plato casero</p>
 <div id="recBox" class="hid"><p class="sub" style="border:0;padding-top:0;margin:0 0 8px">Mis recetas</p><div class="qk" id="recL"></div></div>
 <label class="fld">Nombre del plato<input class="in" id="rN" autocomplete="off" placeholder="p. ej. lentejas con chorizo"></label>
 <div><p class="sub" style="margin:0 0 4px">Ingredientes (la receta entera, en crudo)</p><p class="tip" style="margin:0 0 8px">En gramos o en unidades: para lo que se cuenta por piezas (huevos, tomates, cucharadas de aceite…) elijo unidades yo solo.</p>
@@ -393,48 +559,24 @@ textarea.in{min-height:92px;resize:vertical}
 <div class="btns"><button type="button" class="btn sec" id="recSave">Guardar receta</button><button type="button" class="btn sec hid" id="recDel">Borrar receta</button><button type="button" class="btn sec hid" id="recNew">Receta nueva</button></div>
 <div class="sr"><p class="st" id="stRec"></p><button class="btn sec stop hid" type="button">Parar</button></div>
 </div>
+
+<div class="pan hid" id="p-kcal" role="tabpanel">
+<p class="ph">Solo las kcal</p>
+<p class="sub vh-in" id="kmSub">Solo las kcal (a mano)</p>
+<form id="kmF" class="stack" novalidate>
+<p class="tip">Cuando ya sabes las kcal (del menú, de otra app, del envase…) y no quieres buscar nada.</p>
+<div class="krow"><label class="fld">Qué es<input class="in" id="kmN" autocomplete="off" placeholder="p. ej. menú del bar"></label><label class="fld">kcal en total<input class="in" id="kmK" inputmode="decimal" placeholder="450"></label></div>
+<details class="mic" id="kmEt"><summary><span><b>Proteínas, hidratos y grasas</b><small>Opcional · en gramos, del total</small></span></summary>
+<div class="g3" style="padding-bottom:12px"><label class="fld">Proteínas<input class="in" id="kmP" inputmode="decimal" placeholder="g"></label><label class="fld">Hidratos<input class="in" id="kmC" inputmode="decimal" placeholder="g"></label><label class="fld">Grasas<input class="in" id="kmG" inputmode="decimal" placeholder="g"></label></div></details>
+<button class="btn">Apuntar estas kcal</button>
+<p class="st" id="stKm"></p>
+</form>
+</div>
+
+<div id="quick" class="hid"><div class="ah"><h2>Lo de siempre</h2><span class="hv">un toque y listo</span></div><div class="qk" id="qk"></div></div>
 </section>
 
 <section class="lab res hid" id="res" data-vw="add" aria-labelledby="rName">
-<style>
-.res .meta{font-size:14px;color:var(--mut);margin:0 0 4px}
-.rh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
-.rh img{width:64px;height:64px;object-fit:contain;border-radius:8px;background:#fff;flex:none}
-.rk{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:8px 0 6px}
-.rk .l{font-weight:900;font-size:18px}
-.rk b{font:900 clamp(48px,14vw,64px)/.92 Archivo,system-ui,sans-serif;letter-spacing:-.02em}
-.rm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);font-size:14px}
-.rm div{padding:8px 0}.rm b{display:block;font-size:20px;font-weight:900}
-.it{border-top:1px solid var(--ink);padding:12px 0}.it:first-child{border-top:0}
-.ih{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.ih b{font-size:17px}.ih span{flex:none}
-.ig{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0;font-size:14px;color:var(--mut)}
-.ig label{display:flex;align-items:center;gap:6px}
-.ig .in{width:5.2em;padding:8px 10px}
-.ig select.in{width:auto;max-width:9em;padding:8px 6px}
-.krow{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px}
-.ikw{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.ek{border:0;background:var(--tint);color:var(--ink);border-radius:999px;min-width:34px;min-height:34px;font-size:15px;cursor:pointer;padding:0 8px}
-.ek[aria-expanded=true]{background:var(--ink);color:var(--lab)}
-.kedit{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0;font-size:14px;color:var(--mut)}
-.kedit label{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}.kedit .in{width:6em;padding:8px 10px}
-.qh{margin:0}.qh:empty{display:none}
-.pc{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:15px}
-.pc li{padding-left:1.3em;position:relative}
-.pc li::before{position:absolute;left:0;font-weight:900}
-.pc .p::before{content:"+";color:var(--pro)}.pc .c::before{content:"−";color:var(--con)}
-.sum{font-size:16px;margin:12px 0 6px}
-.res .call{margin-top:12px}
-.ml{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:16px 0 14px}
-.ml legend{font-weight:700;font-size:14px;margin-bottom:6px;padding:0}
-.ml label{position:relative}
-.ml input{position:absolute;opacity:0;inset:0}
-.ml span{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--tint);font-size:15px;font-weight:700;cursor:pointer}
-.ml input:checked+span{background:var(--ink);color:var(--lab)}
-.ml input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
-.ml>div{flex-basis:100%}.mlw{display:flex;flex-wrap:wrap;gap:6px}
-.mlx{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px dashed var(--mut);background:none;font-weight:700;font-size:15px;cursor:pointer;color:var(--mut)}
-</style>
 <p class="meta" id="rMeta"></p>
 <div class="rh"><h2 id="rName"></h2><img id="rImg" class="hid" alt=""></div>
 <div class="r8"></div>
@@ -462,7 +604,7 @@ textarea.in{min-height:92px;resize:vertical}
 </section>
 
 <section class="lab peso" data-vw="prog" aria-labelledby="pesoT">
-<h2 id="pesoT">Peso</h2>
+<div class="ah"><h2 id="pesoT">Peso</h2></div>
 <form id="pesoF" class="cf" novalidate><input class="in" id="pesoIn" inputmode="decimal" autocomplete="off" placeholder="Tu peso de hoy (kg)" aria-label="Peso de hoy en kg"><button class="btn">Guardar</button></form>
 <div class="fig" id="pesoFig" style="position:relative;height:180px;margin-top:12px"><svg id="pesoSvg" style="position:absolute;inset:0;width:100%;height:100%" role="img" aria-label="Evolución del peso"></svg></div>
 <p id="pesoTxt" style="margin:8px 0 0"></p>
@@ -471,37 +613,20 @@ textarea.in{min-height:92px;resize:vertical}
 </section>
 
 <section class="lab cfg" id="cfg" data-vw="cfg" aria-labelledby="cT">
-<style>
-.cd{border-top:1px solid var(--ink)}
-.cd:first-of-type{border-top:4px solid var(--ink)}
-.cd summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;cursor:pointer;list-style:none}
-.cd summary::-webkit-details-marker{display:none}
-.cd summary::after{content:"+";font-weight:900;font-size:20px}
-.cd[open] summary::after{content:"−"}
-.cd .stack{padding:0 0 16px;font-size:15px}
-.cd p{margin:0}
-.cd ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.badge{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--mut);margin-left:6px}
-.badge.on{background:var(--pro);color:var(--lab)}
-.foot{color:#ffffffcc;font-size:13px;margin:18px 4px 0;text-align:center}
-.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--lab);padding:8px 8px 8px 16px;border-radius:12px;display:flex;gap:8px;align-items:center;width:max-content;max-width:calc(100vw - 24px);box-shadow:0 8px 24px #0005;z-index:9;font-size:15px}
-.toast button{background:none;border:0;color:var(--lab);text-decoration:underline;font-weight:900;min-height:44px;padding:0 10px;cursor:pointer}
-</style>
-<h2 id="cT">Ajustes</h2>
-<details class="cd" id="thBox" open><summary>Aspecto</summary>
+<h2 id="cT" class="vh-in">Ajustes</h2>
+<details class="cd" id="thBox" open><summary><span class="ci" aria-hidden="true">🎨</span><span>Aspecto</span></summary>
 <div class="stack">
 <fieldset class="ml" id="thSeg" style="margin:0"><legend>Modo de color</legend>
-<label><input type="radio" name="tema" value="auto"><span>Automático</span></label><label><input type="radio" name="tema" value="light"><span>Claro</span></label><label><input type="radio" name="tema" value="dark"><span>Oscuro</span></label>
+<label><input type="radio" name="tema" value="dark"><span>🌙 Noche</span></label><label><input type="radio" name="tema" value="light"><span>☀️ Día</span></label><label><input type="radio" name="tema" value="auto"><span>Automático</span></label>
 </fieldset>
-<p class="tip">«Automático» sigue el modo del móvil. También puedes cambiarlo con el botón de la luna, arriba.</p>
+<p class="tip">«Automático» sigue el modo del móvil. También puedes cambiar entre noche y día con el botón de la luna/sol, arriba.</p>
 </div></details>
-<details class="cd" id="pfBox"><summary>Mi perfil y objetivos</summary>
+<details class="cd" id="pfBox"><summary><span class="ci" aria-hidden="true">👤</span><span>Mi perfil y objetivos</span></summary>
 <div class="stack">
 <p id="pfTxt">Aún no has calculado tu objetivo.</p>
 <div class="btns"><button class="btn" id="pfBtn" type="button">Calcular mi objetivo</button></div>
 </div></details>
-<details class="cd" id="comBox"><summary>Comidas y horarios</summary>
+<details class="cd" id="comBox"><summary><span class="ci" aria-hidden="true">🕒</span><span>Comidas y horarios</span></summary>
 <div class="stack">
 <p class="tip">Al apuntar algo elijo la comida según la hora. Aquí decides cuándo empieza cada una (luego siempre puedes cambiarla a mano).</p>
 <div class="g2" id="comHs"></div>
@@ -512,7 +637,7 @@ textarea.in{min-height:92px;resize:vertical}
 <div class="btns"><button type="button" class="btn sec" id="comReset">Volver a las horas de siempre</button></div>
 <p class="st" id="stCom"></p>
 </div></details>
-<details class="cd" id="metBox"><summary>Cómo calculo tus kcal</summary>
+<details class="cd" id="metBox"><summary><span class="ci" aria-hidden="true">📐</span><span>Cómo calculo tus kcal</span></summary>
 <div class="stack">
 <p><b>1. Lo que gastas al día.</b> Uso las ecuaciones de 2023 de las Academias Nacionales de Ciencias de EE. UU. (NASEM). Salen de miles de mediciones con agua doblemente marcada, el método de referencia para medir el gasto real de una persona en su vida normal. Tienen en cuenta tu sexo, edad, altura, peso y nivel de actividad. Su error típico es de unas ±250 kcal en mujeres y ±340 en hombres (≈ 9 %).</p>
 <p><b>2. Tu nivel de actividad (PAL).</b> Parto de tu día a día (casi todo sentado 1,40 · bastante de pie 1,55 · trabajo físico 1,75) y le sumo tus entrenos según los días, la duración y lo intenso que suele ser cada tipo (en MET). Con ese número me muevo entre los cuatro niveles de la ecuación (inactivo, poco activo, activo y muy activo) sin saltos bruscos.</p>
@@ -525,7 +650,7 @@ textarea.in{min-height:92px;resize:vertical}
 <p><b>9. Lo que de verdad manda: tu peso.</b> Cualquier fórmula es una estimación. Si en 2–3 semanas tu media de peso no va como esperabas, la app te propone subir o bajar 100–200 kcal.</p>
 <p class="tip">Fuentes: NASEM, <a href="https://doi.org/10.17226/26818" target="_blank" rel="noopener">Dietary Reference Intakes for Energy (2023)</a> · Frankenfield et al., J Am Diet Assoc 2005 (Mifflin-St Jeor) · O'Neill et al., Sports Med 2023 (ecuaciones en deportistas) · Deurenberg et al., Br J Nutr 1991 (grasa típica según IMC, edad y sexo) · Pontzer et al., Science 2021 (gasto y edad) · Helms et al., JISSN 2014 (ritmo y proteína en déficit) · Iraki et al., Sports 2019 (superávit) · Morton et al., BJSM 2018 (proteína) · Bauer et al., JAMDA 2013 (PROT-AGE) · IOM 2005 (reparto de macros) · Jensen et al., Circulation 2014 (guía de obesidad) · Matthews et al., Am J Prev Med 2019 (compensación en días de ejercicio).</p>
 </div></details>
-<details class="cd" id="aiBox"><summary><span>IA para fotos de platos<span class="badge" id="aiBadge">apagada</span></span></summary>
+<details class="cd" id="aiBox"><summary><span class="ci" aria-hidden="true">🤖</span><span><span>IA para fotos de platos<span class="badge" id="aiBadge">apagada</span></span></span></summary>
 <div class="stack">
 <p>Opcional. Usa Google Gemini con <b>tu propia clave gratuita</b> (no pide tarjeta). La clave se queda guardada solo en este móvil.</p>
 <p class="tip">Ten en cuenta: en el plan gratuito, Google puede usar las fotos y textos que envíes para mejorar sus productos, y pueden revisarlos personas. El cupo gratuito es limitado y se renueva cada día.</p>
@@ -535,7 +660,7 @@ textarea.in{min-height:92px;resize:vertical}
 <p class="st" id="stKey"></p>
 <label class="fld">Modelo (se elige solo)<input class="in" id="gModel" autocomplete="off" spellcheck="false" placeholder="automático"></label>
 </div></details>
-<details class="cd" id="aguaBox"><summary>Agua y recordatorio</summary>
+<details class="cd" id="aguaBox"><summary><span class="ci" aria-hidden="true">💧</span><span>Agua y recordatorio</span></summary>
 <div class="stack">
 <div class="row2"><label class="fld">Objetivo diario (ml)<input class="in" id="agMeta" inputmode="numeric" placeholder="automático"></label><label class="fld">Tamaño del vaso<select class="in" id="agVaso"><option value="200">200 ml</option><option value="250">250 ml</option><option value="330">330 ml</option><option value="500">500 ml (botella)</option></select></label></div>
 <p class="tip" id="agAuto"></p>
@@ -545,23 +670,23 @@ textarea.in{min-height:92px;resize:vertical}
 <p class="st" id="stAg"></p>
 <p class="tip">Con la app abierta o recién usada te aviso yo (y con notificación si la permites). Con el móvil bloqueado y la app cerrada, el navegador no deja que una web avise a una hora fija: para eso pulsa «Añadir avisos al calendario», que crea alarmas diarias en el calendario de tu móvil.</p>
 </div></details>
-<details class="cd" id="gastoBox"><summary>Gasto y ejercicio</summary>
+<details class="cd" id="gastoBox"><summary><span class="ci" aria-hidden="true">🏃</span><span>Gasto y ejercicio</span></summary>
 <div class="stack">
 <fieldset class="ml" id="gModo" style="margin:0"><legend>¿Qué hago con lo que gastas?</legend><label><input type="radio" name="gModo" value="fijo"><span>Objetivo fijo (límite) y gasto aparte</span></label><label><input type="radio" name="gModo" value="dinamico"><span>Sumarlo a mi objetivo</span></label></fieldset>
 <label class="fld">Cuánto sumar del gasto estimado<select class="in" id="gPct"><option value="50">50 % (más prudente)</option><option value="75">75 % (recomendado)</option><option value="100">100 %</option></select></label>
 <label class="fld">Pasos que ya cuenta tu objetivo<input class="in" id="gPB" inputmode="numeric" placeholder="automático"></label>
 <p class="tip" id="gInfo"></p>
 </div></details>
-<details class="cd" id="maBox"><summary>Mis alimentos</summary>
+<details class="cd" id="maBox"><summary><span class="ci" aria-hidden="true">🥫</span><span>Mis alimentos</span></summary>
 <div class="stack"><p class="tip">Los guardas desde «Escribir» marcando «Guardar en Mis alimentos». Luego aparecen al escribir su nombre en cualquier sitio.</p><div id="maL"></div></div></details>
-<details class="cd"><summary>Copia de seguridad</summary>
+<details class="cd"><summary><span class="ci" aria-hidden="true">💾</span><span>Copia de seguridad</span></summary>
 <div class="stack">
 <p>Tu diario vive solo en este móvil. Guarda una copia de vez en cuando por si cambias de teléfono o borras los datos del navegador.</p>
 <div class="btns"><button class="btn sec" id="csvBtn" type="button">Exportar a Excel (CSV)</button></div>
 <div class="btns"><button class="btn" id="expBtn" type="button">Descargar copia</button><label class="btn sec"><input class="vh" type="file" accept="application/json,.json" id="impIn">Restaurar copia</label></div>
 <p class="st" id="stBak"></p>
 </div></details>
-<details class="cd"><summary>Instalar en el móvil</summary>
+<details class="cd"><summary><span class="ci" aria-hidden="true">📲</span><span>Instalar en el móvil</span></summary>
 <div class="stack">
 <p><b>Android (Chrome):</b> menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
 <p><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio».</p>
@@ -571,38 +696,11 @@ textarea.in{min-height:92px;resize:vertical}
 <p class="foot">Cifras aproximadas y orientativas: no sustituyen a un profesional de la nutrición.</p>
 </div>
 <nav class="nav" id="nav" aria-label="Secciones"><div>
-<button type="button" data-nav="hoy" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Hoy</button>
-<button type="button" data-nav="add" class="nadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Añadir</button>
+<button type="button" data-nav="hoy" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Hoy</button>
+<button type="button" data-nav="add" class="nadd" aria-label="Añadir"><span class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
 <button type="button" data-nav="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 17v-5M11 17V7M16 17v-8M21 17V4"/></svg>Progreso</button>
-<button type="button" data-nav="cfg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Ajustes</button>
 </div></nav>
 <div id="ob" class="ob hid" role="dialog" aria-modal="true" aria-labelledby="obT">
-<style>
-.ob{position:fixed;inset:0;z-index:20;background:var(--pkg);overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 12px 28px}
-.obw{max-width:560px;margin:0 auto}
-.obk{color:#ffffffcc;font-size:14px;margin:4px 4px 4px;font-weight:700}
-.obw>h2{color:#fff;font:900 clamp(30px,8.5vw,42px)/1.05 Archivo,system-ui,sans-serif;margin:0 4px 16px;letter-spacing:-.01em;text-wrap:balance}
-.obs{display:grid;gap:14px}
-.obs h3{font:900 22px/1.15 Archivo,system-ui,sans-serif;margin:0}
-.obs .ml{margin:0}
-.gc{display:grid;gap:8px}
-.gc label{position:relative;display:block;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
-.gc input{position:absolute;opacity:0}
-.gc label:has(input:checked){border-color:var(--ink);background:var(--tint);box-shadow:inset 0 0 0 1px var(--ink)}
-.gc label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
-.gc label:has(input:disabled){opacity:.45;cursor:default}
-.gc b{display:block;font-size:17px}.gc span{font-size:14px;color:var(--mut)}
-.obr{display:flex;align-items:baseline;gap:10px;padding:4px 0 8px;border-bottom:9px solid var(--ink)}
-.obr b{font:900 clamp(56px,17vw,76px)/.9 Archivo,system-ui,sans-serif;letter-spacing:-.02em}
-.obx{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
-.obnav{display:flex;gap:8px;margin-top:16px}.obnav .btn{flex:1}
-.obskip{display:block;margin:14px auto 0;background:none;border:0;color:#fff;text-decoration:underline;min-height:44px;cursor:pointer;font-size:15px}
-.obs small{font-weight:400;color:var(--mut)}
-.obr2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;color:var(--mut);margin:-4px 0 0}
-.obmia{display:grid;gap:10px;border-top:1px solid var(--ink);padding-top:14px}
-.obmia h4{margin:0;font:900 18px/1.2 Archivo,system-ui,sans-serif}
-.obca li.w{color:var(--con);font-weight:700}
-</style>
 <div class="obw">
 <p class="obk" id="obStep">Paso 1 de 4</p>
 <h2 id="obT">Vamos a calcular tu objetivo diario</h2>
@@ -1588,10 +1686,13 @@ function renderDay(){
   $('#kTot').textContent=fmt(t.kcal);
   $('#kRest').innerHTML=`límite ${fmt(G)} kcal<br>${rest>=0?'quedan '+fmt(rest):'te pasas '+fmt(-rest)}`;
   $('#kBar').classList.toggle('over',rest<0);$('#kBar i').style.width=Math.min(100,t.kcal/G*100)+'%';
+  $('#kRing').classList.toggle('over',rest<0);$('#kRing').classList.toggle('zero',!(t.kcal>0));$('#kArc').setAttribute('stroke-dasharray',`${G>0?Math.min(100,t.kcal/G*100).toFixed(1):0} 100`);
+  $('#kLeft').textContent=fmt(Math.abs(rest));$('#kLeftL').textContent=rest>=0?'kcal quedan':'kcal de más';
+  $('#kGoal').textContent=fmt(G);$('#kGoalL').textContent=dinamico()?'Objetivo hoy':'Límite';
   const T={p:OD.p,c:OD.c,g:OD.g};
   $('#kExtra').textContent=OD.extra?`Tu objetivo de hoy incluye +${fmt(OD.extra)} kcal por ejercicio y pasos (estimación).`:'';
-  $('#macros').innerHTML=[['p','Proteínas'],['c','Hidratos'],['g','Grasas']].map(([k,l])=>
-    `<div class="mr"><b>${l}</b><div class="bar${t[k]>T[k]*1.1?' over':''}"><i style="width:${T[k]>0?Math.min(100,t[k]/T[k]*100):0}%"></i></div><span class="num">${fmt(t[k])} / ${fmt(T[k])} g</span></div>`).join('');
+  $('#macros').innerHTML=[['p','Proteína'],['c','Hidratos'],['g','Grasas']].map(([k,l])=>
+    `<div class="mc ${k}"><b class="num">${fmt(t[k])}<small> / ${fmt(T[k])} g</small></b><span>${l}</span><div class="bar${t[k]>T[k]*1.1?' over':''}"><i style="width:${T[k]>0?Math.min(100,t[k]/T[k]*100):0}%"></i></div></div>`).join('');
   $('#goalL').textContent=dinamico()?'Objetivo base':'Límite diario';$('#goalV').textContent=fmt(OD.base);$('#goalM').textContent=`P ${fmt(S.obj.p)} · H ${fmt(OD.baseC)} · G ${fmt(S.obj.g)} g`;renderMic();
   const days=[...Array(7)].map((_,i)=>addD(S.day,i-6));
   const kc=days.map(d=>sum(S.entries.filter(e=>e.fecha===d)).kcal);
@@ -1604,6 +1705,8 @@ function renderDay(){
 }
 const pcl=i=>(i.pros?.length||i.contras?.length)?`<ul class="pc">${(i.pros||[]).map(x=>`<li class="p">${esc(x)}</li>`).join('')}${(i.contras||[]).map(x=>`<li class="c">${esc(x)}</li>`).join('')}</ul>`:'';
 const mac=i=>`P ${f1(i.p)} · H ${f1(i.c)} · G ${f1(i.g)} g`;
+const MICO={desayuno:'☕',mediamanana:'🍎',comida:'🍽️',merienda:'🥪',cena:'🌙',picoteo:'🍿'};
+const mIco=k=>MICO[k]||'⭐';
 const mkey=e=>{const c=e.comida;return MEALS.some(m=>m[0]===c)||String(c||'').startsWith('x:')?c:'picoteo'};
 const mmin=ts=>{const d=new Date(ts||0);let m=d.getHours()*60+d.getMinutes();if(m<hm2m(S.comH.desayuno))m+=1440;return m};
 const mOrd=(k,es)=>String(k).startsWith('x:')?Math.min(...es.map(e=>mmin(e.creado))):k==='picoteo'?5000:hm2m(S.comH[k])+(k!=='desayuno'&&hm2m(S.comH[k])<hm2m(S.comH.desayuno)?1440:0);
@@ -1616,9 +1719,9 @@ function renderDiary(){
   const hoy=S.day===today(),G={};for(const e of list){const k=mkey(e);(G[k]=G[k]||[]).push(e)}
   const keys=[...new Set([...COMK,...Object.keys(G)])].sort((a,b)=>mOrd(a,G[a]||[])-mOrd(b,G[b]||[]));
   box.innerHTML=keys.map(k=>{const es=(G[k]||[]).sort((a,b)=>(a.creado||0)-(b.creado||0)),l=mealLabel(k);
-    return `<div class="mg${es.length?'':' vac'}" data-mg="${esc(k)}"><div class="mh"><b>${esc(l)}</b><span class="num">${es.length?fmt(sum(es).kcal)+' kcal':'—'}</span><button type="button" class="madd" data-madd="${esc(k)}" aria-label="Añadir a ${esc(l)}">+</button></div>${es.map(e=>{const fav=isFav(e.nombre),sb=entSub(e);
+    return `<div class="mg${es.length?'':' vac'}" data-mg="${esc(k)}"><div class="mh"><span class="mi" aria-hidden="true">${mIco(k)}</span><b>${esc(l)}</b><span class="num">${es.length?fmt(sum(es).kcal)+' kcal':'—'}</span><button type="button" class="madd" data-madd="${esc(k)}" aria-label="Añadir a ${esc(l)}">+</button></div>${es.map(e=>{const fav=isFav(e.nombre),sb=entSub(e);
       return `<details class="en"><summary><span>${fav?'★ ':''}${esc(e.nombre)}${sb?`<small>${esc(sb)}</small>`:''}</span><span class="num">${fmt(e.kcal)} kcal</span></summary><div class="eb"><p class="tip num">${mac(e)}</p>${(Array.isArray(e.items)?e.items:[]).map(i=>`<div><b>${esc(i.nombre)}</b> <span class="tip num">${esc(qtyTxt(i))} · ${fmt(i.kcal)} kcal</span>${pcl(i)}</div>`).join('')}${e.resumen?`<p>${esc(e.resumen)}</p>`:''}<div class="ebt"><button type="button" class="btn sec" data-ed="${esc(e.id)}">Editar</button><button type="button" class="btn sec" data-cp="${esc(e.id)}">${hoy?'Repetir':'Copiar a hoy'}</button><button type="button" class="btn sec" data-fv="${esc(e.id)}">${fav?'★ Quitar de favoritos':'☆ Favorito'}</button><button type="button" class="btn sec" data-del="${esc(e.id)}">Borrar</button></div></div></details>`}).join('')}</div>`}).join('')
-    +(list.length?'':'<p class="empty" style="margin-top:10px">Toca <b>+</b> en una comida (o «Añadir», abajo) para apuntar algo.</p>')+cp;
+    +(list.length?'':'<p class="empty" style="margin-top:10px">Toca <b>+</b> en una comida (o el botón verde de abajo) para apuntar algo.</p>')+cp;
 }
 function renderAll(){renderDay();renderDiary();renderQuick();renderSemana();renderAgua();renderGasto();renderFalta();renderRacha();fillGastoCfg()}
 
@@ -1642,17 +1745,26 @@ $('#goalF').onsubmit=async e=>{e.preventDefault();const k=Math.round(num($('#gK'
 async function setObj(o){S.obj=o;renderDay();renderPerfil();renderFalta();fillGastoCfg();try{await store.set('obj',o)}catch{toast('No se pudo guardar el objetivo.')}}
 
 /* ---------- Pestañas ---------- */
-function tab(t){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));$$('.pan').forEach(p=>p.classList.toggle('hid',p.id!=='p-'+t))}
-$$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+let labOpen=false;
+function tabSel(t){$$('.tiles [data-t]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));$$('.pan').forEach(p=>p.classList.toggle('hid',p.id!=='p-'+t))}
+function tab(t){if(t==='texto'){labOpen=true;tabSel(null);lMoreUpd();return}tabSel(t);const p=$('#p-'+t);if(p&&document.body.dataset.vista==='add')setTimeout(()=>p.scrollIntoView({block:'nearest',behavior:'smooth'}),30)}
+$$('.tiles [data-t]').forEach(b=>b.onclick=()=>{b.getAttribute('aria-selected')==='true'?tabSel(null):tab(b.dataset.t)});
 $$('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='cfg'){go('cfg');$('#aiBox').open=true;$('#aiBox').scrollIntoView({block:'start'});$('#gKey').focus()}else tab(g)});
 /* ---------- Pestañas: Hoy · Añadir · Progreso · Ajustes ---------- */
-const VISTAS=['hoy','add','prog','cfg'];
+const VISTAS=['hoy','add','prog','cfg'],TIT={hoy:'Hoy',add:'Añadir',prog:'Progreso',cfg:'Ajustes'};
 function go(v,o={}){if(!VISTAS.includes(v))v='hoy';const cur=document.body.dataset.vista;document.body.dataset.vista=v;
-  $$('#nav [data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===v?'page':'false'));
+  $$('#nav [data-nav],#cfgBtn').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===v?'page':'false'));$('#vT').textContent=TIT[v];
   if(o.push!==false&&cur!==v)try{history.pushState({v},'')}catch{}
   if(v==='add')renderAddFor();
   if(!o.keep)window.scrollTo(0,0)}
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;S.mealPre=null;go(b.dataset.nav)});
+$('.top').addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;S.mealPre=null;go(document.body.dataset.vista===b.dataset.nav&&b.dataset.nav==='cfg'?'hoy':b.dataset.nav)});
+/* Agua y movimiento: la tarjeta abre el detalle */
+function panelT(sec,t2,btn,on){const o=on??$(sec).classList.contains('hid');$(sec).classList.toggle('hid',!o);$(btn).setAttribute('aria-expanded',String(o));o?$(t2).setAttribute('data-open',''):$(t2).removeAttribute('data-open');return o}
+$('#tAgua').onclick=()=>{if(panelT('#aguaSec','#t2Agua','#tAgua'))$('#aguaSec').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('#tMov').onclick=()=>{if(panelT('#gastoSec','#t2Mov','#tMov'))$('#gastoSec').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('#tAguaMas').onclick=()=>{setAgua(aguaDe(S.day)+S.aguaCfg.vaso);toast(`+${S.aguaCfg.vaso} ml de agua`,'Deshacer',()=>setAgua(aguaDe(S.day)-S.aguaCfg.vaso))};
+$('#tMovMas').onclick=()=>{panelT('#gastoSec','#t2Mov','#tMov',true);$('#gastoSec').scrollIntoView({block:'start',behavior:'smooth'});$('#pasosIn').focus({preventScroll:true})};
 addEventListener('popstate',e=>go(e.state?.v||'hoy',{push:false}));
 try{history.replaceState({v:'hoy'},'')}catch{}
 function goCfg(box){go('cfg');const d=$(box);if(d){d.open=true;d.scrollIntoView({block:'start'})}}
@@ -1861,8 +1973,32 @@ $('#kmF').onsubmit=e=>{e.preventDefault();const raw=$('#kmK').value.trim(),k=num
   showRes({tipo:'manual',nombre:name,conf:'',items:[{nombre:name,gramos:0,kcal:k,p,c,g,manual:1,pros:[],contras:[]}],resumen:'',
     supuestos:mk>0&&Math.abs(mk-k)>Math.max(40,k*.2)?`Kcal puestas a mano. Ojo: con esos macros saldrían unas ${fmt(mk)} kcal.`:'Kcal puestas a mano.'},'manual')};
 $('#kmK').addEventListener('input',()=>{if($('#kmK').value.trim())st('#stKm','')});
-$('#lWeb').onclick=()=>{const q=$('#lN').value.trim();if(!q)return;$('#srIn').value=q;$('#srF').requestSubmit();$('#srF').scrollIntoView({block:'start',behavior:'smooth'})};
-$('#lKm').onclick=()=>{$('#kmN').value=$('#lN').value.trim();$('#kmF').scrollIntoView({block:'center',behavior:'smooth'});$('#kmK').focus({preventScroll:true})};
+$('#lWeb').onclick=()=>{const q=$('#lN').value.trim();if(!q)return;tabSel('codigo');$('#srIn').value=q;$('#srF').requestSubmit();$('#srF').scrollIntoView({block:'start',behavior:'smooth'})};
+$('#lKm').onclick=()=>{tabSel('kcal');$('#kmN').value=$('#lN').value.trim();$('#kmF').scrollIntoView({block:'center',behavior:'smooth'});$('#kmK').focus({preventScroll:true})};
+/* Buscador con sugerencias de la tabla */
+function searchFoods(q0,n=6){let q=norm(q0).replace(/^\d+([.,]\d+)?\s*(g|gr|gramos|ml|uds?|unidad(es)?)?\s+(de\s+)?/,'');if(q.length<2)return[];
+  const qs=q.replace(/([a-zñ]{3,})s\b/g,'$1'),out=[];
+  for(const f of FOODS){let bs=0;for(const a of f.al){let x=0;const aa=' '+a;
+      if(a===q||a===qs)x=1000;else if(a.startsWith(q)||a.startsWith(qs))x=600-a.length;else if(aa.includes(' '+q)||aa.includes(' '+qs))x=300-a.length;else if((' '+q+' ').includes(' '+a+' '))x=100+a.length;
+      if(x>bs)bs=x}
+    if(bs){if(f.mine)bs+=50;out.push({f,s:bs})}}
+  out.sort((a,b)=>b.s-a.s||a.f.name.length-b.f.name.length);const seen=new Set();return out.filter(x=>!seen.has(x.f.name)&&seen.add(x.f.name)).slice(0,n).map(x=>x.f)}
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+let sugL=[];
+function sugRender(){const v=$('#lN').value,box=$('#sug');sugL=v.trim().length>=2?searchFoods(v):[];
+  if(sugL.length===1&&norm(sugL[0].name)===norm(v))sugL=[];
+  box.classList.toggle('hid',!sugL.length);
+  box.innerHTML=sugL.map((f,i)=>{const u=unidadDe(f.name),bb=esBebida(f.name);return `<button type="button" data-sg="${i}"><span><b>${esc(cap(f.name))}</b><small class="num">${f.mine?'<span class="mine">Mis alimentos · </span>':''}${fmt(f.kcal)} kcal/100 ${bb?'ml':'g'}${u?` · 1 ${esc(u.s)} ≈ ${fmt(f.kcal*u.g/100)} kcal`:''}</small></span><span class="sp" aria-hidden="true">+</span></button>`}).join('')}
+function lMoreUpd(){const v=$('#lN').value.trim();$('#lMore').classList.toggle('hid',!(v||labOpen));$('#lClr').classList.toggle('hid',!v)}
+$('#lN').addEventListener('input',()=>{sugRender();lMoreUpd()});
+$('#lN').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sug').classList.add('hid')}else if(e.key==='Enter'){e.preventDefault();if(sugL.length&&!$('#sug').classList.contains('hid'))sugPick(0);else $('#lG').focus()}});
+function sugPick(i){const f=sugL[i];if(!f)return;const m=$('#lN').value.match(/^\s*(\d+(?:[.,]\d+)?)\s+/);$('#lN').value=f.name;$('#lN').dispatchEvent(new Event('input'));$('#sug').classList.add('hid');
+  if(m&&!$('#lG').value){$('#lG').value=m[1]}
+  $('#lG').focus();$('#lMore').scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('#sug').addEventListener('pointerdown',e=>{if(e.target.closest('[data-sg]'))e.preventDefault()});
+$('#sug').addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b)sugPick(+b.dataset.sg)});
+$('#labF').addEventListener('focusin',e=>{if(e.target!==$('#lN')&&!e.target.closest('#sug'))$('#sug').classList.add('hid')});
+$('#lClr').onclick=()=>{labOpen=false;['#lN','#lG','#lGU','#lK','#lP','#lC','#lF','#lAz','#lSat','#lFib','#lSal'].forEach(id=>$(id).value='');delete $('#lU').dataset.man;$('#lN').dispatchEvent(new Event('input'));$('#lEt').open=false;st('#stLab','');$('#lN').focus()};
 $('#labF').onsubmit=e=>{e.preventDefault();
   const name=$('#lN').value.trim()||'Producto',q=num($('#lG').value),ud=$('#lU').value==='ud',un=unidadDe(name),gu=ud?(un?.g||num($('#lGU').value)):0,fd=findFood(name),kIn=num($('#lK').value);
   const bb=esBebida(name);
@@ -2005,7 +2141,7 @@ $('#saveBtn').onclick=async()=>{if(!R)return;const t=sum(R.items),ed=R.ed;
     if(e.origen==='texto')$('#desc').value='';
     if(e.origen==='manual'){['#kmN','#kmK','#kmP','#kmC','#kmG'].forEach(id=>$(id).value='');$('#kmEt').open=false}
     if(e.origen==='codigo')$('#codeIn').value='';
-    if(e.origen==='etiqueta'&&!ed){['#lN','#lG','#lGU','#lK','#lP','#lC','#lF','#lAz','#lSat','#lFib','#lSal'].forEach(id=>$(id).value='');delete $('#lU').dataset.man;$('#lN').dispatchEvent(new Event('input'));$('#lEt').open=false;st('#stLab','')}
+    if(e.origen==='etiqueta'&&!ed){labOpen=false;['#lN','#lG','#lGU','#lK','#lP','#lC','#lF','#lAz','#lSat','#lFib','#lSal'].forEach(id=>$(id).value='');delete $('#lU').dataset.man;$('#lN').dispatchEvent(new Event('input'));$('#lEt').open=false;st('#stLab','')}
     S.mealPre=null;go('hoy');const mg=$(`#dList [data-mg="${CSS.escape(e.comida)}"]`);if(mg){mg.scrollIntoView({block:'center'});mg.classList.add('flash');setTimeout(()=>mg.classList.remove('flash'),1500)}}};
 $('#dList').addEventListener('click',async e=>{
   const ma=e.target.closest('[data-madd]');if(ma){S.mealPre=ma.dataset.madd;go('add');return}
@@ -2075,7 +2211,7 @@ function renderQuick(){
   const fav=S.favs.map(f=>({...f,fav:true,kcal:sum(f.items||[]).kcal})),seen=new Set(fav.map(f=>norm(f.nombre))),rec=[];
   for(const e of [...S.all].sort((a,b)=>(b.creado||0)-(a.creado||0))){const k=norm(e.nombre);if(seen.has(k))continue;seen.add(k);rec.push(e);if(rec.length>=8)break}
   S.qk=[...fav,...rec];$('#quick').classList.toggle('hid',!S.qk.length);
-  $('#qk').innerHTML=S.qk.map((x,i)=>`<button type="button" class="${x.fav?'fv':''}" data-q="${i}"><b>${x.fav?'★ ':''}${esc(x.nombre)}</b><span class="num">${fmt(x.kcal)} kcal · ${x.fav?'favorito':'reciente'}</span></button>`).join('')}
+  $('#qk').innerHTML=S.qk.map((x,i)=>`<button type="button" class="${x.fav?'fv':''}" data-q="${i}"><span class="qic" aria-hidden="true">${x.fav?'★':'↺'}</span><span><b>${esc(x.nombre)}</b><small class="num">${fmt(x.kcal)} kcal · ${x.fav?'favorito':'reciente'}${x.items?.length===1&&!x.items[0].manual?' · '+esc(qtyTxt(x.items[0])):''}</small></span><span class="qp" aria-hidden="true">+</span></button>`).join('')}
 $('#qk').addEventListener('click',e=>{const b=e.target.closest('[data-q]'),x=b&&S.qk[+b.dataset.q];if(!x)return;
   showRes({tipo:'',nombre:x.nombre,conf:'',items:JSON.parse(JSON.stringify(x.items||[])),resumen:x.resumen||'',supuestos:'Cambia las cantidades si hoy has tomado otra ración.'},'rapido')});
 
@@ -2127,6 +2263,9 @@ function renderAgua(){const ml=aguaDe(S.day),meta=aguaMeta(),v=S.aguaCfg.vaso,n=
   $('#aguaV').textContent=litros(ml);$('#aguaM').textContent=`de ${litros(meta)}${ml>=meta?' · objetivo cumplido':''}`;
   $('#vasos').innerHTML=[...Array(Math.min(24,Math.max(n,on)))].map((_,i)=>`<button type="button" class="vaso${i<on?' on':''}" data-v="${i}" aria-label="${i+1} ${i?'vasos':'vaso'}"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M3.5 3h17l-2.3 25.2a2 2 0 0 1-2 1.8H7.8a2 2 0 0 1-2-1.8z"/></svg></button>`).join('');
   $('#aguaMas').textContent=`+ Vaso (${v} ml)`;
+  $('#tAguaV').textContent=litros(ml);$('#tAguaM').textContent=`de ${litros(meta)}${ml>=meta?' · ¡hecho!':''}`;
+  $('#tAguaG').innerHTML=[...Array(Math.min(12,Math.max(n,on)))].map((_,i)=>`<i${i<on?' class="on"':''}></i>`).join('');
+  $('#tAguaMas').setAttribute('aria-label',`Sumar un vaso de agua (${v} ml)`);
   const r=S.aguaCfg.rec;$('#aguaRec').textContent=r.on?`Recordatorio cada ${String(r.cada).replace('.',',')} h, de ${r.desde}:00 a ${r.hasta}:00.`:'Recordatorio apagado: actívalo en la rueda.'}
 async function setAgua(ml,d=S.day){const prev=aguaDe(d);S.agua[d]=Math.max(0,ml);const lim=addD(today(),-120);for(const k in S.agua)if(k<lim)delete S.agua[k];
   if(ml>prev&&d===today()){S.aguaUlt=Date.now();store.set('aguaUlt',S.aguaUlt)}try{await store.set('agua',S.agua)}catch{}renderAgua();renderFalta()}
@@ -2216,10 +2355,10 @@ function drawPeso(){const s=$('#pesoSvg'),W=s.clientWidth,H=s.clientHeight;if(!W
 const pesoRO=new ResizeObserver(()=>drawPeso());pesoRO.observe($('#pesoFig'));
 
 /* ---------- Racha ---------- */
-function renderRacha(){const fs=new Set(S.all.map(e=>e.fecha)),el=$('#racha'),td=today();if(!fs.size){el.classList.add('hid');return}
+function renderRacha(){const fs=new Set(S.all.map(e=>e.fecha)),el=$('#racha'),td=today();if(!fs.size){el.classList.add('hid');$('#rPill').classList.add('hid');return}
   let d=fs.has(td)?td:addD(td,-1),n=0;while(fs.has(d)){n++;d=addD(d,-1)}
   let best=0,cur=0,prev=null;for(const x of[...fs].sort()){cur=prev&&addD(prev,1)===x?cur+1:1;best=Math.max(best,cur);prev=x}
-  el.classList.remove('hid');
+  el.classList.remove('hid');$('#rPill').classList.toggle('hid',!n);$('#rPillN').textContent=n;$('#rPill').setAttribute('aria-label',`Racha: ${n} ${n===1?'día':'días'} seguidos. Ver progreso`);
   $('#rachaT').textContent=n?`Racha: ${n===1?'1 día':n+' días seguidos'}${!fs.has(td)?' · apunta hoy para no perderla':''}${best>n?` · mejor: ${best}`:''}`:`Apunta algo hoy para empezar una racha${best?` · mejor: ${best}`:''}`}
 
 /* ---------- Leer la tabla nutricional de una foto (sin IA) ---------- */
@@ -2297,6 +2436,8 @@ function renderGasto(){const d=S.day,g=gastoDia(d),a=actDe(d),OD=objDia(d);
   $('#gastoInfo').textContent=dinamico()?(g.total?`Suma a tu objetivo de hoy: +${fmt(OD.extra)} kcal (el ${S.gastoCfg.pct} % del ejercicio y de los pasos por encima de ${fmt(pasosBase())}).`:`Lo que apuntes aquí se suma a tu objetivo del día (el ${S.gastoCfg.pct}\u00a0%).`):'Tu objetivo es un límite fijo: esto se suma a tu «Gasto total aprox.», arriba, en «Hoy».';
   $('#entL').innerHTML=(a.ent||[]).map(e=>`<div class="mr"><span><b>${esc(ACTN(e.tipo))}</b> · ${fmt(e.min)} min${e.fuente==='hevy'?' · Hevy':''}<br><small>${e.reloj?'kcal de tu reloj':'intensidad '+INT[e.int].toLowerCase()} · estimación</small></span><span class="num">≈ ${fmt(e.kcal)} kcal</span><button type="button" class="btn sec" data-ent="${esc(e.id)}">Borrar</button></div>`).join('');
   if(document.activeElement!==$('#pasosIn'))$('#pasosIn').value=a.pasos||'';
+  {const ne=(a.ent||[]).length;$('#tMovV').textContent=g.total?'≈ '+fmt(g.total):'0';
+   $('#tMovM').textContent=g.total||a.pasos?`kcal · ${a.pasos?fmt(a.pasos)+' pasos':'sin pasos'}${ne?` · ${ne} ${ne===1?'entreno':'entrenos'}`:''}`:'kcal · toca para apuntar'}
   $('#pasosInfo').textContent=a.pasos?`${fmt(a.pasos)} pasos ≈ ${fmt(g.pk)} kcal (estimación con ${f1(pesoKg())} kg).`:'Apunta los pasos que marque tu móvil o tu reloj y calculo lo que gastas.'}
 $('#pasosOk').onclick=async()=>{const n=Math.round(num($('#pasosIn').value));if(!(n>=0&&n<=100000)){st('#stGasto','Pon un número de pasos válido.',1);return}
   st('#stGasto','');$('#pasosIn').blur();await saveAct(S.day,{...actDe(S.day),pasos:n});toast(`Pasos guardados: ${fmt(n)} ≈ ${fmt(kcalPasos(n))} kcal (estimación)`)};
@@ -2514,13 +2655,13 @@ function renderPerfil(){const p=S.perfil;
 
 /* ---------- Modo claro / oscuro ---------- */
 const TK='calkalorias.tema',mqDark=matchMedia('(prefers-color-scheme: dark)');
-let theme=(()=>{try{const t=localStorage.getItem(TK);return t==='light'||t==='dark'?t:'auto'}catch{return'auto'}})();
+let theme=(()=>{try{const t=localStorage.getItem(TK);return t==='light'||t==='auto'?t:'dark'}catch{return'dark'}})();
 const isDark=()=>theme==='dark'||(theme==='auto'&&mqDark.matches);
-function applyTheme(){const r=document.documentElement;if(theme==='auto')delete r.dataset.theme;else r.dataset.theme=theme;
-  const d=isDark();$('#themeColor').content=d?'#0b2017':'#1f5a3c';
-  $('#thBtn').setAttribute('aria-pressed',String(d));$('#thBtn').setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro');$('#thBtn').title=d?'Modo claro':'Modo oscuro';
+function applyTheme(){const r=document.documentElement;r.dataset.theme=theme;
+  const d=isDark();$('#themeColor').content=d?'#0b0d10':'#f1f3f5';
+  $('#thBtn').setAttribute('aria-pressed',String(d));$('#thBtn').setAttribute('aria-label',d?'Cambiar a modo día':'Cambiar a modo noche');$('#thBtn').title=d?'Modo día':'Modo noche';
   $$('#thSeg input').forEach(i=>i.checked=i.value===theme)}
-function setTheme(t){theme=t;try{t==='auto'?localStorage.removeItem(TK):localStorage.setItem(TK,t)}catch{}applyTheme()}
+function setTheme(t){theme=t;try{localStorage.setItem(TK,t)}catch{}applyTheme()}
 $('#thBtn').onclick=()=>setTheme(isDark()?'light':'dark');
 $('#thSeg').addEventListener('change',e=>{if(e.target.name==='tema')setTheme(e.target.value)});
 mqDark.addEventListener?.('change',applyTheme);

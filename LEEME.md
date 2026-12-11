@@ -2,7 +2,13 @@
 
 App web instalable (PWA). No depende de Claude ni de ninguna suscripción. Tu diario se guarda en el propio móvil.
 
-Se maneja con cuatro pestañas abajo: **Hoy** (el día, tus comidas, agua, ejercicio y qué te falta), **Añadir**, **Progreso** (semana, racha y peso) y **Ajustes**.
+Diseño deportivo con **modo noche** (negro y verde lima, el de por defecto) y **modo día** (claro). Se cambia con el botón de la luna/sol, arriba, o en Ajustes → Aspecto (también hay «Automático», que sigue al móvil).
+
+Abajo hay tres botones: **Hoy**, el **+ verde** para añadir y **Progreso**. Los **Ajustes** están en la rueda de arriba a la derecha.
+
+- **Hoy:** un anillo con las kcal que te quedan, lo comido y tu límite, barras de proteína, hidratos y grasas, el gasto aproximado con tu balance, tus comidas con su icono (cada una con su +), dos tarjetas de **Agua** (el + suma un vaso) y **Movimiento** (pasos y entrenos; tócala para abrirla), «Qué me falta hoy» y los micronutrientes.
+- **Añadir:** un **buscador** que te sugiere alimentos de la tabla mientras escribes (con sus kcal) y, debajo, cuatro botones: **Foto del plato** (IA), **Código de barras** (escanear, foto del código o de la tabla, o buscar por nombre en internet), **Plato casero** y **Solo las kcal**. Más abajo, **Lo de siempre**: tus favoritos y lo último que has comido, con un toque.
+- **Progreso:** últimos 7 días, resumen de la semana, racha y peso.
 
 ## Qué hace
 
