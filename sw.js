@@ -1,6 +1,7 @@
 /* CALKALORIAS: funciona sin conexión. Cambia VERSION cuando actualices los archivos. */
-const VERSION = 'calkalorias-v12';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const VERSION = 'calkalorias-v13';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
+  './sc-add.png', './sc-agua.png', './sc-scan.png', './sc-rec.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -21,8 +22,9 @@ self.addEventListener('fetch', e => {
   if (url.origin === self.location.origin) {
     e.respondWith(
       fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return res; })
-        .catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
+        .then(res => { if (!url.search && res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; })
+        // Sin conexión: la copia guardada (los atajos del icono llevan «?a=…», se ignora para encontrarla).
+        .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html')))
     );
     return;
   }

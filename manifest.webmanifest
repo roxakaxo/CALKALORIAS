@@ -10,8 +10,77 @@
   "background_color": "#0b0d10",
   "theme_color": "#0b0d10",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Añadir comida",
+      "short_name": "Añadir",
+      "description": "Buscar o dictar lo que has comido",
+      "url": "./?a=add",
+      "icons": [
+        {
+          "src": "sc-add.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Vaso de agua",
+      "short_name": "Vaso de agua",
+      "description": "Sumar un vaso de agua a hoy",
+      "url": "./?a=agua",
+      "icons": [
+        {
+          "src": "sc-agua.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Escanear código de barras",
+      "short_name": "Escanear",
+      "description": "Abrir la cámara para leer un código de barras",
+      "url": "./?a=scan",
+      "icons": [
+        {
+          "src": "sc-scan.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Recetario",
+      "short_name": "Recetas",
+      "description": "Abrir el recetario",
+      "url": "./?a=rec",
+      "icons": [
+        {
+          "src": "sc-rec.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

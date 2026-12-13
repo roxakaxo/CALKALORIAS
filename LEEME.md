@@ -29,6 +29,9 @@ Abajo hay cinco botones: **Hoy**, **Recetas**, el **+ verde** para añadir, **Pr
 - **Corregir las kcal** de cualquier cosa en la pantalla de resultado (botón ✎): los macros se ajustan en proporción.
 - Si algo no está en la tabla, la app te ofrece **buscarlo en internet** o **poner solo las kcal**.
 - **Lo de siempre:** favoritos (★) y comidas recientes, con un toque.
+- **Varias cosas de una vez:** escribe «2 huevos, una tostada y un café con leche» y sale un solo resultado con todo. Si no dices cantidad, pone la habitual (1 unidad, 1 vaso, 1 ración) y te lo indica para que lo cambies.
+- **Por voz:** el micro del buscador (🎙️) usa el dictado del propio navegador (Chrome en Android, Safari en iPhone; necesita conexión). Dices lo que has comido y aparece el resultado listo para guardar. Si el botón no sale, sirve el micrófono del teclado.
+- **Como ayer:** en cada comida vacía sale «↺ Como ayer» con lo que tomaste ayer en esa comida; un toque y está (con «Deshacer»).
 - **Editar, repetir, copiar a hoy** cualquier comida, o **copiar todo el día anterior**.
 - **IA opcional** (foto de un plato o descripción libre) con tu clave gratuita de Google Gemini.
 
@@ -40,11 +43,14 @@ Abajo hay cinco botones: **Hoy**, **Recetas**, el **+ verde** para añadir, **Pr
 - **Micronutrientes (desplegable):** fibra, azúcares, grasa saturada, sal, calcio, hierro, potasio, magnesio y vitaminas C, D y B12.
 - **Qué me falta hoy:** kcal que quedan, nutrientes que faltan con ideas concretas, y avisos de sal, azúcar o grasa saturada.
 - **Resumen de la semana:** totales, días en objetivo, medias y los contras que más se repiten.
-- **Peso:** gráfico, tendencia y propuesta de ajuste del objetivo si no vas al ritmo esperado.
+- **Tus medias** (semana, mes o 3 meses): kcal y macros de media frente a tu objetivo, días dentro del límite y gráfico de barras (por día, o por semana en 3 meses). Solo cuentan los días que apuntas.
+- **Peso:** gráfico con la línea de tendencia de las últimas 4 semanas, **peso objetivo** opcional con la **fecha estimada** a la que llegarías a tu ritmo, y propuesta de ajuste del objetivo si no vas al ritmo esperado.
 - **Ejercicio y pasos:** captura de Hevy (lee duración, volumen, series y kcal si entrenaste con reloj) o entreno a mano, y pasos del día. Las kcal son **estimaciones** con tu peso, el tiempo y la intensidad. Por defecto van a tu «gasto total aproximado» (el objetivo no cambia); en Ajustes puedes hacer que se sume el 75 % a tu objetivo del día.
 - **Agua:** vasos, objetivo según tu peso y **recordatorio** (dentro de la app, notificación y avisos diarios en tu calendario).
 - **Racha** de días seguidos apuntando.
 - **Pros y contras** de cada cosa, **modo claro/oscuro**, **exportar a Excel (CSV)** y copia de seguridad.
+- **Pasar los datos a otro móvil sin servidores:** Ajustes → Copia y pasar a otro móvil → «Enviar con QR» enseña unos códigos QR que van cambiando (los datos van comprimidos y en bucle) y el otro móvil los lee con «Recibir con QR». Al terminar eliges añadir o sustituir. Leer QR funciona en Chrome de Android y en Mac; en iPhone y Windows usa un lector que se descarga la primera vez (necesita internet ese momento). Alternativa: «Enviar como archivo» (WhatsApp, correo, Drive, AirDrop…) y en el otro «Restaurar copia».
+- **Atajos en el icono (Android):** mantén pulsado el icono de la app → Añadir, Vaso de agua, Escanear o Recetas. Si acabas de actualizar y no salen, pueden tardar un día en aparecer o reinstalar la app los trae al momento. iPhone no tiene esta función.
 
 ## Publicarla gratis en GitHub Pages (una sola vez, ~10 minutos)
 
@@ -61,11 +67,11 @@ Abajo hay cinco botones: **Hoy**, **Recetas**, el **+ verde** para añadir, **Pr
 
 ## Notas
 
-- **Copia de seguridad:** el diario vive solo en ese móvil. Usa Ajustes → Copia de seguridad de vez en cuando.
+- **Copia de seguridad:** el diario vive solo en ese móvil. Usa Ajustes → Copia y pasar a otro móvil de vez en cuando.
 - **Actualizar la app:** en el repositorio, Add file → Upload files, arrastra los archivos nuevos (sustituyen a los antiguos) y Commit changes. Sube la cifra de `VERSION` en `sw.js` en cada actualización.
 - **IA opcional:** con el plan gratuito de Gemini, Google puede usar lo que envíes para mejorar sus productos, y el cupo diario es limitado.
 - **Cifras orientativas:** no sustituyen a un profesional de la nutrición.
 
 ## Archivos
 
-`index.html` (la app entera) · `manifest.webmanifest` · `sw.js` (funcionamiento sin conexión) · `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`
+`index.html` (la app entera) · `manifest.webmanifest` · `sw.js` (funcionamiento sin conexión) · `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` · `sc-add.png`, `sc-agua.png`, `sc-scan.png`, `sc-rec.png` (iconos de los atajos)

@@ -38,6 +38,47 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--acc-t);text-underline-offset:3px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .hid{display:none!important}
+/* v13: voz, varias cosas, como ayer, medias, peso objetivo, QR */
+#lMic{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--acc-soft);color:var(--acc-t);display:grid;place-items:center;cursor:pointer;padding:0}
+#lMic svg{width:20px;height:20px;color:inherit}
+#lMic.on{background:var(--con);color:#fff;animation:micp 1.1s ease-in-out infinite}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--con) 55%,transparent)}60%{box-shadow:0 0 0 9px transparent}}
+.sug .smu{background:var(--acc-soft)}.sug .smu b{color:var(--acc-t)}
+.sug .smu small{white-space:normal}
+.ayer{display:grid;gap:2px;width:100%;margin:-4px 0 12px;padding:9px 12px;border-radius:14px;border:1.5px dashed var(--line);background:none;color:var(--acc-t);font:700 14px system-ui,sans-serif;cursor:pointer;text-align:left}
+.ayer small{color:var(--mut);font-weight:500;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ayer:disabled{opacity:.5}
+.mdx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.mdx>div{background:var(--card2);border-radius:14px;padding:10px 10px 9px;min-width:0}
+.mdx small{display:block;color:var(--mut);font-size:12px;line-height:1.25}
+.mdx b{display:block;font:900 24px/1.1 var(--dsp);margin:3px 0 1px;font-style:italic}
+.mdx b small{display:inline;font-size:14px}
+.mdx b.up{color:var(--con)}.mdx b.dn{color:var(--pro)}
+.mbars{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:16px;position:relative;border-bottom:1px solid var(--line)}
+.mbars.nm{gap:2px}
+.mbars i{flex:1;background:var(--acc);border-radius:5px 5px 1px 1px;min-width:0}
+.mbars.nm i{border-radius:3px 3px 1px 1px}
+.mbars i.over{background:var(--con)}.mbars i.nod{background:none}
+.mbars .gl{position:absolute;left:0;right:0;border-top:2px dashed var(--mut);opacity:.6;pointer-events:none}
+.mlab{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--mut);margin-top:5px}
+.mlab .gk{display:inline-block;width:14px;border-top:2px dashed var(--mut);vertical-align:middle}
+.mmac{margin-top:14px;display:grid;gap:10px}
+.mmac .r{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.mmac .bar i{transition:none}
+.mmac b{font-weight:800}.mmac b small{color:var(--mut);font-weight:500}
+#pesoEta{margin-top:10px;display:block}
+.pobj{margin-top:10px}
+.pobj .in{min-height:44px}
+.qrw{display:grid;justify-items:center;gap:12px;text-align:center}
+.qrbox{background:#fff;padding:10px;border-radius:18px;width:min(88vw,400px);box-shadow:0 8px 30px var(--sh)}
+.qrbox canvas{width:100%;height:auto;aspect-ratio:1;display:block;image-rendering:pixelated}
+.qrv{width:min(92vw,440px);aspect-ratio:1;object-fit:cover;border-radius:18px;background:#000}
+.qrp{width:min(88vw,400px);height:12px;border-radius:7px;background:var(--card2);overflow:hidden}
+.qrp i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+#qrN,#qrRN{font-weight:800;margin:0;white-space:normal}
+#qrRN.bad{color:var(--con)}
+#qrFin{width:min(88vw,400px)}
+
 .vh,.vh-in{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
 .tip{font-size:14px;color:var(--mut);margin:0}
 :focus-visible{outline:3px solid var(--acc-t);outline-offset:2px}
@@ -537,7 +578,7 @@ details>summary::-webkit-details-marker{display:none}
 <h2 id="addT" class="vh-in">Añadir comida</h2>
 <p class="addfor" id="addFor"></p>
 <form id="labF" class="srch" novalidate role="search">
-<div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input class="in" id="lN" autocomplete="off" enterkeyhint="search" placeholder="Busca: un trozo de roscón, 2 huevos…" aria-label="Busca un alimento o producto, también con la cantidad" aria-controls="sug"><button type="button" class="sbx hid" id="lClr" aria-label="Borrar búsqueda">✕</button></div>
+<div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input class="in" id="lN" autocomplete="off" enterkeyhint="search" placeholder="Busca o di: 2 huevos y un café…" aria-label="Busca un alimento o producto, también con la cantidad" aria-controls="sug"><button type="button" class="sbx hid" id="lClr" aria-label="Borrar búsqueda">✕</button><button type="button" class="hid" id="lMic" aria-label="Dictar por voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
 <div class="sug hid" id="sug" aria-label="Sugerencias"></div>
 <div class="stack hid" id="lMore">
 <p class="tip" id="lH">Si está en la tabla de la app (más de 400 alimentos y platos), basta con la cantidad. Si no, copia los datos de la etiqueta.</p>
@@ -641,6 +682,28 @@ details>summary::-webkit-details-marker{display:none}
 <div id="rcList"></div>
 </section>
 <div class="sheet hid" id="rcSheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="shw" id="shW"></div></div>
+<div class="sheet hid" id="qrS" role="dialog" aria-modal="true" aria-labelledby="qrT" style="z-index:16"><div class="shw">
+<div class="shh"><span class="shc"></span><button type="button" class="ico" id="qrX" aria-label="Cerrar">✕</button></div>
+<h2 id="qrT">Enviar con QR</h2>
+<div class="qrw hid" id="qrSend">
+<p class="tip" id="qrInfo" style="margin:0"></p>
+<div class="qrbox"><canvas id="qrC" width="8" height="8" role="img" aria-label="Código QR con tus datos"></canvas></div>
+<p class="num" id="qrN"></p>
+<div class="chips f2" id="qrVel" role="group" aria-label="Velocidad" style="margin:0;justify-content:center"><button type="button" data-vel="220" aria-pressed="true">Normal</button><button type="button" data-vel="500" aria-pressed="false">Lento</button></div>
+<p class="tip" style="margin:0">En el otro móvil: <b>Ajustes → Copia y pasar a otro móvil → «Recibir con QR»</b> y apunta la cámara aquí hasta el 100 %. Sube el brillo. Los códigos se repiten en bucle: si se salta alguno, lo coge en la siguiente vuelta.</p>
+<p class="tip" id="qrDur" style="margin:0"></p>
+</div>
+<div class="qrw hid" id="qrRecv">
+<video id="qrV" class="qrv" playsinline muted autoplay></video>
+<div class="qrp"><i id="qrPb"></i></div>
+<p class="num" id="qrRN" aria-live="polite"></p>
+<div class="stack hid" id="qrFin">
+<button type="button" class="btn" id="qrAdd">Añadir a lo que tengo aquí</button>
+<button type="button" class="btn sec" id="qrRep">Sustituir todo</button>
+<p class="tip" style="margin:0">«Añadir» junta lo recibido con lo de este móvil (lo repetido no se duplica). «Sustituir» borra antes el diario de este móvil.</p>
+</div>
+</div>
+</div></div>
 <section class="lab res hid" id="res" data-vw="add" aria-labelledby="rName">
 <p class="meta" id="rMeta"></p>
 <div class="rh"><h2 id="rName"></h2><img id="rImg" class="hid" alt=""></div>
@@ -668,13 +731,22 @@ details>summary::-webkit-details-marker{display:none}
 <p class="tip" style="margin-top:8px">Toca un día para verlo en «Hoy».</p>
 </section>
 
+<section class="lab medias" data-vw="prog" aria-labelledby="mdT">
+<div class="ah"><h2 id="mdT">Tus medias</h2><span class="hv" id="mdSub"></span></div>
+<div class="chips f2" id="mdCh" role="group" aria-label="Periodo" style="margin-top:4px"><button type="button" data-md="7" aria-pressed="false">Semana</button><button type="button" data-md="30" aria-pressed="true">Mes</button><button type="button" data-md="90" aria-pressed="false">3 meses</button></div>
+<div id="mdBody"><p class="empty">Cargando…</p></div>
+</section>
+
 <section class="lab peso" data-vw="prog" aria-labelledby="pesoT">
 <div class="ah"><h2 id="pesoT">Peso</h2></div>
 <form id="pesoF" class="cf" novalidate><input class="in" id="pesoIn" inputmode="decimal" autocomplete="off" placeholder="Tu peso de hoy (kg)" aria-label="Peso de hoy en kg"><button class="btn">Guardar</button></form>
 <div class="fig" id="pesoFig" style="position:relative;height:180px;margin-top:12px"><svg id="pesoSvg" style="position:absolute;inset:0;width:100%;height:100%" role="img" aria-label="Evolución del peso"></svg></div>
 <p id="pesoTxt" style="margin:8px 0 0"></p>
+<p id="pesoEta" class="call hid"></p>
+<form id="pobjF" class="cf pobj" novalidate><input class="in" id="pobjIn" inputmode="decimal" autocomplete="off" placeholder="Peso objetivo en kg (opcional)" aria-label="Peso objetivo en kg"><button class="btn sec">Fijar</button></form>
+<div class="btns hid" id="pobjX" style="margin-top:6px"><button type="button" class="btn sec" style="min-height:36px;font-size:13px">Quitar el peso objetivo</button></div>
 <div id="pesoSug" class="call hid" style="margin-top:10px"><span id="pesoSugT"></span><button class="btn" id="pesoAp" type="button"></button></div>
-<p class="tip" style="margin-top:10px">Pésate en ayunas y en condiciones parecidas. Lo que cuenta es la tendencia de varias semanas, no el dato de un día.</p>
+<p class="tip" style="margin-top:10px">Pésate en ayunas y en condiciones parecidas. Lo que cuenta es la tendencia de varias semanas, no el dato de un día. La línea discontinua es tu tendencia de las últimas 4 semanas.</p>
 </section>
 
 <section class="lab cfg" id="cfg" data-vw="cfg" aria-labelledby="cT">
@@ -744,11 +816,16 @@ details>summary::-webkit-details-marker{display:none}
 </div></details>
 <details class="cd" id="maBox"><summary><span class="ci" aria-hidden="true">🥫</span><span>Mis alimentos</span></summary>
 <div class="stack"><p class="tip">Los guardas desde «Escribir» marcando «Guardar en Mis alimentos». Luego aparecen al escribir su nombre en cualquier sitio.</p><div id="maL"></div></div></details>
-<details class="cd"><summary><span class="ci" aria-hidden="true">💾</span><span>Copia de seguridad</span></summary>
+<details class="cd" id="bakBox"><summary><span class="ci" aria-hidden="true">💾</span><span>Copia y pasar a otro móvil</span></summary>
 <div class="stack">
 <p>Tu diario vive solo en este móvil. Guarda una copia de vez en cuando por si cambias de teléfono o borras los datos del navegador.</p>
 <div class="btns"><button class="btn sec" id="csvBtn" type="button">Exportar a Excel (CSV)</button></div>
-<div class="btns"><button class="btn" id="expBtn" type="button">Descargar copia</button><label class="btn sec"><input class="vh" type="file" accept="application/json,.json" id="impIn">Restaurar copia</label></div>
+<div class="btns"><button class="btn" id="expBtn" type="button">Descargar copia</button><label class="btn sec"><input class="vh" type="file" accept="application/json,.json,text/plain,.txt" id="impIn">Restaurar copia</label></div>
+<p class="fld" style="margin:10px 0 0">Pasar tus datos a otro móvil u ordenador</p>
+<p class="tip">Sin internet ni cuentas: este móvil enseña unos códigos QR que van cambiando y el otro los lee con la cámara.</p>
+<div class="btns"><button class="btn" id="qrEnv" type="button">📤 Enviar con QR</button><button class="btn sec" id="qrRec" type="button">📥 Recibir con QR</button></div>
+<div class="btns"><button class="btn sec" id="shBtn" type="button">📎 Enviar como archivo</button></div>
+<p class="tip">Si el otro no tiene cámara (un ordenador) o los QR se resisten: «Enviar como archivo» (WhatsApp, correo, Drive, AirDrop…) y allí «Restaurar copia».</p>
 <p class="st" id="stBak"></p>
 </div></details>
 <details class="cd"><summary><span class="ci" aria-hidden="true">📲</span><span>Instalar en el móvil</span></summary>
@@ -1905,14 +1982,14 @@ function renderDiary(){
   $('#dTot').textContent=fmt(sum(list).kcal);
   const cp=np?`<button type="button" class="btn sec cpall" data-cpall="${prev}">Copiar lo del ${prev===addD(today(),-1)?'día anterior':shortD(prev)} (${np} ${np===1?'comida':'comidas'})</button>`:'';
   if(!S.loaded){box.innerHTML='<p class="empty">Cargando tu diario…</p>';return}
-  const hoy=S.day===today(),G={};for(const e of list){const k=mkey(e);(G[k]=G[k]||[]).push(e)}
+  const hoy=S.day===today(),G={},AY={};for(const e of list){const k=mkey(e);(G[k]=G[k]||[]).push(e)}for(const e of S.all)if(e.fecha===prev){const k=mkey(e);(AY[k]=AY[k]||[]).push(e)}
   const keys=[...new Set([...COMK,...Object.keys(G)])].sort((a,b)=>mOrd(a,G[a]||[])-mOrd(b,G[b]||[]));
   box.innerHTML=keys.map(k=>{const es=(G[k]||[]).sort((a,b)=>(a.creado||0)-(b.creado||0)),l=mealLabel(k);
-    return `<div class="mg${es.length?'':' vac'}" data-mg="${esc(k)}"><div class="mh"><span class="mi" aria-hidden="true">${mIco(k)}</span><b>${esc(l)}</b><span class="num">${es.length?fmt(sum(es).kcal)+' kcal':'—'}</span><button type="button" class="madd" data-madd="${esc(k)}" aria-label="Añadir a ${esc(l)}">+</button></div>${es.map(e=>{const fav=isFav(e.nombre),sb=entSub(e);
+    return `<div class="mg${es.length?'':' vac'}" data-mg="${esc(k)}"><div class="mh"><span class="mi" aria-hidden="true">${mIco(k)}</span><b>${esc(l)}</b><span class="num">${es.length?fmt(sum(es).kcal)+' kcal':'—'}</span><button type="button" class="madd" data-madd="${esc(k)}" aria-label="Añadir a ${esc(l)}">+</button></div>${!es.length&&AY[k]?`<button type="button" class="ayer" data-ayer="${esc(k)}"><span>↺ ${hoy?'Como ayer':'Como el día anterior'} · ${fmt(sum(AY[k]).kcal)} kcal</span><small>${esc(AY[k].map(x=>x.nombre).join(', '))}</small></button>`:''}${es.map(e=>{const fav=isFav(e.nombre),sb=entSub(e);
       return `<details class="en"><summary><span>${fav?'★ ':''}${esc(e.nombre)}${sb?`<small>${esc(sb)}</small>`:''}</span><span class="num">${fmt(e.kcal)} kcal</span></summary><div class="eb"><p class="tip num">${mac(e)}</p>${(Array.isArray(e.items)?e.items:[]).map(i=>`<div><b>${esc(i.nombre)}</b> <span class="tip num">${esc(qtyTxt(i))} · ${fmt(i.kcal)} kcal</span>${pcl(i)}</div>`).join('')}${e.resumen?`<p>${esc(e.resumen)}</p>`:''}<div class="ebt"><button type="button" class="btn sec" data-ed="${esc(e.id)}">Editar</button><button type="button" class="btn sec" data-cp="${esc(e.id)}">${hoy?'Repetir':'Copiar a hoy'}</button><button type="button" class="btn sec" data-fv="${esc(e.id)}">${fav?'★ Quitar de favoritos':'☆ Favorito'}</button><button type="button" class="btn sec" data-del="${esc(e.id)}">Borrar</button></div></div></details>`}).join('')}</div>`}).join('')
     +(list.length?'':'<p class="empty" style="margin-top:10px">Toca <b>+</b> en una comida (o el botón verde de abajo) para apuntar algo.</p>')+cp;
 }
-function renderAll(){renderDay();renderDiary();renderQuick();renderSemana();renderAgua();renderGasto();renderFalta();renderRacha();fillGastoCfg()}
+function renderAll(){renderDay();renderDiary();renderQuick();renderSemana();renderMedias();renderAgua();renderGasto();renderFalta();renderRacha();fillGastoCfg()}
 
 /* ---------- Días y objetivo ---------- */
 $('#prev').onclick=()=>{S.day=addD(S.day,-1);load()};
@@ -1954,7 +2031,7 @@ $('#tAgua').onclick=()=>{if(panelT('#aguaSec','#t2Agua','#tAgua'))$('#aguaSec').
 $('#tMov').onclick=()=>{if(panelT('#gastoSec','#t2Mov','#tMov'))$('#gastoSec').scrollIntoView({block:'nearest',behavior:'smooth'})};
 $('#tAguaMas').onclick=()=>{setAgua(aguaDe(S.day)+S.aguaCfg.vaso);toast(`+${S.aguaCfg.vaso} ml de agua`,'Deshacer',()=>setAgua(aguaDe(S.day)-S.aguaCfg.vaso))};
 $('#tMovMas').onclick=()=>{panelT('#gastoSec','#t2Mov','#tMov',true);$('#gastoSec').scrollIntoView({block:'start',behavior:'smooth'});$('#pasosIn').focus({preventScroll:true})};
-addEventListener('popstate',e=>{if(!$('#rcSheet').classList.contains('hid')){shClose(true);if(e.state?.sh)return}go(e.state?.v||'hoy',{push:false})});
+addEventListener('popstate',e=>{if(Q.back){Q.back=false;return}if(!$('#qrS').classList.contains('hid')){qrClose(true);return}if(!$('#rcSheet').classList.contains('hid')){shClose(true);if(e.state?.sh)return}go(e.state?.v||'hoy',{push:false})});
 try{history.replaceState({v:'hoy'},'')}catch{}
 function goCfg(box){go('cfg');const d=$(box);if(d){d.open=true;d.scrollIntoView({block:'start'})}}
 function renderAddFor(){const k=S.mealPre||defMeal(),d=S.day!==today()?` del ${shortD(S.day)}`:'';
@@ -2184,14 +2261,14 @@ function searchFoods(q0,n=6){let q=norm(q0).replace(/^\d+([.,]\d+)?\s*(g|gr|gram
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 let sugL=[];
 let sugF=[];
-function sugRender(){const v=$('#lN').value,box=$('#sug'),P=parseMed(v),qv=P&&P.food?P.food:v;sugL=qv.trim().length>=2?searchFoods(qv):[];
+function sugRender(){if(sugMulti($('#lN').value))return;const v=$('#lN').value,box=$('#sug'),P=parseMed(v),qv=P&&P.food?P.food:v;sugL=qv.trim().length>=2?searchFoods(qv):[];
   if((sugL.length===1&&norm(sugL[0].name)===norm(qv))||esAlias(norm(qv)))sugL=[];
   sugF=v.trim().length>=3?ffSearch(v,3):[];
   box.classList.toggle('hid',!sugL.length&&!sugF.length);
   box.innerHTML=sugL.map((f,i)=>{const u=unidadDe(f.name),bb=esBebida(f.name),mk=P&&P.unit&&P.unit!=='_g'?P.unit:null,mg=mk?medG(mk,f.name):null;return `<button type="button" data-sg="${i}"><span><b>${esc(cap(f.name))}</b><small class="num">${f.mine?'<span class="mine">Mis alimentos · </span>':''}${mg?`${medTxt(P.n,mk)} ≈ ${fmt(P.n*mg)} ${bb?'ml':'g'} · ${fmt(f.kcal*P.n*mg/100)} kcal`:`${fmt(f.kcal)} kcal/100 ${bb?'ml':'g'}${u?` · 1 ${esc(u.s)} ≈ ${fmt(f.kcal*u.g/100)} kcal`:''}`}</small></span><span class="sp" aria-hidden="true">+</span></button>`}).join('')+sugF.map((x,i)=>`<button type="button" data-sf="${i}"><span><b>${esc(x.it[0])}</b><small class="num"><span class="mine">${esc(x.c[1])} · </span>${fmt(x.it[1])} kcal</small></span><span class="sp" aria-hidden="true">+</span></button>`).join('')}
-function lMoreUpd(){const v=$('#lN').value.trim();$('#lMore').classList.toggle('hid',!(v||labOpen));$('#lClr').classList.toggle('hid',!v)}
+function lMoreUpd(){const v=$('#lN').value.trim();$('#lMore').classList.toggle('hid',!(v||labOpen)||!!sugMU);$('#lClr').classList.toggle('hid',!v)}
 $('#lN').addEventListener('input',()=>{sugRender();lMoreUpd()});
-$('#lN').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sug').classList.add('hid')}else if(e.key==='Enter'){e.preventDefault();if(sugL.length&&!$('#sug').classList.contains('hid'))sugPick(0);else $('#lG').focus()}});
+$('#lN').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sug').classList.add('hid')}else if(e.key==='Enter'){e.preventDefault();if(sugMU)showMulti(sugMU);else if(sugL.length&&!$('#sug').classList.contains('hid'))sugPick(0);else $('#lG').focus()}});
 function sugPick(i){const f=sugL[i];if(!f)return;const P=parseMed($('#lN').value);
   $('#lN').value=P&&P.unit==='_g'?`${fq(P.n)} ${P.mult===1000?(esBebida(f.name)?'l':'kg'):esBebida(f.name)?'ml':'g'} de ${f.name}`:P&&P.unit?`${medTxt(P.n,P.unit)} de ${f.name}`:P&&P.hasN?`${fq(P.n)} ${f.name}`:f.name;
   $('#lN').dispatchEvent(new Event('input'));$('#sug').classList.add('hid');
@@ -2202,6 +2279,7 @@ $('#labF').addEventListener('focusin',e=>{if(e.target!==$('#lN')&&e.target.match
 $('#labF').addEventListener('submit',()=>$('#sug').classList.add('hid'));
 $('#lClr').onclick=()=>{labOpen=false;['#lN','#lG','#lGU','#lK','#lP','#lC','#lF','#lAz','#lSat','#lFib','#lSal'].forEach(id=>$(id).value='');delete $('#lU').dataset.man;$('#lN').dispatchEvent(new Event('input'));$('#lEt').open=false;st('#stLab','');$('#lN').focus()};
 $('#labF').onsubmit=e=>{e.preventDefault();
+  if(!$('#lK').value.trim()){const MU=multiDe($('#lN').value);if(muOK(MU)){showMulti(MU);return}}
   const name=labName()||'Producto',q=num($('#lG').value),mm=$('#lU').value==='m',ud=$('#lU').value==='ud'||mm,mo=$('#lU').selectedOptions[0],un=mm?{s:MED[mo.dataset.k].s,p:MED[mo.dataset.k].p}:unidadDe(name),gu=mm?+mo.dataset.g:ud?(un?.g||num($('#lGU').value)):0,fd=findFood(name),kIn=num($('#lK').value);
   const bb=esBebida(name);
   if(!(q>0)){st('#stLab',ud?'Pon cuántas unidades.':bb?'Pon la cantidad en ml.':'Pon la cantidad en gramos.',1);return}
@@ -2451,6 +2529,9 @@ $('#saveBtn').onclick=async()=>{if(!R)return;const t=sum(R.items),ed=R.ed;
     S.mealPre=null;go('hoy');const mg=$(`#dList [data-mg="${CSS.escape(e.comida)}"]`);if(mg){mg.scrollIntoView({block:'center'});mg.classList.add('flash');setTimeout(()=>mg.classList.remove('flash'),1500)}}};
 $('#dList').addEventListener('click',async e=>{
   const ma=e.target.closest('[data-madd]');if(ma){S.mealPre=ma.dataset.madd;go('add');return}
+  const ay=e.target.closest('[data-ayer]');if(ay){const k=ay.dataset.ayer,pv=addD(S.day,-1),src=S.all.filter(x=>x.fecha===pv&&mkey(x)===k);if(!src.length)return;ay.disabled=true;const ids=[];let t=Date.now();
+    for(const x of src){const n={...JSON.parse(JSON.stringify(x)),id:newId(),fecha:S.day,creado:t++};try{await store.put(n);ids.push(n.id)}catch{}}
+    await load();toast(`${mealLabel(k)}: ${ids.length===1?'repetido':'repetidas '+ids.length+' cosas'} de ${S.day===today()?'ayer':'el día anterior'}`,'Deshacer',async()=>{for(const id of ids)try{await store.del(id)}catch{}await load()});return}
   const ed=e.target.closest('[data-ed]'),cp=e.target.closest('[data-cp]'),fv=e.target.closest('[data-fv]'),ca=e.target.closest('[data-cpall]');
   const find=id=>S.all.find(x=>x.id===id);
   if(ed){const en=find(ed.dataset.ed);if(en)showRes({tipo:'',nombre:en.nombre,conf:'',items:JSON.parse(JSON.stringify(en.items||[])),resumen:en.resumen||'',supuestos:''},en.origen||'etiqueta',{id:en.id,fecha:en.fecha,comida:en.comida,creado:en.creado});return}
@@ -2476,12 +2557,12 @@ $('#comPL').addEventListener('click',async e=>{const b=e.target.closest('[data-c
 $('#comReset').onclick=async()=>{S.comH={...COMH0};try{await store.set('comH',S.comH)}catch{}fillComCfg();renderDiary();st('#stCom','Horario de siempre: desayuno 6:00, media mañana 10:00, comida 13:00, merienda 16:30 y cena 20:00–00:00.')};
 
 /* ---------- Copia de seguridad ---------- */
-$('#expBtn').onclick=async()=>{try{const data={app:'calkalorias',version:3,exportado:new Date().toISOString(),obj:S.obj,perfil:S.perfil,act:S.act,gastoCfg:S.gastoCfg,favs:S.favs,recetas:S.recetas,recFav:S.recFav,misAl:S.misAl,pesos:S.pesos,agua:S.agua,aguaCfg:S.aguaCfg,comH:S.comH,comPers:S.comPers,entries:await store.all()};
+$('#expBtn').onclick=async()=>{try{const data=await copiaData();
   const u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),a=document.createElement('a');
   a.href=u;a.download=`calkalorias-copia-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
   st('#stBak',`Copia descargada con ${data.entries.length} comidas.`)}catch{st('#stBak','No se pudo crear la copia.',1)}};
-$('#impIn').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;
-  try{const d=JSON.parse(await f.text());if(!['calkalorias','bocado'].includes(d?.app)||!Array.isArray(d.entries))throw 0;
+async function aplicarCopia(d,rep){if(!['calkalorias','bocado'].includes(d?.app)||!Array.isArray(d.entries))throw 0;
+    if(rep){for(const x of await store.all())await store.del(x.id);for(const k of['favs','recetas','misAl','pesos','recFav'])if(!Array.isArray(d[k])){S[k]=[];await store.set(k,[])}if(!d.agua){S.agua={};await store.set('agua',{})}}
     let n=0;for(const x of d.entries)if(x&&typeof x.id==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.fecha||'')){await store.put(x);n++}
     if(d.obj&&+d.obj.kcal>=800&&+d.obj.kcal<=6000)await setObj({kcal:+d.obj.kcal,p:+d.obj.p||0,c:+d.obj.c||0,g:+d.obj.g||0});
     else if(+d.meta>=800&&+d.meta<=6000)await setObj(splitKcal(+d.meta));
@@ -2491,8 +2572,11 @@ $('#impIn').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(
     if(d.agua&&typeof d.agua==='object'){S.agua=d.agua;await store.set('agua',d.agua)}
     if(d.aguaCfg&&typeof d.aguaCfg==='object'){S.aguaCfg={...S.aguaCfg,...d.aguaCfg};await store.set('aguaCfg',S.aguaCfg)}
     if(d.comH&&typeof d.comH==='object'){S.comH={...COMH0,...d.comH};await store.set('comH',S.comH)}if(Array.isArray(d.comPers)){S.comPers=d.comPers.map(String).slice(0,20);await store.set('comPers',S.comPers)}
+    if(+d.pesoObj>0||rep){S.pesoObj=+d.pesoObj||0;await store.set('pesoObj',S.pesoObj)}
     mergeMiAl();renderRecetas();renderMiAl();renderPeso();fillAguaCfg();fillComCfg();
-    await load();st('#stBak',`Restauradas ${n} comidas.`)}catch{st('#stBak','Ese archivo no es una copia de CALKALORIAS.',1)}};
+    await load();return n}
+$('#impIn').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;
+  try{const n=await aplicarCopia(JSON.parse(await f.text()),false);st('#stBak',`Restauradas ${n} comidas.`)}catch(err){console.warn('import',err);st('#stBak','Ese archivo no es una copia de CALKALORIAS.',1)}};
 
 /* ---------- Aviso ---------- */
 let tT=0;
@@ -2639,7 +2723,8 @@ $('#pesoF').onsubmit=async e=>{e.preventDefault();const kg=num($('#pesoIn').valu
   if(S.perfil){S.perfil.peso=r1(kg);try{await store.set('perfil',S.perfil)}catch{}renderPerfil();fillAguaCfg()}
   $('#pesoIn').value='';renderPeso();renderFalta();toast(`Peso guardado: ${f1(kg)} kg`)};
 function pesoTrend(){const lim=addD(today(),-28),ps=S.pesos.filter(p=>p.fecha>=lim);if(ps.length<3)return null;const t0=pd(ps[0].fecha),span=(pd(ps.at(-1).fecha)-t0)/864e5;if(span<10)return null;
-  const xs=ps.map(p=>(pd(p.fecha)-t0)/864e5),ys=ps.map(p=>p.kg),n=xs.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2});return{wk:sxx?sxy/sxx*7:0,span,kg:ys.at(-1)}}
+  const xs=ps.map(p=>(pd(p.fecha)-t0)/864e5),ys=ps.map(p=>p.kg),n=xs.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2});
+  const sl=sxx?sxy/sxx:0,at=d=>my+sl*((pd(d)-t0)/864e5-mx);return{wk:sl*7,span,kg:ys.at(-1),fit:at(ps.at(-1).fecha),at,d0:ps[0].fecha,d1:ps.at(-1).fecha}}
 let pesoSugD=0;
 function renderPeso(){const ps=S.pesos,last=ps.at(-1),tr=pesoTrend(),goal=S.perfil?.obj;
   $('#pesoTxt').textContent=!last?'Apunta tu peso una o dos veces por semana y verás la tendencia.':`Último: ${f1(last.kg)} kg (${last.fecha===today()?'hoy':shortD(last.fecha)}).`+(tr?(Math.abs(tr.wk)<.05?' Tendencia: estable.':` Tendencia: ${tr.wk>0?'+':'−'}${f1(Math.abs(tr.wk))} kg por semana.`):' Con 2 semanas de datos te diré la tendencia.');
@@ -2651,14 +2736,20 @@ function renderPeso(){const ps=S.pesos,last=ps.at(-1),tr=pesoTrend(),goal=S.perf
   if(pesoSugD<0){const p=S.perfil;let fl=1200;try{if(p)fl=calcObj(p).floor}catch{}if(objDia(today()).base+pesoSugD<fl){pesoSugD=0;$('#pesoTxt').textContent+=' Ya estás cerca del mínimo recomendado de kcal: en vez de comer menos, prueba a moverte más (más pasos).'}}
   $('#pesoSug').classList.toggle('hid',!pesoSugD);
   if(pesoSugD){$('#pesoSugT').textContent=`${why} Te propongo ${pesoSugD>0?'subir':'bajar'} tu objetivo${dinamico()?' base':''} de ${fmt(objDia(today()).base)} a ${fmt(objDia(today()).base+pesoSugD)} kcal (el cambio va a los hidratos).`;$('#pesoAp').textContent=`Aplicar (${pesoSugD>0?'+':'−'}${Math.abs(pesoSugD)} kcal)`}
-  drawPeso()}
+  pesoEta();drawPeso()}
 $('#pesoAp').onclick=async()=>{if(!pesoSugD)return;const o=S.obj,dc=Math.round(pesoSugD/4/5)*5;await setObj({...o,kcal:o.kcal+pesoSugD,c:Math.max(0,o.c+dc)});S.pesoAj=today();try{await store.set('pesoAj',S.pesoAj)}catch{}renderPeso();toast(`Objetivo${dinamico()?' base':''} ajustado: ${fmt(objDia(today()).base)} kcal`)};
 function drawPeso(){const s=$('#pesoSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const ps=S.pesos.slice(-60);
   if(ps.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">${ps.length?'Apunta otro día para ver la línea':'Aún no has apuntado tu peso'}</text>`;return}
-  const t0=pd(ps[0].fecha).getTime(),t1=pd(ps.at(-1).fecha).getTime(),ks=ps.map(p=>p.kg);let lo=Math.min(...ks),hi=Math.max(...ks);if(hi-lo<1){const m=(hi+lo)/2;lo=m-.5;hi=m+.5}
-  const L=44,Rr=14,T=14,B=26,X=d=>L+(pd(d).getTime()-t0)/Math.max(1,t1-t0)*(W-L-Rr),Y=k=>T+(hi-k)/(hi-lo)*(H-T-B);
+  const tr=pesoTrend(),ob=S.pesoObj,t0=pd(ps[0].fecha).getTime(),t1=pd(ps.at(-1).fecha).getTime(),ks=ps.map(p=>p.kg);let lo=Math.min(...ks),hi=Math.max(...ks),obIn=false;
+  if(ob){const sp=Math.max(1,hi-lo);if(ob>=lo-sp-1.5&&ob<=hi+sp+1.5){lo=Math.min(lo,ob);hi=Math.max(hi,ob);obIn=true}}
+  if(hi-lo<1){const m=(hi+lo)/2;lo=m-.5;hi=m+.5}
+  const L=44,Rr=14,T=14,B=26,X=d=>L+(pd(d).getTime()-t0)/Math.max(1,t1-t0)*(W-L-Rr),Y=k=>T+(hi-Math.max(lo,Math.min(hi,k)))/(hi-lo)*(H-T-B);
   const path=ps.map((p,i)=>`${i?'L':'M'}${X(p.fecha).toFixed(1)},${Y(p.kg).toFixed(1)}`).join('');
-  s.innerHTML=`<g fill="currentColor" font-size="12" opacity=".65"><text x="${L-8}" y="${Y(hi)+4}" text-anchor="end">${f1(hi)}</text><text x="${L-8}" y="${Y(lo)+4}" text-anchor="end">${f1(lo)}</text><text x="${L}" y="${H-6}">${shortD(ps[0].fecha)}</text><text x="${W-Rr}" y="${H-6}" text-anchor="end">${shortD(ps.at(-1).fecha)}</text></g><line x1="${L}" x2="${W-Rr}" y1="${Y(hi)}" y2="${Y(hi)}" stroke="currentColor" opacity=".12"/><line x1="${L}" x2="${W-Rr}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="currentColor" opacity=".12"/><path d="${path}" fill="none" stroke="var(--pro)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${ps.map(p=>`<circle cx="${X(p.fecha).toFixed(1)}" cy="${Y(p.kg).toFixed(1)}" r="3.5" fill="var(--pro)"/>`).join('')}`}
+  let ex='';
+  if(ob){if(obIn)ex+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(ob).toFixed(1)}" y2="${Y(ob).toFixed(1)}" stroke="var(--acc-t)" stroke-width="1.5" stroke-dasharray="2 4" opacity=".9"/><text x="${W-Rr}" y="${(Y(ob)+(Y(ob)<T+14?14:-5)).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--acc-t)">objetivo ${f1(ob)}</text>`;
+    else{const up=ob>hi;ex+=`<text x="${W-Rr}" y="${up?T+2:H-B-6}" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--acc-t)">objetivo ${f1(ob)} kg ${up?'↑':'↓'}</text>`}}
+  if(tr&&tr.d0>=ps[0].fecha)ex+=`<line x1="${X(tr.d0).toFixed(1)}" x2="${X(tr.d1).toFixed(1)}" y1="${Y(tr.at(tr.d0)).toFixed(1)}" y2="${Y(tr.at(tr.d1)).toFixed(1)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5" opacity=".55"/>`;
+  s.innerHTML=`<g fill="currentColor" font-size="12" opacity=".65"><text x="${L-8}" y="${Y(hi)+4}" text-anchor="end">${f1(hi)}</text><text x="${L-8}" y="${Y(lo)+4}" text-anchor="end">${f1(lo)}</text><text x="${L}" y="${H-6}">${shortD(ps[0].fecha)}</text><text x="${W-Rr}" y="${H-6}" text-anchor="end">${shortD(ps.at(-1).fecha)}</text></g><line x1="${L}" x2="${W-Rr}" y1="${Y(hi)}" y2="${Y(hi)}" stroke="currentColor" opacity=".12"/><line x1="${L}" x2="${W-Rr}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="currentColor" opacity=".12"/>${ex}<path d="${path}" fill="none" stroke="var(--pro)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${ps.map(p=>`<circle cx="${X(p.fecha).toFixed(1)}" cy="${Y(p.kg).toFixed(1)}" r="3.5" fill="var(--pro)"/>`).join('')}`}
 const pesoRO=new ResizeObserver(()=>drawPeso());pesoRO.observe($('#pesoFig'));
 
 /* ---------- Racha ---------- */
@@ -2974,6 +3065,241 @@ $('#thSeg').addEventListener('change',e=>{if(e.target.name==='tema')setTheme(e.t
 mqDark.addEventListener?.('change',applyTheme);
 applyTheme();
 
+/* ---------- Generador de QR ---------- */
+/* Generador de códigos QR (modo alfanumérico y bytes, corrección L/M, versiones 1-40). */
+const QR=(()=>{
+  const ECC={L:[-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+             M:[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28]};
+  const NB={L:[-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],
+            M:[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49]};
+  const FB={L:1,M:0},AN='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+  const rawMods=v=>{let r=(16*v+128)*v+64;if(v>=2){const na=Math.floor(v/7)+2;r-=(25*na-10)*na-55;if(v>=7)r-=36}return r};
+  const dataCw=(v,e)=>Math.floor(rawMods(v)/8)-ECC[e][v]*NB[e][v];
+  const ccBits=(mode,v)=>mode==='a'?(v<10?9:v<27?11:13):(v<10?8:16);
+  const gmul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11d);z^=((y>>>i)&1)*x}return z&255};
+  function rsDiv(deg){const r=new Array(deg).fill(0);r[deg-1]=1;let root=1;
+    for(let i=0;i<deg;i++){for(let j=0;j<deg;j++){r[j]=gmul(r[j],root);if(j+1<deg)r[j]^=r[j+1]}root=gmul(root,2)}return r}
+  function rsRem(data,div){const r=div.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=gmul(c,f))}return r}
+  function encode(text,o={}){
+    const e=o.ecl||'L',mode=[...text].every(c=>AN.includes(c))?'a':'b';
+    const bytes=mode==='b'?[...new TextEncoder().encode(text)]:null,n=mode==='a'?text.length:bytes.length;
+    const segBits=v=>4+ccBits(mode,v)+(mode==='a'?Math.floor(n/2)*11+(n%2)*6:n*8);
+    let ver=o.min||1;while(ver<=40&&segBits(ver)>dataCw(ver,e)*8)ver++;
+    if(ver>40)throw new Error('QR: demasiados datos');
+    const bb=[],put=(val,len)=>{for(let i=len-1;i>=0;i--)bb.push((val>>>i)&1)};
+    put(mode==='a'?2:4,4);put(n,ccBits(mode,ver));
+    if(mode==='a'){for(let i=0;i+1<n;i+=2)put(AN.indexOf(text[i])*45+AN.indexOf(text[i+1]),11);if(n%2)put(AN.indexOf(text[n-1]),6)}
+    else for(const b of bytes)put(b,8);
+    const cap=dataCw(ver,e)*8;put(0,Math.min(4,cap-bb.length));put(0,(8-bb.length%8)%8);
+    for(let p=0xec;bb.length<cap;p^=0xec^0x11)put(p,8);
+    const data=[];for(let i=0;i<bb.length;i+=8){let x=0;for(let j=0;j<8;j++)x=x<<1|bb[i+j];data.push(x)}
+    // Bloques con corrección de errores, intercalados
+    const nb=NB[e][ver],el=ECC[e][ver],raw=Math.floor(rawMods(ver)/8),nShort=nb-raw%nb,sLen=Math.floor(raw/nb),div=rsDiv(el),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sLen-el+(i<nShort?0:1));k+=d.length;const ec=rsRem(d,div);if(i<nShort)d.push(0);blocks.push(d.concat(ec))}
+    const cw=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sLen-el||j>=nShort)cw.push(b[i])});
+    // Matriz
+    const size=ver*4+17,M=new Uint8Array(size*size),F=new Uint8Array(size*size);
+    const set=(x,y,d)=>{M[y*size+x]=d?1:0;F[y*size+x]=1};
+    for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<size&&y>=0&&y<size)set(x,y,d!==2&&d!==4)}};
+    finder(3,3);finder(size-4,3);finder(3,size-4);
+    if(ver>1){const na=Math.floor(ver/7)+2,step=ver===32?26:Math.ceil((ver*4+4)/(na*2-2))*2,pos=[6];for(let p=size-7;pos.length<na;p-=step)pos.splice(1,0,p);
+      pos.forEach((a,i)=>pos.forEach((b,j)=>{if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}))}
+    const fmtBits=mask=>{const d=FB[e]<<3|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(d<<10|r)^0x5412,g=i=>(b>>>i)&1;
+      for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+      for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,1)};
+    fmtBits(0);
+    if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1f25);const b=ver<<12|r;for(let i=0;i<18;i++){const bit=(b>>>i)&1,a=size-11+i%3,c=Math.floor(i/3);set(a,c,bit);set(c,a,bit)}}
+    let bi=0;const tot=cw.length*8;
+    for(let right=size-1;right>=1;right-=2){if(right===6)right=5;
+      for(let v=0;v<size;v++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-v:v;
+        if(!F[y*size+x]&&bi<tot){M[y*size+x]=(cw[bi>>>3]>>>(7-(bi&7)))&1;bi++}}}
+    const MK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,
+      (x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const apply=m=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y*size+x]&&MK[m](x,y))M[y*size+x]^=1};
+    const pen=()=>{let p=0;const at=(x,y)=>M[y*size+x];
+      for(let t=0;t<2;t++)for(let a=0;a<size;a++){let run=1,s='';for(let b=0;b<size;b++){const c=t?at(a,b):at(b,a);s+=c;if(b&&c===(t?at(a,b-1):at(b-1,a))){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}
+        const w='0000'+s+'0000';for(let i=w.indexOf('1011101');i>=0;i=w.indexOf('1011101',i+1))if(w.slice(i-4,i)==='0000'||w.slice(i+7,i+11)==='0000')p+=40}
+      for(let y=0;y+1<size;y++)for(let x=0;x+1<size;x++){const c=at(x,y);if(c===at(x+1,y)&&c===at(x,y+1)&&c===at(x+1,y+1))p+=3}
+      let dk=0;for(const c of M)dk+=c;p+=Math.floor(Math.abs(dk*20-size*size*10)/(size*size))*10;return p};
+    let best=0,bp=Infinity;
+    if(o.mask!=null)best=o.mask;else for(let m=0;m<8;m++){apply(m);fmtBits(m);const q=pen();if(q<bp){bp=q;best=m}apply(m)}
+    apply(best);fmtBits(best);
+    return{size,ver,mask:best,at:(x,y)=>M[y*size+x]===1}}
+  return{encode,AN};
+})();
+
+/* ---------- Varias cosas de una vez («2 huevos, una tostada y un café con leche») ---------- */
+const PREF=/^(?:me he (?:comido|tomado|bebido|desayunado|merendado|cenado|almorzado)|he (?:comido|tomado|bebido|desayunado|merendado|cenado|almorzado)|me (?:comí|comi|tomé|tome|bebí|bebi)|comí|tomé|bebí|desayuné|desayune|merendé|merende|cené|cene|almorcé|almorce|apunta(?:me)?|añade|anade|ponme)\s*:?\s+/i;
+const listaY=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
+const SOLOQ=/^\d+(?:[.,]\d+)?\s*(?:g|gr|grs|gramos?|ml|kg|kilos?|l|litros?)?$/i;
+function trozos(t){let s=String(t||'').normalize('NFC').trim().replace(/\s+/g,' ').replace(/[.!?¡¿]+$/,'').replace(/(\d),(\d)/g,'$1.$2');
+  for(let i=0;i<2;i++)s=s.replace(PREF,'');
+  if(!s)return[];if(esAlias(norm(s)))return[s];
+  const p=[];for(const x of s.split(/\s*[,;+]\s*|\s+(?:y|e|más|mas|además|ademas|también|tambien|luego|después|despues)\s+(?!medi[oa]\b)/i).map(x=>x.trim()).filter(Boolean)){
+    if(SOLOQ.test(x)&&p.length){p[p.length-1]=x+' de '+p[p.length-1];continue}p.push(x)}
+  for(let i=0;i+1<p.length;i++){const w=p[i].split(' ');let ok=esAlias(norm(p[i]+' y '+p[i+1]));for(let k=1;!ok&&k<=Math.min(4,w.length);k++)ok=esAlias(norm(w.slice(-k).join(' ')+' y '+p[i+1]));if(ok){p.splice(i,2,p[i]+' y '+p[i+1]);i--}}
+  return p}
+function alimFuerte(q){const f=findFood(q);if(!f)return null;const n=norm(q),n2=n.replace(/([a-zñ]{3,})s\b/g,'$1');let cov=0;
+  for(const a of f.al){if((' '+n+' ').includes(' '+a+' ')||(' '+n2+' ').includes(' '+a+' '))cov=Math.max(cov,a.length);else if(n.length>=3&&a.startsWith(n))cov=Math.max(cov,n.length)}
+  return cov>=n.length*.6?f:null}
+function itemDe(txt,depth=0){
+  const t=String(txt).trim().replace(/^(?:el|la|los|las|unos|unas|algo de|un poco de|un poquito de)\s+/i,'');if(!t)return null;
+  const P=parseMed(t),nm=(P&&P.food?P.food:t).trim();if(!nm||nm.length<2)return null;
+  const fd=alimFuerte(nm);
+  if(!fd){if(depth)return null;const c=nm.split(/\s+con\s+/i);if(c.length===2){const a=itemDe((P&&P.hasN?fq(P.n)+' ':'')+c[0],1),b=itemDe(c[1],1);if(a&&b)return[...a,...b]}return null}
+  const bb=esBebida(nm),u=unidadDe(nm),n=P?P.n:1;let gr=null,ud=null,gu=0,un=null,est='';
+  if(P&&P.unit==='_g')gr=P.n*P.mult;
+  else if(P&&P.unit){const g=medG(P.unit,nm);if(g){gr=n*g;ud=n;gu=g;un=[MED[P.unit].s,MED[P.unit].p]}}
+  if(gr==null){if(u){ud=n;gu=u.g;un=[u.s,u.p];gr=n*u.g}
+    else if(bb){gr=n*250;ud=n;gu=250;un=['vaso','vasos'];est=`1 vaso ≈ 250 ml`}
+    else{const g=medG('racion',nm)||150;gr=n*g;ud=n;gu=g;un=['ración','raciones'];est=`1 ración ≈ ${fmt(g)} g`}}
+  const m=gr/100,pc=fd.pro?{pro:[fd.pro],con:[fd.con]}:rules(fd.kcal,fd.p,fd.c,fd.g);
+  return[{it:{nombre:nm,gramos:gr,...(bb?{ml:1}:{}),...(ud!=null?{uds:ud,gu,un}:{}),kcal:fd.kcal*m,p:fd.p*m,c:fd.c*m,g:fd.g*m,mi:scaleMi(fd.mi||{},m),pros:pc.pro.filter(Boolean),contras:pc.con.filter(Boolean)},est,lab:fd.label}]}
+function multiDe(t,min=2){const ps=trozos(t);if(ps.length<min)return null;const its=[],no=[],est=[];
+  for(const p of ps){const r=itemDe(p);if(!r){no.push(p);continue}for(const x of r){its.push(x.it);if(x.est)est.push(`${x.it.nombre} (${x.est})`)}}
+  return its.length?{its,no,est}:null}
+const muOK=MU=>MU&&(MU.its.length>=2||(MU.its.length&&MU.no.length));
+function showMulti(MU){const its=MU.its;st('#stLab','');$('#sug').classList.add('hid');
+  showRes({tipo:'etiqueta',nombre:cap(listaY(its.map(i=>i.nombre))),conf:'',items:its,resumen:localSum(its),
+    supuestos:[MU.est.length?`Cantidad supuesta: ${MU.est.join(', ')}. Cámbiala si no cuadra.`:'',MU.no.length?`No he encontrado: ${MU.no.join(', ')}. Apúntalo aparte.`:''].filter(Boolean).join(' ')},'texto')}
+var sugMU=null;
+function sugMulti(v){sugMU=null;if(!/[,;+]|\s(?:y|e|más|mas)\s/i.test(v))return false;const MU=multiDe(v);if(!MU||MU.its.length<2)return false;sugMU=MU;sugL=[];sugF=[];
+  const box=$('#sug'),tot=MU.its.reduce((a,i)=>a+i.kcal,0);box.classList.remove('hid');
+  box.innerHTML=`<button type="button" class="smu" data-mu="1"><span><b>Apuntar ${MU.its.length} cosas · ${fmt(tot)} kcal</b><small>${MU.its.map(i=>esc(mLab(i))).join(' · ')}${MU.no.length?` · <span class="mine">no encuentro: ${esc(MU.no.join(', '))}</span>`:''}</small></span><span class="sp" aria-hidden="true">+</span></button>`;return true}
+$('#sug').addEventListener('pointerdown',e=>{if(e.target.closest('[data-mu]'))e.preventDefault()});
+$('#sug').addEventListener('click',e=>{if(e.target.closest('[data-mu]')&&sugMU)showMulti(sugMU)});
+
+function mLab(i){if(i.uds!=null&&i.un){const u=i.uds===1?i.un[0]:i.un[1];return `${fq(i.uds)} ${u}${norm(i.nombre).includes(norm(i.un[0]).slice(0,4))?'':' de '+i.nombre}`}return `${fmt(i.gramos)} ${i.ml?'ml':'g'} de ${i.nombre}`}
+try{if(localStorage.getItem('ckdebug')==='1')window.__ck={trozos,itemDe,multiDe,parseMed,findFood}}catch{}
+/* ---------- Dictar por voz ---------- */
+const SRec=window.SpeechRecognition||window.webkitSpeechRecognition;let vRec=null;
+if(SRec)$('#lMic').classList.remove('hid');
+function vozFin(t){const N=$('#lN');N.value=t;N.dispatchEvent(new Event('input'));$('#sug').classList.add('hid');
+  const MU=multiDe(t,1);if(MU&&(MU.its.length>=1)){showMulti(MU);return}
+  toast(`No encuentro «${t.length>40?t.slice(0,40)+'…':t}» en la tabla. Revisa el texto o búscalo en internet.`);N.focus()}
+$('#lMic').onclick=()=>{if(vRec){try{vRec.stop()}catch{}return}
+  let r;try{r=new SRec()}catch{toast('Tu navegador no deja dictar aquí: usa el micrófono del teclado.');return}
+  r.lang='es-ES';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;let fin='',err='';const N=$('#lN'),B=$('#lMic'),ph=N.placeholder;
+  r.onresult=ev=>{let t='';for(const x of ev.results)t+=x[0].transcript;N.value=t;if(ev.results[ev.results.length-1].isFinal)fin=t;lMoreUpd()};
+  r.onerror=ev=>{err=ev.error||'x'};
+  r.onend=()=>{vRec=null;B.classList.remove('on');B.setAttribute('aria-label','Dictar por voz');N.placeholder=ph;
+    if(err&&err!=='aborted'){toast(err==='not-allowed'||err==='service-not-allowed'?'Sin permiso para el micrófono. Actívalo en los permisos del navegador o usa el micrófono del teclado.':err==='no-speech'?'No te he oído. Pulsa el micro y habla.':err==='network'?'Para dictar hace falta conexión. Usa el micrófono del teclado.':'No he podido escucharte. Prueba otra vez.');return}
+    const t=(fin||N.value).trim();if(t)vozFin(t)};
+  try{r.start();vRec=r;B.classList.add('on');B.setAttribute('aria-label','Parar de dictar');N.value='';N.placeholder='Te escucho… di lo que has comido';lMoreUpd();$('#sug').classList.add('hid')}catch{vRec=null;toast('No he podido usar el micrófono.')}};
+
+/* ---------- Atajos del icono (mantén pulsado el icono de la app) ---------- */
+function atajo(){let a='';try{a=new URLSearchParams(location.search).get('a')||''}catch{}if(!a)return;
+  try{history.replaceState(history.state,'',location.pathname)}catch{}
+  if(a==='agua'){S.day=today();const v=S.aguaCfg.vaso;setAgua(aguaDe(S.day)+v);go('hoy',{push:false});renderAll();toast(`💧 +${v} ml de agua`,'Deshacer',()=>setAgua(aguaDe(S.day)-v))}
+  else if(a==='add'){go('add');setTimeout(()=>$('#lN').focus(),350)}
+  else if(a==='scan'){go('add');tab('codigo');startScan()}
+  else if(a==='rec')go('rec')}
+
+/* ---------- Medias de 7, 30 y 90 días ---------- */
+var mdN=30;
+function renderMedias(){const box=$('#mdBody');if(!box||!S.loaded)return;const N=mdN,td=today(),days=[...Array(N)].map((_,i)=>addD(td,i-N+1));
+  $$('#mdCh [data-md]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.md===N)));
+  const by={};for(const e of S.all)if(e.fecha>=days[0]&&e.fecha<=td)(by[e.fecha]=by[e.fecha]||[]).push(e);
+  const reg=days.filter(d=>by[d]),n=reg.length,per=N===7?'esta semana':N===30?'el último mes':'los últimos 3 meses';
+  if(!n){$('#mdSub').textContent='';box.innerHTML=`<p class="empty">Aún no hay días apuntados en ${per}.</p>`;return}
+  const T=reg.map(d=>sum(by[d])),O=reg.map(d=>objDia(d)),av=(A,k)=>A.reduce((a,t)=>a+(+t[k]||0),0)/n;
+  const ak=av(T,'kcal'),ao=av(O,'kcal'),df=ak-ao,dentro=reg.filter((d,i)=>T[i].kcal<=O[i].kcal).length;
+  $('#mdSub').textContent=`${n} de ${N} días apuntados`;
+  let bars;
+  if(N<=30)bars=days.map(d=>({k:by[d]?sum(by[d]).kcal:0,o:objDia(d).kcal,has:!!by[d],t:`${shortD(d)}: ${by[d]?fmt(sum(by[d]).kcal)+' kcal':'sin apuntar'}`}));
+  else{bars=[];for(let i=0;i<N;i+=7){const g=days.slice(i,i+7),ds=g.filter(d=>by[d]),k=ds.length?ds.reduce((a,d)=>a+sum(by[d]).kcal,0)/ds.length:0,o=ds.length?ds.reduce((a,d)=>a+objDia(d).kcal,0)/ds.length:ao;
+    bars.push({k,o,has:ds.length>0,t:`Semana del ${shortD(g[0])}: ${ds.length?`media ${fmt(k)} kcal (${ds.length} días)`:'sin apuntar'}`})}}
+  const mx=Math.max(ao*1.25,...bars.map(b=>b.k*1.05)),gp=ao/mx*100;
+  const M=[['p','Proteína','var(--cp)'],['c','Hidratos','var(--cc)'],['g','Grasas','var(--cg)']].map(([k,l,c])=>{const a=av(T,k),o=av(O,k),pc=o>0?a/o*100:0;
+    return `<div class="r"><span>${l}</span><span class="bar"><i style="width:${Math.min(100,pc)}%;background:${c}"></i></span><b class="num">${fmt(a)}<small> / ${fmt(o)} g</small></b></div>`}).join('');
+  box.innerHTML=`<div class="mdx"><div><small>Media al día</small><b class="num">${fmt(ak)}</b><small>kcal · objetivo ${fmt(ao)}</small></div>`
+    +`<div><small>Frente al objetivo</small><b class="num ${df>0?'up':'dn'}">${df>0?'+':df<0?'−':''}${fmt(Math.abs(df))}</b><small>kcal/día</small></div>`
+    +`<div><small>Dentro del límite</small><b class="num">${dentro}<small>/${n}</small></b><small>días</small></div></div>`
+    +`<div class="mbars n${bars.length>14?'m':''}" role="img" aria-label="kcal ${N>30?'de media por semana':'por día'} en ${per}"><span class="gl" style="bottom:${gp.toFixed(1)}%"></span>${bars.map(b=>`<i class="${!b.has?'nod':b.k>b.o?'over':''}" style="height:${b.has?Math.max(2,b.k/mx*100).toFixed(1):0}%" title="${esc(b.t)}"></i>`).join('')}</div>`
+    +`<div class="mlab"><span>${shortD(days[0])}</span><span>${N>30?'media de cada semana':'kcal de cada día'} · <i class="gk"></i> objetivo</span><span>hoy</span></div>`
+    +`<div class="mmac">${M}</div><p class="tip" style="margin-top:10px">Medias de los días que apuntaste (los días sin nada no cuentan).</p>`}
+$('#mdCh').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;mdN=+b.dataset.md;renderMedias()});
+
+/* ---------- Peso objetivo y fecha estimada ---------- */
+function pesoEta(){const el=$('#pesoEta'),ob=S.pesoObj,last=S.pesos.at(-1);$('#pobjIn').value=ob?f1(ob):'';$('#pobjX').classList.toggle('hid',!ob);
+  if(!ob||!last){el.classList.toggle('hid',!ob);el.textContent=ob?`Objetivo: ${f1(ob)} kg. Apunta tu peso para ver cuánto te falta.`:'';return}
+  const tr=pesoTrend(),cur=tr?tr.fit:last.kg,diff=ob-cur,fd=d=>pd(d).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:pd(d).getFullYear()!==new Date().getFullYear()?'numeric':undefined});
+  el.classList.remove('hid');let t;
+  if(Math.abs(diff)<.3)t=`🎯 Estás en tu peso objetivo (${f1(ob)} kg). ¡Bien hecho!`;
+  else{const fal=`Objetivo: ${f1(ob)} kg · te ${diff<0?'sobran':'faltan'} ${f1(Math.abs(diff))} kg.`;
+    if(!tr)t=`${fal} Con 2 semanas de pesos te diré cuándo llegarías.`;
+    else if(Math.abs(tr.wk)<.05)t=`${fal} Ahora mismo tu peso está estable, así que a este ritmo no llegarías.`;
+    else if(Math.sign(tr.wk)!==Math.sign(diff))t=`${fal} Ahora mismo vas en dirección contraria (${tr.wk>0?'+':'−'}${f1(Math.abs(tr.wk))} kg por semana).`;
+    else{const w=diff/tr.wk,d=addD(today(),Math.round(w*7));t=w>104?`${fal} A tu ritmo (${tr.wk>0?'+':'−'}${f1(Math.abs(tr.wk))} kg/semana) tardarías más de 2 años.`:`${fal} A tu ritmo (${tr.wk>0?'+':'−'}${f1(Math.abs(tr.wk))} kg/semana) llegarías hacia el <b>${fd(d)}</b> (≈ ${w<1.5?'1 semana':Math.round(w)+' semanas'}). Es una estimación: cambiará según cómo vaya.`}}
+  el.innerHTML=t}
+$('#pobjF').onsubmit=async e=>{e.preventDefault();const v=num($('#pobjIn').value);if(!(v>=30&&v<=300)){toast('Pon tu peso objetivo en kg (por ejemplo 72).');return}
+  S.pesoObj=Math.round(v*10)/10;try{await store.set('pesoObj',S.pesoObj)}catch{}$('#pobjIn').blur();renderPeso();toast(`Peso objetivo: ${f1(S.pesoObj)} kg`)};
+$('#pobjX').onclick=async()=>{S.pesoObj=0;try{await store.set('pesoObj',0)}catch{}renderPeso()};
+
+/* ---------- Pasar los datos a otro móvil: QR animado, sin servidores ---------- */
+const B45=QR.AN;
+function b45enc(u){let s='';for(let i=0;i<u.length;i+=2){if(i+1<u.length){const n=u[i]*256+u[i+1];s+=B45[n%45]+B45[Math.floor(n/45)%45]+B45[Math.floor(n/2025)]}else{const n=u[i];s+=B45[n%45]+B45[Math.floor(n/45)]}}return s}
+function b45dec(s){const o=[];for(let i=0;i<s.length;i+=3){const c=s.slice(i,i+3),v=[...c].map(ch=>B45.indexOf(ch));if(v.some(x=>x<0)||c.length<2)throw new Error('b45');
+  if(c.length===3){const n=v[0]+v[1]*45+v[2]*2025;if(n>65535)throw new Error('b45');o.push(n>>8,n&255)}else{const n=v[0]+v[1]*45;if(n>255)throw new Error('b45');o.push(n)}}return new Uint8Array(o)}
+async function gzip(u,comp){const s=new Blob([u]).stream().pipeThrough(comp?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function copiaData(){return{app:'calkalorias',version:3,exportado:new Date().toISOString(),obj:S.obj,perfil:S.perfil,act:S.act,gastoCfg:S.gastoCfg,favs:S.favs,recetas:S.recetas,recFav:S.recFav,misAl:S.misAl,pesos:S.pesos,pesoObj:S.pesoObj||0,agua:S.agua,aguaCfg:S.aguaCfg,comH:S.comH,comPers:S.comPers,entries:await store.all()}}
+const Q={fr:[],i:0,t:0,vel:220,wake:null,stop:null,parts:null,data:null,back:false};
+function qrOpen(modo){$('#qrS').classList.remove('hid');$('#qrSend').classList.toggle('hid',modo!=='env');$('#qrRecv').classList.toggle('hid',modo!=='rec');
+  $('#qrT').textContent=modo==='env'?'Enviar con QR':'Recibir con QR';try{history.pushState({v:document.body.dataset.vista,qr:1},'')}catch{}}
+function qrClose(fromPop){clearInterval(Q.t);Q.t=0;try{Q.stop?.()}catch{}Q.stop=null;try{Q.wake?.release()}catch{}Q.wake=null;Q.parts=null;Q.data=null;
+  $('#qrS').classList.add('hid');if(!fromPop&&history.state?.qr){Q.back=true;history.back()}}
+$('#qrX').onclick=()=>qrClose();
+function qrDraw(txt){const q=QR.encode(txt,{ecl:'L'}),k=6,c=$('#qrC'),W=(q.size+8)*k;if(c.width!==W){c.width=c.height=W}
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,W);x.fillStyle='#000';
+  for(let y=0;y<q.size;y++)for(let i=0;i<q.size;i++)if(q.at(i,y))x.fillRect((i+4)*k,(y+4)*k,k,k)}
+function qrTick(){const n=Q.fr.length;if(!n)return;qrDraw(Q.fr[Q.i]);$('#qrN').textContent=n>1?`Código ${Q.i+1} de ${n}`:'Un solo código';Q.i=(Q.i+1)%n}
+function qrVelSet(v){Q.vel=v;$$('#qrVel [data-vel]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.vel===v)));clearInterval(Q.t);Q.t=Q.fr.length>1?setInterval(qrTick,v):0;
+  $('#qrDur').textContent=Q.fr.length>1?`Cada vuelta dura ≈ ${Math.max(1,Math.round(Q.fr.length*v/1000))} s. Si se resiste, pon «Lento».`:''}
+$('#qrVel').addEventListener('click',e=>{const b=e.target.closest('[data-vel]');if(b)qrVelSet(+b.dataset.vel)});
+$('#qrEnv').onclick=async()=>{let d;try{d=await copiaData()}catch{st('#stBak','No se pudo preparar la copia.',1);return}
+  let u=new TextEncoder().encode(JSON.stringify(d));if('CompressionStream' in window)try{u=await gzip(u,1)}catch{}
+  const s=b45enc(u),sid=(Math.random().toString(36).slice(2)+'0000').slice(0,4).toUpperCase(),CH=480,n=Math.max(1,Math.ceil(s.length/CH));
+  Q.fr=[...Array(n)].map((_,i)=>`CK1:${sid}:${i+1}:${n}:`+s.slice(i*CH,(i+1)*CH));Q.i=0;
+  qrOpen('env');{const qu=[`${d.entries.length} comidas`];if(d.pesos?.length)qu.push(`${d.pesos.length} pesos`);if(d.recetas?.length)qu.push(`${d.recetas.length} recetas tuyas`);$('#qrInfo').textContent=`${listaY(qu)}, en ${n} ${n===1?'código':'códigos'}.`}
+  qrTick();qrVelSet(Q.vel);try{Q.wake=await navigator.wakeLock?.request('screen')}catch{}};
+function qrMsg(t,bad){const p=$('#qrRN');p.textContent=t;p.classList.toggle('bad',!!bad)}
+function qrTrozo(t){const m=/^CK1:([0-9A-Z]{1,8}):(\d+):(\d+):/.exec(t||'');if(!m||!Q.parts||Q.parts.done)return false;const i=+m[2],n=+m[3];
+  if(Q.parts.sid!==m[1]||Q.parts.n!==n)Q.parts={sid:m[1],n,got:new Map(),done:false};
+  if(i<1||i>n||Q.parts.got.has(i))return false;Q.parts.got.set(i,t.slice(m[0].length));const g=Q.parts.got.size;
+  $('#qrPb').style.width=(g/n*100).toFixed(1)+'%';qrMsg(`Recibidos ${g} de ${n} códigos (${Math.round(g/n*100)} %)`);
+  if(g===n){Q.parts.done=true;qrListo()}return true}
+async function qrListo(){try{Q.stop?.()}catch{}Q.stop=null;$('#qrV').classList.add('hid');qrMsg('Juntando los datos…');
+  try{const P=Q.parts;let u=b45dec([...Array(P.n)].map((_,k)=>P.got.get(k+1)).join(''));
+    if(u[0]===0x1f&&u[1]===0x8b){if(!('DecompressionStream' in window))throw new Error('dz');u=await gzip(u,0)}
+    const d=JSON.parse(new TextDecoder().decode(u));if(!['calkalorias','bocado'].includes(d?.app)||!Array.isArray(d.entries))throw new Error('fmt');
+    Q.data=d;const fe=d.exportado?new Date(d.exportado).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+    const qu=[`${d.entries.length} comidas`];if(d.pesos?.length)qu.push(`${d.pesos.length} pesos`);if(d.recetas?.length)qu.push(`${d.recetas.length} recetas tuyas`);if(d.favs?.length)qu.push(`${d.favs.length} favoritos`);
+    qrMsg(`✓ Recibido: ${listaY(qu)}${fe?` (copia del ${fe})`:''}.`);
+    $('#qrFin').classList.remove('hid');const b=$('#qrRep');b.textContent='Sustituir todo';delete b.dataset.ok}
+  catch(e){qrMsg(e?.message==='dz'?'Este navegador es antiguo y no puede abrir los datos. Usa «Enviar como archivo».':'Los datos llegaron mal. Vuelve a intentarlo.',1)}}
+$('#qrRec').onclick=async()=>{Q.parts={sid:'',n:0,got:new Map(),done:false};Q.data=null;$('#qrPb').style.width='0';$('#qrFin').classList.add('hid');$('#qrV').classList.remove('hid');
+  qrOpen('rec');qrMsg('Abriendo la cámara…');const v=$('#qrV');
+  let bd=false;try{bd='BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code')}catch{}
+  try{if(bd){const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+      if($('#qrS').classList.contains('hid')){stream.getTracks().forEach(t=>t.stop());return}
+      v.srcObject=stream;await v.play();const det=new BarcodeDetector({formats:['qr_code']});let alive=true;Q.stop=()=>{alive=false;stream.getTracks().forEach(t=>t.stop());v.srcObject=null};
+      qrMsg('Apunta la cámara al código del otro móvil');
+      const loop=async()=>{if(!alive)return;try{for(const r of await det.detect(v))qrTrozo(r.rawValue)}catch{}if(alive)setTimeout(loop,50)};loop()}
+    else{qrMsg('Cargando el lector de QR…');const Z=await loadZX();if($('#qrS').classList.contains('hid'))return;
+      const RC=Z.BrowserQRCodeReader||Z.BrowserMultiFormatReader,rd=new RC(undefined,{delayBetweenScanAttempts:60,delayBetweenScanSuccess:30});
+      const ctl=await rd.decodeFromConstraints({video:{facingMode:{ideal:'environment'}},audio:false},v,res=>{if(res)qrTrozo(res.getText())});
+      Q.stop=()=>{try{ctl.stop()}catch{}v.srcObject=null};if($('#qrS').classList.contains('hid'))Q.stop();else qrMsg('Apunta la cámara al código del otro móvil')}}
+  catch(e){Q.stop?.();Q.stop=null;qrMsg(e?.name==='NotAllowedError'?'Sin permiso para usar la cámara. Dáselo en los ajustes del navegador, o usa «Enviar como archivo».':e?.message==='zx'?'No se pudo cargar el lector de QR (la primera vez hace falta internet). Usa «Enviar como archivo».':'No he podido abrir la cámara. Usa «Enviar como archivo».',1)}};
+async function qrAplicar(rep){const d=Q.data;if(!d)return;try{const n=await aplicarCopia(d,rep);qrClose(true);try{history.replaceState({v:'hoy'},'')}catch{}go('hoy',{push:false});toast(`Datos pasados: ${n} comidas ✓`)}catch{qrMsg('No se pudieron guardar los datos.',1)}}
+$('#qrAdd').onclick=()=>qrAplicar(false);
+$('#qrRep').onclick=()=>{const b=$('#qrRep');if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Pulsa otra vez: se borra lo de este móvil';return}qrAplicar(true)};
+$('#shBtn').onclick=async()=>{try{const d=await copiaData(),js=JSON.stringify(d),nm=`calkalorias-copia-${today()}`;
+    for(const f of[new File([js],nm+'.json',{type:'application/json'}),new File([js],nm+'.txt',{type:'text/plain'})])
+      if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:'Copia de CALKALORIAS'});st('#stBak','En el otro móvil: Ajustes → Copia → «Restaurar copia» y elige este archivo.')}catch(e){if(e?.name!=='AbortError')throw e}return}
+    const u=URL.createObjectURL(new Blob([js],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=nm+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+    st('#stBak','Este navegador no deja compartir archivos: la he descargado. Pásala al otro móvil y allí usa «Restaurar copia».')}catch{st('#stBak','No se pudo crear la copia.',1)}};
+
 /* ---------- Arranque ---------- */
 addRow();addRow();addRow();setMeal(defMeal());fillComCfg();renderAll();updAI();
 (async()=>{
@@ -2984,11 +3310,11 @@ addRow();addRow();addRow();setMeal(defMeal());fillComCfg();renderAll();updAI();
     const ac2=await store.get('act');if(ac2&&typeof ac2==='object')S.act=ac2;const gc=await store.get('gastoCfg');if(gc){S.gastoCfg={...S.gastoCfg,...gc};if(!gc.v){S.gastoCfg.modo='fijo';S.gastoCfg.v=2;try{await store.set('gastoCfg',S.gastoCfg)}catch{}}}
     const ag=await store.get('agua');if(ag&&typeof ag==='object')S.agua=ag;const ac=await store.get('aguaCfg');if(ac)S.aguaCfg={...S.aguaCfg,...ac,rec:{...S.aguaCfg.rec,...(ac.rec||{})}};
     const ch=await store.get('comH');if(ch&&typeof ch==='object')S.comH={...COMH0,...ch};const cpz=await store.get('comPers');if(Array.isArray(cpz))S.comPers=cpz;
-    S.aguaUlt=+(await store.get('aguaUlt'))||0;S.aguaAviso=+(await store.get('aguaAviso'))||0;S.pesoAj=(await store.get('pesoAj'))||''}catch{}
+    S.aguaUlt=+(await store.get('aguaUlt'))||0;S.aguaAviso=+(await store.get('aguaAviso'))||0;S.pesoAj=(await store.get('pesoAj'))||'';S.pesoObj=+(await store.get('pesoObj'))||0}catch{}
   mergeMiAl();renderRecetas();renderMiAl();renderPeso();fillAguaCfg();fillComCfg();setMeal(defMeal());
   renderPerfil();
   $('#gKey').value=S.gkey;$('#gModel').value=S.gmodel;updAI();
-  await load();
+  await load();atajo();
   try{if(!S.perfil&&!(await store.get('obVisto')))obOpen();else if(S.perfil&&!S.perfil.v&&!(await store.get('avisoV2'))){await store.set('avisoV2',true);toast('He mejorado el cálculo de kcal. Recalcula tu objetivo en «Mi perfil».','Ver',()=>{goCfg('#pfBox');obOpen()})}}catch{}
   try{navigator.storage?.persist?.()}catch{}
 })();
