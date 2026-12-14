@@ -29,7 +29,8 @@ Abajo hay cinco botones: **Hoy**, **Recetas**, el **+ verde** para añadir, **Pr
 - **Corregir las kcal** de cualquier cosa en la pantalla de resultado (botón ✎): los macros se ajustan en proporción.
 - Si algo no está en la tabla, la app te ofrece **buscarlo en internet** o **poner solo las kcal**.
 - **Lo de siempre:** favoritos (★) y comidas recientes, con un toque.
-- **Varias cosas de una vez:** escribe «2 huevos, una tostada y un café con leche» y sale un solo resultado con todo. Si no dices cantidad, pone la habitual (1 unidad, 1 vaso, 1 ración) y te lo indica para que lo cambies.
+- **Describe el plato con tus palabras:** «fideos asiáticos en salsa de soja y teriyaki, con pimiento y cebolla a la plancha y medio filete de secreto ibérico» y la app saca cada ingrediente con su cantidad: lo que digas («medio filete», «2 cucharadas», «200 g», «un plato y medio»…) y, si no lo dices, una cantidad normal según lo que es (una ración de pasta o fideos en seco, una cucharada de salsa, medio pimiento si va de acompañamiento, una loncha de queso en una hamburguesa…). Si dices «a la plancha», «salteado» o «frito», añade el aceite. Te avisa de lo supuesto y de las palabras que no reconoce, y todo se puede cambiar antes de guardar. También vale para listas: «2 huevos, una tostada y un café con leche».
+- **Da igual escribir con o sin tilde** (y en mayúsculas o minúsculas): «platano», «PLÁTANO» y «plátano» encuentran lo mismo.
 - **Por voz:** el micro del buscador (🎙️) usa el dictado del propio navegador (Chrome en Android, Safari en iPhone; necesita conexión). Dices lo que has comido y aparece el resultado listo para guardar. Si el botón no sale, sirve el micrófono del teclado.
 - **Como ayer:** en cada comida vacía sale «↺ Como ayer» con lo que tomaste ayer en esa comida; un toque y está (con «Deshacer»).
 - **Editar, repetir, copiar a hoy** cualquier comida, o **copiar todo el día anterior**.
