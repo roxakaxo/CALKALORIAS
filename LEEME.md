@@ -15,6 +15,15 @@ Abajo hay cinco botones: **Hoy**, **Recetas**, el **+ verde** para añadir, **Pr
 - **Añadir:** un **buscador** que te sugiere alimentos de la tabla mientras escribes (con sus kcal) y, debajo, cuatro botones: **Foto del plato** (IA), **Código de barras** (escanear, foto del código o de la tabla, o buscar por nombre en internet), **Plato casero** y **Solo las kcal**. Más abajo, **Lo de siempre**: tus favoritos y lo último que has comido, con un toque.
 - **Progreso:** últimos 7 días, resumen de la semana, racha y peso.
 
+## Menú, compra y reparto del día (v15)
+- **Menú automático** (pestaña *Menú*): elige días (hoy, 3, 5 o la semana), qué comidas planificar, estilo (equilibrado, más proteína, menos hidratos), si comes de todo, vegetariano o vegano, lo que no quieres (lactosa, gluten, cerdo, pescado, frutos secos, huevo u otras cosas que escribas) y el tiempo máximo de cocina. La app elige platos del recetario (117 recetas, con tentempiés nuevos para media mañana y merienda) y ajusta las raciones de ¼ en ¼ para cuadrar tus kcal y macros de cada día, sin repetir platos si puede.
+- **Cambiar** un plato por otro que encaje igual, ver la receta con tu ración y **«Me lo como»** para apuntarlo de un toque. En *Hoy* sale lo que te toca ahora.
+- **Cocinar de más**: la cena del día siguiente aprovecha lo que sobró de la comida (y la compra lo cuenta). Opción de **mismo desayuno cada día**.
+- **Cuadrar el día solo**: si en una comida te pasas o te quedas corto (o comes otra cosa), las comidas que faltan del menú cambian de ración y te dice por qué.
+- **Lista de la compra** sacada del menú: todo sumado, en unidades cuando tiene sentido («6 cebollas ≈ 630 g»), por secciones del súper, para las personas que digas, con los básicos de despensa aparte. Se tacha, se puede añadir lo que quieras y se comparte (WhatsApp, notas…).
+- **Fotos de los productos escaneados**: el producto guarda su foto de Open Food Facts y sale en el diario y en «Lo de siempre»; queda guardada para verla sin conexión.
+- Atajo nuevo en el icono: **Mi menú**.
+
 ## Qué hace
 
 **Apuntar comidas**
@@ -75,4 +84,4 @@ Abajo hay cinco botones: **Hoy**, **Recetas**, el **+ verde** para añadir, **Pr
 
 ## Archivos
 
-`index.html` (la app entera) · `manifest.webmanifest` · `sw.js` (funcionamiento sin conexión) · `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` · `sc-add.png`, `sc-agua.png`, `sc-scan.png`, `sc-rec.png` (iconos de los atajos)
+`index.html` (la app entera) · `manifest.webmanifest` · `sw.js` (funcionamiento sin conexión) · `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` · `sc-add.png`, `sc-agua.png`, `sc-scan.png`, `sc-rec.png`, `sc-menu.png` (iconos de los atajos)

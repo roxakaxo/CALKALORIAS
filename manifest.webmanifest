@@ -70,13 +70,13 @@
       ]
     },
     {
-      "name": "Recetario",
-      "short_name": "Recetas",
-      "description": "Abrir el recetario",
-      "url": "./?a=rec",
+      "name": "Mi menú de hoy",
+      "short_name": "Mi menú",
+      "description": "Ver lo que toca comer hoy según tu menú",
+      "url": "./?a=menu",
       "icons": [
         {
-          "src": "sc-rec.png",
+          "src": "sc-menu.png",
           "sizes": "192x192",
           "type": "image/png"
         }
