@@ -15,6 +15,12 @@ Abajo hay cinco botones: **Hoy**, **Recetas**, el **+ verde** para añadir, **Pr
 - **Añadir:** un **buscador** que te sugiere alimentos de la tabla mientras escribes (con sus kcal) y, debajo, cuatro botones: **Foto del plato** (IA), **Código de barras** (escanear, foto del código o de la tabla, o buscar por nombre en internet), **Plato casero** y **Solo las kcal**. Más abajo, **Lo de siempre**: tus favoritos y lo último que has comido, con un toque.
 - **Progreso:** últimos 7 días, resumen de la semana, racha y peso.
 
+## Más alimentos y variantes (v16)
+- La tabla pasa a **664 alimentos**, con las variantes que se compran de verdad: chocolate al 50, 60, 70, 85, 90 y 99 %, sin azúcar, blanco y con almendras; leche sin lactosa, proteica y de cabra; yogur griego 0 %, ligero y azucarado, de soja y de coco; quesos (tierno, viejo, manchego, edam, cheddar, azul, camembert, en lonchas, burrata, halloumi…); nata ligera, mantequilla light, margarina; panes (espelta, semillas, sin gluten, molde integral, chapata, pan de leche…); bollería por separado (cruasán, donut, magdalena, muffin, berlina, sobao…); cereales, harinas, pasta fresca, rellena, de legumbres y de konjac; jamón ibérico, cecina, lacón, carne picada 5 % y 20 %, pollo ya cocinado; bonito del norte, caballa, berberechos, navajas…; bebidas zero, tónica, cervezas IPA o tostadas, cócteles; salsas light y de bote; platos de súper.
+- El «%» da igual: «chocolate 85%», «chocolate 85», «chocolate al 85» o dictado, lo encuentra igual.
+- Si algo no está en la tabla, el buscador ofrece **«Buscar en productos del súper»**: busca la marca concreta en Open Food Facts (con foto). Necesita internet.
+- Valores por 100 g o 100 ml, aproximados a etiquetas habituales en España: si tienes el envase delante, lo exacto es la etiqueta (o escanear el código).
+
 ## Menú, compra y reparto del día (v15)
 - **Menú automático** (pestaña *Menú*): elige días (hoy, 3, 5 o la semana), qué comidas planificar, estilo (equilibrado, más proteína, menos hidratos), si comes de todo, vegetariano o vegano, lo que no quieres (lactosa, gluten, cerdo, pescado, frutos secos, huevo u otras cosas que escribas) y el tiempo máximo de cocina. La app elige platos del recetario (117 recetas, con tentempiés nuevos para media mañana y merienda) y ajusta las raciones de ¼ en ¼ para cuadrar tus kcal y macros de cada día, sin repetir platos si puede.
 - **Cambiar** un plato por otro que encaje igual, ver la receta con tu ración y **«Me lo como»** para apuntarlo de un toque. En *Hoy* sale lo que te toca ahora.

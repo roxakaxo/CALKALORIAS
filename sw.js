@@ -1,5 +1,5 @@
 /* CALKALORIAS: funciona sin conexión. Cambia VERSION cuando actualices los archivos. */
-const VERSION = 'calkalorias-v15';
+const VERSION = 'calkalorias-v16';
 const IMG = 'calkalorias-fotos'; // fotos de productos: se conservan entre versiones
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
   './sc-add.png', './sc-agua.png', './sc-scan.png', './sc-rec.png', './sc-menu.png'];
