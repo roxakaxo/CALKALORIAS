@@ -1,11 +1,12 @@
 /* CALKALORIAS: funciona sin conexión. Cambia VERSION cuando actualices los archivos. */
-const VERSION = 'calkalorias-v16';
+const VERSION = 'calkalorias-v17';
 const IMG = 'calkalorias-fotos'; // fotos de productos: se conservan entre versiones
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
   './sc-add.png', './sc-agua.png', './sc-scan.png', './sc-rec.png', './sc-menu.png'];
+const DATOS = './productos.txt'; // productos del súper: pesa más, se baja una vez por versión y luego sale de la copia guardada
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE).then(() => c.add(DATOS).catch(() => {}))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -21,6 +22,10 @@ self.addEventListener('fetch', e => {
 
   // Archivos de la app: primero red (para recibir actualizaciones), si no hay conexión, la copia guardada.
   if (url.origin === self.location.origin) {
+    if (url.pathname.endsWith('/productos.txt')) {
+      e.respondWith(caches.open(VERSION).then(c => c.match(req).then(hit => hit || fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; }))));
+      return;
+    }
     e.respondWith(
       fetch(req)
         .then(res => { if (!url.search && res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; })

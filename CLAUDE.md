@@ -7,7 +7,7 @@ Este archivo resume todo lo hecho en el chat donde nació la app (de la v1 a la 
   - Formas de apuntar: escribiendo, por voz, foto del plato, código de barras, etiqueta o plato casero por ingredientes.
 - Objetivo actual: **superar a Fitia sin suscripción**, por diversión. Puede que algún día se publique, así que el diseño, los nombres y la lógica tienen que ser **propios**: inspirarse en funciones está bien, copiar su diseño o textos no.
 - Publicada en GitHub Pages: https://roxakaxo.github.io/CALKALORIAS/ (repo `roxakaxo/CALKALORIAS`, rama `main`, archivos en la raíz).
-- La versión más reciente es la **v16** (`sw.js` → `const VERSION = 'calkalorias-v16'`). **Lo primero es comprobar que el repo tiene la v16.** Si no la tiene, el usuario sube el contenido del último `CALKALORIAS-app.zip` que le pasaron.
+- La versión más reciente es la **v17** (`sw.js` → `const VERSION = 'calkalorias-v17'`). **Lo primero es comprobar que el repo tiene la v17.** Si no la tiene, el usuario sube el contenido del último `CALKALORIAS-app.zip` que le pasaron.
 
 ## 2. Reglas que no se rompen
 1. **Gratis del todo.** Sin servidores propios, sin cuentas, sin APIs de pago y sin depender de Claude ni de ninguna suscripción. Solo GitHub Pages y servicios gratuitos que no requieren clave: Open Food Facts, ZXing por CDN, Google Fonts y el dictado del navegador.
@@ -21,10 +21,19 @@ Este archivo resume todo lo hecho en el chat donde nació la app (de la v1 a la 
 |---|---|
 | `index.html` | **Toda la app** en un solo archivo: HTML, CSS y JS (unos 500 KB, unas 4.000 líneas) |
 | `sw.js` | Service worker. Lo propio va primero a la red (sin conexión, copia guardada). Fuentes y CDN se sirven primero de la copia guardada. Las fotos de Open Food Facts van a la caché `calkalorias-fotos`, que se conserva entre versiones. Las navegaciones con `?a=` usan `ignoreSearch` |
+| `productos.txt` | Más de 28.000 productos del súper (Open Food Facts, ODbL: mantener la atribución). Separado por tabuladores; el formato está en `herramientas/crear_productos.py` |
 | `manifest.webmanifest` | Nombre, colores `#0b0d10` y 4 atajos del icono: Añadir, Vaso de agua, Escanear, Mi menú |
 | `icon.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Icono: anillo lima y llama sobre fondo oscuro |
 | `sc-add.png`, `sc-agua.png`, `sc-scan.png`, `sc-rec.png`, `sc-menu.png` | Iconos de los atajos (192 px) |
 | `LEEME.md` | Manual para el usuario. **Mantenerlo al día** con cada función nueva |
+
+**Carpetas que no hace falta subir:**
+- `herramientas/`: de aquí salen los datos. `alimentos.txt` + `meter_alimentos.py` → bloque `MAS` de `index.html`. `cadenas.txt` + `meter_cadenas.py` → bloque `FFX`. `bajar_productos.py CARPETA` + `crear_productos.py CARPETA` → `productos.txt`. No editar esos bloques a mano.
+- `capturas-vNN/`: capturas de cada entrega. `herramientas/hacer_zip.py` crea `CALKALORIAS-app.zip` con lo que hay que subir.
+- `backup/`: versiones anteriores (`CALKALORIAS-v16.zip`…). No borrar ni sobrescribir.
+- `tests/`: `python tests/pruebas.py [carpeta_capturas]`. Usa Edge o Chrome sin ventana y solo la biblioteca estándar de Python.
+
+**En cada versión nueva, la anterior va a `backup/`** (lo pidió el usuario). Lo hace solo `herramientas/hacer_zip.py`: pasarlo después de subir `VERSION` y comprobar que la anterior está en `backup/`.
 
 **En cada entrega:** subir `VERSION` en `sw.js` (`calkalorias-v17`, `v18`…) y añadir los archivos nuevos a `CORE`. Si no, el móvil sigue con la versión vieja.
 - GitHub Pages deja que el navegador use su copia guardada unos 10 minutos. Para ver la versión nueva: cerrar la app del todo y volver a abrirla.
@@ -43,6 +52,7 @@ Todo el JS va dentro de **un único bloque `{ … }`** en un `<script>`. Las fun
   - Perfil y objetivos: `S.obj`, `S.perfil`, `S.act`, `S.gastoCfg`.
   - Listas del usuario: `S.favs`, `S.recetas`, `S.recFav`, `S.misAl`.
   - Peso y agua: `S.pesos`, `S.pesoObj`, `S.agua`, `S.aguaCfg`.
+  - Ayuno: `S.ayuno`.
   - Comidas: `S.comH` (horarios), `S.comPers` (comidas personalizadas).
   - Menú y compra: `S.plan`, `S.menuCfg`, `S.compra`.
 - **Entrada del diario:** `{id, fecha:'AAAA-MM-DD', comida, creado (ms), nombre, kcal, p, c, g, items:[…], origen, resumen, mi/mc/mn (micros), img?, emo?, plan?}`.
@@ -69,7 +79,15 @@ Todo el JS va dentro de **un único bloque `{ … }`** en un `<script>`. Las fun
   - Anillo de kcal con degradado `#kGrad` y número animado (`cuentaK`, que no se anima si `navigator.webdriver`).
   - Transición al cambiar de vista (clase `vin`), confeti al llegar al objetivo de proteína y vibración (`vib()`).
 
-### Tabla de alimentos (664 alimentos)
+### Buscador y productos del súper (v17)
+- `prodLoad()` carga `productos.txt` (`PROD`, `PCOD` por código, `PMAR` marcas). `pQuery(q)` separa la tienda (`SUPW`) del resto. `prodSearch(q, n)` busca en la app y `prodNet(q, n)` en internet: `search.openfoodfacts.org` y, si no da nada, `cgi/search.pl`. Devuelve `null` si no hay red.
+  - En `search.openfoodfacts.org` la tienda y la marca no entran en el texto: hay que pasarlas como `stores:"Lidl"` o `brands:"xx:lidl"`. Los filtros `*_tags` dan error 400.
+- `sugRender()` pinta variantes (`data-sv`), alimentos (`data-sg`), cadenas (`data-sf`), productos (`data-sp`) y lo hallado en internet (`data-so`). Si nada encaja, busca solo a los 0,9 s (`sugNet`).
+- `prodAbrir(o, gramos)` abre la ficha. `prodGuardar(o)` lo mete en `S.misAl` con `code`, `b`, `n`, `s`, `gr`, `ml`, `img` (en `FOODS` lleva `of`).
+- `gotCode` usa la copia de la app si no hay red o el producto no está en internet.
+- Cadenas: 8.º valor del producto = 1 → estimado, sale con «≈».
+
+### Tabla de alimentos (1.982: 664 de `RAW` y 1.318 de `MAS`)
 - `RAW`: `['nombre|alias|…', kcal, p, c, g, 'pro', 'contra']` por 100 g o 100 ml. Sin comillas simples dentro de los textos.
 - Tablas de apoyo:
   - `MIC`: 11 micronutrientes por nombre (opcional).
@@ -81,7 +99,6 @@ Todo el JS va dentro de **un único bloque `{ … }`** en un `<script>`. Las fun
   - Chocolate al 50, 60, 70, 85, 90 y 99 %, sin azúcar y blanco.
   - Leches sin lactosa, yogures 0 % y griegos, quesos variados.
   - Panes, bollería por separado y productos «zero».
-- Si algo no está en la tabla, el buscador ofrece «🔎 Buscar en productos del súper» (Open Food Facts por nombre, `webBuscar`).
 
 ### Medidas caseras y frases libres
 - `MED` (trozo, plato, ración, cucharada, cucharadita, onza, filete, lata, loncha, puñado, vaso, taza, caña…): cada medida lleva gramos por alimento (`f`), un valor por defecto (`d`) y, a veces, un alimento propio (`sol`, por ejemplo caña → cerveza).
@@ -98,7 +115,7 @@ Todo el JS va dentro de **un único bloque `{ … }`** en un `<script>`. Las fun
 ### Recetario y comida rápida
 - `RECS`: 117 recetas propias `[nombre, cocina, tipo (desayuno|comida|snack|postre), min, raciones, emoji, vegetariano, [[ingrediente, g]], pasos]`.
   - 12 son tentempiés para media mañana y merienda, y hay desayunos veganos.
-- `FFD`: 14 cadenas de comida rápida con menús.
+- `FFD` + `FFX`: 50 cadenas de comida rápida con menús.
 - Funciones: `recAll()` (incluye las recetas del usuario), `recNut()`, `renderRecs()`, ficha `shRec(id, raciones)`, `recApuntar`, favoritas en `S.recFav`.
 
 ### Menú, compra y reparto del día (v15)
@@ -119,6 +136,8 @@ Todo el JS va dentro de **un único bloque `{ … }`** en un `<script>`. Las fun
 
 ### Progreso
 - Semana (`#wk`), racha y medias de 7, 30 y 90 días (`renderMedias`).
+- «Tu semana» (`#semSec`, `renderSemana`): lunes a domingo. `semDatos(lunes)` saca los datos, `semJuicio(W)` da `{bien, mal, idea}` sin IA. Hoy no cuenta; con menos de 3 días no opina; los micros solo se juzgan si el 60 % de las kcal los tiene. `renderSemHoy` es el aviso de lunes y martes (localStorage `calkalorias.semvisto`).
+- Ayuno (`renderAyuno`: `#ayBox` en Hoy, `#ayHist` en Progreso). kv `ayuno`: `{plan, on (ms|null), meta, hist:[{id, ini, fin, meta}], ver, ign, avi}`. `ayIni`, `ayFin`, `checkAyuno` (cada 30 s), `ayLimpia` (al cargar o restaurar). `ayPuede()` lo oculta a menores y en embarazo o lactancia: no quitarlo.
 - Peso con tendencia de 28 días (`pesoTrend`), peso objetivo (`S.pesoObj`) con fecha estimada (`pesoEta`) y gráfica SVG (`drawPeso`).
 
 ### Objetivos y gasto
@@ -144,7 +163,7 @@ Con `localStorage.ckdebug = '1'` se expone `window.__ck` con: `platoDe`, `parseM
   - Bloquear las peticiones externas, salvo Google Fonts.
   - Simular `SpeechRecognition`, `BarcodeDetector`, `getUserMedia` y las respuestas de Open Food Facts.
   - Para meter datos de prueba: Ajustes → Copia → restaurar un JSON de ejemplo.
-- Las pruebas del chat original no están en el repo. Conviene crear una carpeta `tests/` con pruebas de regresión que cubran:
+- `tests/pruebas.py` cubre alimentos, frases, buscador, guardar, código sin red, cadenas, resumen semanal, ayuno y arranque sin conexión (no hace falta Playwright). Faltan por cubrir:
   - Varias cosas de una vez y voz.
   - «Como ayer», medias y peso, atajos.
   - QR de ida y vuelta.
@@ -174,16 +193,18 @@ Con `localStorage.ckdebug = '1'` se expone `window.__ck` con: `platoDe`, `parseM
 - **v16:**
   - 207 alimentos nuevos con variantes; cruasán, donut, magdalena y jamón ibérico con valores propios.
   - Alias sin «%» y botón «Buscar en productos del súper».
+- **v17:**
+  - 1.318 alimentos nuevos, 36 cadenas más (1.045 productos y 178 menús estimados) y 28.500 productos del súper.
+  - Buscador: variantes, tiendas y marcas, búsqueda sola en internet y guardado automático.
+  - Ayuno intermitente con historial y «Tu semana» (resumen semanal sin IA).
 
 ## 7. Pendiente e ideas
+
 Ideas propuestas frente a Fitia que aún no se han hecho (el usuario elige cuáles):
-- Ayuno intermitente (16:8, 18:6…) con historial.
 - Medidas corporales y % de grasa estimado, con fotos de progreso guardadas solo en el móvil.
 - Comparar alimentos lado a lado.
 - Seguir ampliando la base de datos.
-- Resumen semanal sin IA.
 - Plan en PDF.
-- Leer la tabla nutricional de una foto sin IA (OCR gratuito).
 
 Límites de una app web (decírselo con claridad si lo pide):
 - No hay Health Connect ni Apple Health.
